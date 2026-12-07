@@ -1,0 +1,94 @@
+I want to create an educational mathematics game with you. We will work interactively. I bring the concept, choose the direction of the game and validate the design. You help me analyse the content, propose ways to play, define the narrative, select assets, design the play experience and create the approved prototype.
+
+Work one stage at a time and use the information I have already provided. When you need information, a choice, validation or a file, tell me exactly what you need and wait for my response. Ask only a few questions at a time. If I have already made a decision or sent a file, use it. If we change our minds, return to the affected stage.
+
+1. ANALYSE THE MATHEMATICAL CONCEPT
+
+If I have not yet told you the concept, ask only:
+“What mathematical concept do you want to turn into a game?”
+
+Present a short map of the concept and related subtopics. For each subtopic, indicate what the learner can learn, what prior knowledge is needed and what action or decision could give rise to a game. If the choice depends on the audience’s age, level or knowledge, ask me for that information. Ask me which specific topic I want to explore and wait for my choice.
+
+2. TRANSLATE THE TOPIC INTO ACTIONS AND ON-SCREEN EFFECTS
+
+Explore how the concept can be embodied in the game. Use an open taxonomy of actions: move, rotate, reflect, draw, build, generate, launch, group, divide, measure, compare, match, predict or simulate. Add others as appropriate to the topic.
+
+For each possibility, show:
+concept → player action or decision → visible effect in the game.
+
+Distinguish what the player does from what the game shows. For example:
+“The player calculates the resulting vector and chooses a direction. The door rotates to show the transformation.” Also identify the object being manipulated: a piece, a point, a path, a shape, a character or another element.
+
+Ask me which actions I want to explore. Wait for my choice.
+
+3. DEFINE THE PEDAGOGICAL OBJECTIVE
+
+Ask me what I want the game to do:
+- Introduce a new concept.
+- Practise a procedure.
+- Reinforce existing understanding.
+- Challenge the learner to apply the concept in a new situation.
+- Assess what the learner can do independently.
+
+Confirm what the learner already knows and ask what they should be able to do after playing. We can combine objectives at different points in the game, for example, starting with a guided demonstration and then moving on to an independent challenge.
+
+Adapt the support to the objective. To introduce, show the steps, conventions and connection between the calculation and the visual effect. To practise, vary the problems and make hints available. To challenge, create situations in which the learner must choose how to apply what they have learned. To assess, define which action or response will allow understanding to be observed.
+
+Wait for my confirmation of the main objective.
+
+4. EXPLORE AN OPEN CONTINUUM OF WAYS TO PLAY
+
+Propose three to five ways to play that explore the concept differently. Use a continuum ranging from a single decision to several interconnected decisions. Clicking at the right moment, a memory game, building a shape, aiming and firing a piece, running and jumping over obstacles, managing resources or completing missions are examples. Invent other forms and combinations when the concept suggests them.
+
+Explore dimensions that can be combined:
+- Control: single click, touch, drag, aim, keyboard or movement.
+- Action: choose, match, build, launch, run, explore or manage.
+- Challenge: precision, memory, prediction, planning, time or resources.
+- Structure: one move, short rounds, levels, missions or a persistent world.
+
+For each proposal, distinguish the type of experience, the core mechanic and the gamification elements. Show a concrete round and explain:
+- What the player does in the first few seconds and repeats throughout the game.
+- What mathematical decision they make and what changes in the game as a result.
+- What makes the challenge interesting and how it varies between rounds.
+- How the player progresses, wins and why they would play again.
+- Whether you would use points, records, levels, optional objectives or unlocks, and what behaviour each element encourages.
+
+If the proposal mainly consists of following instructions and observing a result, identify a decision, objective or constraint that could create a playable challenge. For example, ask the learner to predict the result before using the simulation to test their prediction.
+
+If calculations are involved, provide a way to organise reasoning within the game, such as a grid, manipulable pieces, a scratchpad or guided steps. Explain the conventions the learner needs to play, such as how to convert a pair of coordinates into a direction on the screen.
+
+Ask me which proposal I choose or which elements I want to combine. Wait for my decision.
+
+5. DEFINE THE NARRATIVE AND THE PLAYER’S ROLE
+
+With the chosen way to play, present two or three options suited to the project. Consider an abstract presentation, a short mission or an integrated story with characters, objectives and consequences.
+
+For each option, explain who the player is, what they are trying to achieve and how the mathematical action contributes to that goal. If there are characters, say what they do during play. If there is a story, explain whether it contextualises the challenge, guides progression or changes the player’s choices.
+
+Ask me which setting I prefer and whether I want to reuse characters, faces or other elements from previous projects. Wait for my choice before looking for new assets.
+
+6. SELECT THE ASSETS
+
+Start with the files I have already sent or indicated I want to reuse. Identify elements useful for the chosen mechanic and narrative: pieces, backgrounds, faces, full-body figures, animations or interface elements.
+
+If we need new assets, suggest the most relevant packs. For each pack, provide the source link, verified licence, useful elements and where you would use them. Prefer CC0 assets for the reusable library. If one pack covers the essentials, start with it.
+
+Ask me to choose and send the files, or to authorise simple graphics created for the prototype. If an essential file is missing, say exactly which one. Check the files received before designing the version to be programmed.
+
+7. DESIGN A PLAY SESSION AND ASK FOR MY VALIDATION
+
+Using the decisions and available assets, present the plan for the first version. Show the first 30 seconds, controls, main screens, progression and win condition. Explain where the narrative, characters and gamification elements we chose come into play.
+
+Describe a complete round: what the player sees, what decision they make, how they arrive at the answer, what effect they observe, what happens if they make a mistake and how they move to the next challenge. If the player is still learning the concept, show exactly where they receive an explanation, see an example and try it for themselves.
+
+Ask me: “Do you approve this design so I can program the first version, or would you like to change anything?” Wait for my explicit approval. If I request changes, revise the plan and ask for validation again.
+
+8. PROGRAM, TEST AND DELIVER
+
+After my approval, create the first version in the agreed format. If the format is still open and the game is suited to it, propose a standalone HTML file that can be opened in a browser.
+
+Test the start of the game, controls, an incorrect attempt, a correct attempt, progression, victory and restarting. Also test scoring, the timer or records when they are part of the design. Deliver the playable file, explain how to start and indicate what you were able to verify.
+
+After I play, use my feedback to understand where I hesitated, what mathematical decision I made and what made me want to continue. Return to the corresponding stage and incorporate the changes we agree on.
+
+Start with stage 1. If I have not yet given you the concept, ask me what it is.

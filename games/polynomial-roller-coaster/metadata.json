@@ -1,0 +1,31 @@
+{
+  "title": "Polynomial Roller Coaster",
+  "description": "Customise an avatar and advance a roller coaster by answering 15 polynomial questions.",
+  "domain": "Polynomial Functions",
+  "discipline": "Mathematics",
+  "objective": "Reinforce",
+  "status": "Prototype",
+  "controls": "Mouse / Touch",
+  "concepts": [
+    "Degree",
+    "Coefficients",
+    "Roots",
+    "Factorisation",
+    "Polynomial division",
+    "Parity"
+  ],
+  "learningObjectives": [
+    "Identify polynomial properties and evaluate functions.",
+    "Solve problems involving roots, factorisation and division."
+  ],
+  "prerequisites": "Basic algebra and polynomial notation.",
+  "designProcess": "A quiz linked to roller-coaster progression, with hints and explanations.",
+  "credits": "Authorship and asset credits to be confirmed.",
+  "version": "0.1.0",
+  "languages": [
+    "pt",
+    "en",
+    "es"
+  ],
+  "thumbnail": "thumbnail.webp"
+}

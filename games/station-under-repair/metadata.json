@@ -1,0 +1,27 @@
+{
+  "title": "Station Under Repair",
+  "description": "Restore three space station systems by launching modules into the correct matrix positions using row and column indices.",
+  "domain": "Linear Algebra",
+  "discipline": "Mathematics",
+  "objective": "Reinforce",
+  "status": "Prototype",
+  "controls": "Mouse / Touch",
+  "concepts": [
+    "Matrices",
+    "Matrix indexing",
+    "Rows and columns"
+  ],
+  "learningObjectives": [
+    "Identify the row and column of a matrix entry from its indices.",
+    "Locate entries in rectangular matrices of different dimensions.",
+    "Apply matrix indexing independently after guided practice."
+  ],
+  "prerequisites": "Basic familiarity with rows, columns and rectangular grids.",
+  "designProcess": "A space station repair challenge with guided practice, progressively independent tasks and feedback.",
+  "credits": "Character and interface graphics by Kenney (CC0).",
+  "version": "0.1.0",
+  "languages": [
+    "en"
+  ],
+  "thumbnail": "thumbnail.webp"
+}

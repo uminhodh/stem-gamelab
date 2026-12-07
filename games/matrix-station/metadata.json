@@ -1,0 +1,19 @@
+{
+  "title": "Matrix Station — demo",
+  "domain": "Linear Algebra",
+  "description": "Apply a matrix to navigate a coordinate grid.",
+  "objective": "Reinforce",
+  "learningObjectives": [
+    "Compute matrix–vector products"
+  ],
+  "prerequisites": "Vectors and matrix multiplication",
+  "controls": "Mouse / touch",
+  "designProcess": "New minimal demonstration of a matrix-based decision mechanic.",
+  "status": "Demonstration",
+  "version": "0.1.0",
+  "credits": "New demonstration generated for this website prototype; not the original student game.",
+  "discipline": "Mathematics",
+  "languages": [
+    "en"
+  ]
+}

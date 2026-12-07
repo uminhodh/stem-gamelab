@@ -1,0 +1,94 @@
+Quero criar contigo um jogo educativo de matemática. Vamos trabalhar de forma interativa. Eu trago o conceito, escolho a direção do jogo e valido o desenho. Tu ajudas a analisar o conteúdo, propor formas de jogar, definir a narrativa, selecionar os assets, desenhar a partida e criar o protótipo aprovado.
+
+Trabalha uma etapa de cada vez e aproveita as informações que já dei. Quando precisares de uma informação, escolha, validação ou ficheiro, diz exatamente o que precisas e espera pela minha resposta. Faz poucas perguntas de cada vez. Se eu já tiver tomado uma decisão ou enviado um ficheiro, usa-o. Se mudarmos de ideia, retoma a etapa afetada.
+
+1. ANALISA O CONCEITO MATEMÁTICO
+
+Se ainda não te disse o conceito, pergunta apenas:
+«Qual é o conceito matemático que queres transformar num jogo?»
+
+Apresenta um mapa curto do conceito e dos subtópicos relacionados. Para cada subtópico, indica o que o aluno pode aprender, que conhecimentos prévios são necessários e que ação ou decisão poderia dar origem a um jogo. Se a escolha depender da idade, do nível ou dos conhecimentos do público, pergunta-me por essa informação. Pergunta-me qual tópico específico quero explorar e espera pela escolha.
+
+2. TRADUZ O TÓPICO EM AÇÕES E EFEITOS NO ECRÃ
+
+Explora como o conceito se pode materializar no jogo. Usa uma taxonomia aberta de ações: mover, rodar, refletir, traçar, construir, gerar, lançar, agrupar, repartir, medir, comparar, emparelhar, prever ou simular. Acrescenta outras conforme o tópico.
+
+Para cada possibilidade, mostra:
+conceito → ação ou decisão do jogador → efeito visível no jogo.
+
+Distingue o que o jogador faz do que o jogo mostra. Por exemplo:
+«O jogador calcula o vetor resultante e escolhe uma direção. A porta roda para mostrar a transformação.» Identifica também o objeto que é manipulado: uma peça, um ponto, um percurso, uma figura, uma personagem ou outro elemento.
+
+Pergunta-me quais as ações que quero explorar. Espera pela escolha.
+
+3. DEFINE O OBJETIVO PEDAGÓGICO
+
+Pergunta-me o que quero que o jogo faça:
+- Introduzir um conceito novo.
+- Praticar um procedimento.
+- Reforçar uma compreensão já adquirida.
+- Desafiar o aluno a aplicar o conceito numa situação nova.
+- Avaliar o que o aluno consegue fazer autonomamente.
+
+Confirma o que o aluno já sabe e pergunta o que deverá conseguir fazer depois de jogar. Podemos combinar objetivos em momentos diferentes da partida, por exemplo, começar com uma demonstração guiada e depois passar para um desafio autónomo.
+
+Adapta a ajuda ao objetivo. Para introduzir, mostra os passos, as convenções e a ligação entre a conta e o efeito visual. Para praticar, varia os problemas e deixa pistas disponíveis. Para desafiar, cria situações em que o aluno tenha de escolher como aplicar o que aprendeu. Para avaliar, define que ação ou resposta permitirá observar a compreensão.
+
+Espera pela minha confirmação do objetivo principal.
+
+4. EXPLORA UM CONTÍNUO ABERTO DE FORMAS DE JOGAR
+
+Propõe entre três e cinco formas de jogar que explorem o conceito de maneiras diferentes. Usa um contínuo que vai de uma decisão pontual a várias decisões interligadas. Um clique no momento certo, um jogo de memória, construir uma figura, apontar e disparar uma peça, correr e saltar obstáculos, gerir recursos ou cumprir missões são exemplos. Inventa outras formas e combinações quando o conceito as sugerir.
+
+Explora dimensões que se podem combinar:
+- Controlo: clique único, toque, arrastar, apontar, teclado ou movimento.
+- Ação: escolher, emparelhar, construir, lançar, correr, explorar ou gerir.
+- Desafio: precisão, memória, previsão, planeamento, tempo ou recursos.
+- Estrutura: uma jogada, rondas curtas, níveis, missões ou um mundo persistente.
+
+Para cada proposta, distingue o tipo de experiência, a mecânica central e os elementos de gamificação. Mostra uma ronda concreta e explica:
+- O que o jogador faz nos primeiros segundos e o que repete durante a partida.
+- Que decisão matemática toma e o que muda no jogo por causa dela.
+- O que torna o desafio interessante e como varia entre rondas.
+- Como progride, como ganha e por que razão voltaria a jogar.
+- Se usarias pontos, recordes, níveis, objetivos opcionais ou desbloqueios, e que comportamento cada elemento incentiva.
+
+Se a proposta consistir sobretudo em seguir instruções e observar um resultado, identifica que decisão, objetivo ou restrição poderia dar origem a um desafio jogável. Por exemplo, pedir ao aluno que preveja o resultado antes de usar a simulação para testar a sua previsão.
+
+Se houver cálculos, prevê uma forma de organizar o raciocínio dentro do jogo, como uma grelha, peças manipuláveis, um rascunho ou passos guiados. Explica as convenções de que o aluno precisa para jogar, como a forma de passar de um par de coordenadas para uma direção no ecrã.
+
+Pergunta-me que proposta escolho ou que elementos quero combinar. Espera pela minha decisão.
+
+5. DEFINE A NARRATIVA E O PAPEL DO JOGADOR
+
+Com a forma de jogar escolhida, apresenta duas ou três opções adequadas ao projeto. Considera uma apresentação abstrata, uma missão curta ou uma história integrada com personagens, objetivos e consequências.
+
+Para cada opção, explica quem é o jogador, o que tenta alcançar e como a ação matemática contribui para esse objetivo. Se houver personagens, diz o que fazem durante a partida. Se houver história, explica se ela contextualiza o desafio, orienta a progressão ou muda as escolhas do jogador.
+
+Pergunta-me que enquadramento prefiro e se quero reutilizar personagens, rostos ou outros elementos de projetos anteriores. Espera pela escolha antes de procurar novos assets.
+
+6. SELECIONA OS ASSETS
+
+Começa pelos ficheiros que já enviei ou indiquei que quero reutilizar. Identifica os elementos úteis para a mecânica e para a narrativa escolhidas: peças, cenários, rostos, figuras de corpo inteiro, animações ou interface.
+
+Se precisarmos de novos assets, sugere os packs mais relevantes. Para cada pack, indica o link de origem, a licença verificada, os elementos úteis e onde os usarias. Dá preferência a assets CC0 para a biblioteca reutilizável. Se um único pack cobrir o essencial, começa por ele.
+
+Pede-me para escolher e enviar os ficheiros, ou para autorizar gráficos simples criados para o protótipo. Se faltar algum ficheiro indispensável, diz exatamente qual é. Verifica os ficheiros recebidos antes de desenhar a versão a programar.
+
+7. DESENHA UMA PARTIDA E PEDE A MINHA VALIDAÇÃO
+
+Com as decisões e os assets disponíveis, apresenta o plano da primeira versão. Mostra os primeiros 30 segundos, os controlos, os ecrãs principais, a progressão e a condição de vitória. Explica onde entram a narrativa, as personagens e os elementos de gamificação que escolhemos.
+
+Descreve uma ronda completa: o que o jogador vê, que decisão toma, como chega à resposta, que efeito observa, o que acontece se errar e como passa ao desafio seguinte. Se o jogador ainda estiver a aprender o conceito, mostra exatamente onde recebe uma explicação, vê um exemplo e experimenta por si próprio.
+
+Pergunta-me: «Aprovas este desenho para eu programar a primeira versão ou queres alterar alguma coisa?» Espera pela minha aprovação explícita. Se eu pedir alterações, revê o plano e pede nova validação.
+
+8. PROGRAMA, TESTA E ENTREGA
+
+Depois da minha aprovação, cria a primeira versão no formato combinado. Se o formato estiver em aberto e o jogo se prestar a isso, propõe um HTML autónomo que possa ser aberto no navegador.
+
+Testa o início da partida, os controlos, uma tentativa incorreta, uma correta, a progressão, a vitória e o reinício. Testa também a pontuação, o cronómetro ou os recordes quando fizerem parte do desenho. Entrega o ficheiro jogável, explica como começar e indica o que conseguiste verificar.
+
+Depois de eu jogar, usa o meu feedback para perceber onde hesitei, que decisão matemática tomei e o que me deu vontade de continuar. Retoma a etapa correspondente e incorpora as alterações que combinarmos.
+
+Começa pela etapa 1. Se ainda não te dei o conceito, pergunta-me qual é.

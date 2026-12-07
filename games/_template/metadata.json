@@ -1,0 +1,17 @@
+{
+  "title": "Game title",
+  "description": "Short description",
+  "domain": "Linear Algebra",
+  "discipline": "Mathematics",
+  "objective": "Reinforce",
+  "status": "Prototype",
+  "controls": "Keyboard",
+  "learningObjectives": [],
+  "prerequisites": "",
+  "designProcess": "",
+  "credits": "",
+  "version": "0.1.0",
+  "languages": [
+    "en"
+  ]
+}

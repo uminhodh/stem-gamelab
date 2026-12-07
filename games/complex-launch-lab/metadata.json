@@ -1,0 +1,19 @@
+{
+  "title": "Complex Launch Lab — demo",
+  "domain": "Complex Numbers",
+  "description": "Choose the direction of a complex number on the plane.",
+  "objective": "Introduce",
+  "learningObjectives": [
+    "Interpret the argument of a complex number"
+  ],
+  "prerequisites": "Cartesian coordinates",
+  "controls": "Mouse / touch",
+  "designProcess": "New minimal demonstration of direction selection.",
+  "status": "Demonstration",
+  "version": "0.1.0",
+  "credits": "New demonstration generated for this website prototype; not the original student game.",
+  "discipline": "Mathematics",
+  "languages": [
+    "en"
+  ]
+}

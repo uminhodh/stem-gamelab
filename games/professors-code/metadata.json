@@ -1,0 +1,28 @@
+{
+  "title": "The Professor’s Code",
+  "description": "Decode a professor’s dossier by evaluating polynomial functions and entering numerical answers.",
+  "domain": "Polynomial Functions",
+  "discipline": "Mathematics",
+  "objective": "Reinforce",
+  "status": "Prototype",
+  "controls": "Keyboard / Mouse",
+  "concepts": [
+    "Polynomial evaluation",
+    "Substitution",
+    "Order of operations"
+  ],
+  "learningObjectives": [
+    "Evaluate polynomial functions at specified inputs.",
+    "Apply powers and arithmetic in the correct order."
+  ],
+  "prerequisites": "Basic algebra and polynomial notation.",
+  "designProcess": "Narrative code-breaking with guided calculations, hints and feedback.",
+  "credits": "External scene photographs referenced from Wikimedia Commons; individual attribution and licences require verification. Authorship to be confirmed.",
+  "version": "0.1.0",
+  "languages": [
+    "pt",
+    "en",
+    "es"
+  ],
+  "thumbnail": "thumbnail.webp"
+}

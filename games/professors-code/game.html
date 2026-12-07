@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Código do Professor - Multilingue com Som (PT / EN / ES)</title>
+<style>
+    * { box-sizing: border-box; user-select: none; margin: 0; padding: 0; }
+    
+    body {
+        min-height: 100vh;
+        background: #05070a;
+        background-image: radial-gradient(circle at 50% 0%, #1a2538 0%, #05070a 70%);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        color: #e2e8f0;
+        display: flex; 
+        justify-content: center; 
+        align-items: center;
+        padding: 16px; 
+        overflow-x: hidden;
+    }
+    
+    #game-wrapper {
+        display: flex; 
+        flex-direction: column;
+        width: 100%; 
+        max-width: 1220px; 
+        min-height: 720px;
+        background: #0d111a;
+        border-radius: 16px;
+        box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 0 1px #1e293b, 0 0 40px rgba(77, 208, 255, 0.1);
+        overflow: hidden;
+        position: relative;
+    }
+
+    #top-bar {
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px 28px;
+        background: #080b12;
+        border-bottom: 1px solid #1e293b;
+    }
+
+    #top-bar h1 {
+        font-size: 1.25rem; 
+        font-weight: 800;
+        color: #fff; 
+        letter-spacing: 2px; 
+        text-transform: uppercase;
+        text-shadow: 0 0 10px rgba(77, 208, 255, 0.5);
+    }
+
+    .hud-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .hud-stats {
+        display: flex; 
+        gap: 18px; 
+        font-family: 'Courier New', Courier, monospace; 
+        font-size: 0.98rem;
+    }
+
+    .stat { display: flex; align-items: center; gap: 6px; color: #94a3b8; }
+    .stat span { color: #4dd0ff; font-weight: bold; }
+    .stat .gold { color: #ffd966; }
+    .stat .lives { color: #ff6b6b; letter-spacing: 2px; }
+
+    .lang-switcher {
+        display: flex;
+        gap: 4px;
+        background: #0d131f;
+        border: 1px solid #263449;
+        padding: 3px;
+        border-radius: 6px;
+    }
+    .lang-btn {
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.78rem;
+        font-weight: bold;
+        padding: 4px 8px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .lang-btn:hover { color: #fff; }
+    .lang-btn.active {
+        background: #4dd0ff;
+        color: #05070a;
+    }
+
+    #code-btn {
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid #334155;
+        color: #94a3b8;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.85rem;
+        padding: 7px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    #code-btn:hover {
+        color: #4dd0ff;
+        border-color: #4dd0ff;
+        background: rgba(77, 208, 255, 0.1);
+    }
+
+    #cipher-bar {
+        background: #060911;
+        border-bottom: 1px solid #1e293b;
+        padding: 10px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .cipher-label {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.8rem;
+        color: #64748b;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .cipher-nodes {
+        display: flex;
+        gap: 6px;
+        flex: 1;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .c-node {
+        width: 28px;
+        height: 24px;
+        border-radius: 4px;
+        background: #111827;
+        border: 1px solid #263449;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.75rem;
+        color: #475569;
+        transition: all 0.3s ease;
+    }
+    .c-node.active {
+        border-color: #4dd0ff;
+        color: #4dd0ff;
+        box-shadow: 0 0 8px rgba(77, 208, 255, 0.35);
+    }
+    .c-node.solved {
+        background: rgba(138, 255, 176, 0.16);
+        border-color: #8affb0;
+        color: #8affb0;
+        font-weight: bold;
+        box-shadow: 0 0 10px rgba(138, 255, 176, 0.3);
+    }
+
+    #main-content {
+        display: flex; 
+        flex: 1; 
+        overflow: hidden;
+    }
+
+    #story-side {
+        flex: 1.05;
+        padding: 26px;
+        display: flex; 
+        flex-direction: column;
+        border-right: 1px solid #1e293b;
+        background: linear-gradient(180deg, #0d111a 0%, #080b12 100%);
+    }
+    
+    .panel-title {
+        font-family: 'Courier New', Courier, monospace; 
+        font-size: 0.88rem;
+        color: #64748b; 
+        text-transform: uppercase; 
+        letter-spacing: 2px;
+        margin-bottom: 12px; 
+        display: flex; 
+        align-items: center; 
+        gap: 10px;
+    }
+    .panel-title::after {
+        content: ''; flex: 1; height: 1px; background: #1e293b;
+    }
+
+    #story-text {
+        font-size: 1.02rem; 
+        line-height: 1.62; 
+        color: #cbd5e1;
+        margin-bottom: 16px; 
+        flex-shrink: 0; 
+        min-height: 105px;
+    }
+    .highlight { color: #ffd966; font-weight: bold; }
+
+    #image-container {
+        flex: 1;
+        min-height: 290px;
+        background: #04060a;
+        border-radius: 12px;
+        border: 1px solid #1e293b;
+        position: relative;
+        overflow: hidden;
+        box-shadow: inset 0 0 50px rgba(0,0,0,1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    #scene-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        opacity: 0;
+        transition: opacity 0.45s ease, transform 0.6s ease;
+        filter: contrast(1.06) brightness(0.92);
+    }
+
+    #image-container:hover #scene-img {
+        transform: scale(1.02);
+    }
+    
+    #image-container::after {
+        content: '';
+        position: absolute; 
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(180deg, rgba(13,17,26,0.18) 0%, rgba(13,17,26,0.1) 55%, rgba(8,11,18,0.82) 100%);
+        pointer-events: none;
+    }
+    
+    .tape-label {
+        position: absolute; 
+        top: 15px; left: 15px;
+        background: rgba(255, 217, 102, 0.94); 
+        color: #05070a;
+        font-family: 'Courier New', Courier, monospace; 
+        font-size: 0.82rem; 
+        font-weight: bold;
+        padding: 5px 14px; 
+        border-radius: 3px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.65);
+        transform: rotate(-1.5deg); 
+        z-index: 10;
+        letter-spacing: 0.5px;
+    }
+
+    .photo-caption {
+        position: absolute;
+        bottom: 12px;
+        left: 15px;
+        right: 15px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.78rem;
+        color: #94a3b8;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    }
+
+    .rec-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #ff6b6b;
+        border-radius: 50%;
+        margin-right: 6px;
+        box-shadow: 0 0 8px #ff6b6b;
+        animation: pulse 1.2s infinite alternate;
+    }
+    
+    .loading-text {
+        position: absolute; 
+        top: 50%; left: 50%; 
+        transform: translate(-50%, -50%);
+        font-family: 'Courier New', Courier, monospace; 
+        color: #4dd0ff;
+        font-size: 1.05rem; 
+        z-index: 5; 
+        animation: pulse 1s infinite alternate;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .fallback-card {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 25px;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, #131b2e 0%, #070a10 100%);
+        color: #94a3b8;
+        font-family: 'Courier New', Courier, monospace;
+        z-index: 4;
+    }
+    .fallback-card .fb-badge {
+        border: 1px solid #ffd966;
+        color: #ffd966;
+        padding: 4px 12px;
+        font-size: 0.75rem;
+        margin-bottom: 12px;
+        border-radius: 4px;
+    }
+    .fallback-card .fb-desc {
+        font-size: 0.95rem;
+        color: #e2e8f0;
+        max-width: 380px;
+        line-height: 1.5;
+    }
+
+    @keyframes pulse { from { opacity: 0.45; } to { opacity: 1; } }
+
+    #terminal-side {
+        flex: 0.95;
+        padding: 28px;
+        display: flex; 
+        flex-direction: column; 
+        justify-content: space-between;
+        background: #0d111a;
+        position: relative;
+    }
+
+    .terminal-header {
+        font-family: 'Courier New', Courier, monospace; 
+        font-size: 0.95rem;
+        color: #8affb0; 
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        letter-spacing: 1px;
+    }
+    .deg-tag {
+        font-size: 0.75rem;
+        background: #162033;
+        border: 1px solid #2b3d5c;
+        color: #4dd0ff;
+        padding: 3px 8px;
+        border-radius: 4px;
+    }
+
+    .screen-box {
+        background: #030508;
+        border: 2px solid #1e293b;
+        border-radius: 10px;
+        padding: 20px 16px;
+        margin-bottom: 16px;
+        text-align: center;
+        box-shadow: inset 0 0 25px rgba(77, 208, 255, 0.12);
+        position: relative;
+        overflow: hidden;
+    }
+    .screen-box::before {
+        content: ''; 
+        position: absolute; 
+        top: 0; left: 0; right: 0; height: 2px;
+        background: linear-gradient(90deg, transparent, #4dd0ff, transparent);
+    }
+
+    .formula-func {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 1.85rem;
+        font-weight: bold;
+        color: #fff;
+        margin-bottom: 8px;
+        text-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+    }
+
+    .formula-ask {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 1.25rem;
+        color: #ffd966;
+        letter-spacing: 1px;
+    }
+
+    .scratch-step {
+        background: #090d16;
+        border: 1px solid #1e293b;
+        border-radius: 8px;
+        padding: 11px 14px;
+        margin-bottom: 10px;
+    }
+    .scratch-step label {
+        display: block;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.75rem;
+        color: #64748b;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        letter-spacing: 0.5px;
+    }
+    .sub-preview {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.98rem;
+        color: #cbd5e1;
+    }
+    .term-input {
+        width: 100%;
+        background: #04060b;
+        border: 1px solid #2c3b54;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 1.05rem;
+        color: #e2e8f0;
+        outline: none;
+        user-select: text;
+        transition: border-color 0.2s ease;
+    }
+    .term-input:focus {
+        border-color: #4dd0ff;
+    }
+
+    .decode-row {
+        display: flex;
+        gap: 10px;
+        align-items: stretch;
+    }
+    .decode-input {
+        flex: 1;
+        background: #04060b;
+        border: 2px solid #2c3b54;
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 1.35rem;
+        font-weight: bold;
+        color: #4dd0ff;
+        outline: none;
+        user-select: text;
+    }
+    .decode-input:focus {
+        border-color: #4dd0ff;
+        box-shadow: 0 0 15px rgba(77, 208, 255, 0.2);
+    }
+    .decode-input.correct {
+        border-color: #8affb0;
+        color: #8affb0;
+        background: rgba(138, 255, 176, 0.1);
+    }
+    .decode-input.wrong {
+        border-color: #ff6b6b;
+        color: #ff6b6b;
+        background: rgba(255, 107, 107, 0.1);
+        animation: shake 0.35s ease;
+    }
+
+    .decode-btn {
+        background: #4dd0ff;
+        color: #05070a;
+        border: none;
+        border-radius: 8px;
+        padding: 0 20px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 1rem;
+        font-weight: 800;
+        cursor: pointer;
+        letter-spacing: 1px;
+        transition: all 0.2s ease;
+    }
+    .decode-btn:hover {
+        background: #7ce0ff;
+    }
+
+    .hint-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+    }
+    .hint-btn {
+        background: rgba(255, 217, 102, 0.08);
+        border: 1px solid rgba(255, 217, 102, 0.35);
+        color: #ffd966;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.8rem;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .hint-btn:hover {
+        background: rgba(255, 217, 102, 0.18);
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-6px); }
+        75% { transform: translateX(6px); }
+    }
+
+    #feedback-msg {
+        margin-top: 12px;
+        padding: 10px 12px;
+        background: #070a12;
+        border-left: 3px solid #334155;
+        border-radius: 4px;
+        min-height: 54px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.88rem;
+        line-height: 1.45;
+        color: #94a3b8;
+    }
+    #feedback-msg.ok { border-left-color: #8affb0; color: #8affb0; }
+    #feedback-msg.warn { border-left-color: #ffd966; color: #ffd966; }
+    #feedback-msg.err { border-left-color: #ff6b6b; color: #ff6b6b; }
+
+    .overlay-screen {
+        position: absolute;
+        inset: 0;
+        background: rgba(5, 7, 10, 0.96);
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 32px;
+    }
+    .overlay-lang {
+        position: absolute;
+        top: 20px;
+        right: 26px;
+        display: flex;
+        gap: 6px;
+    }
+
+    .overlay-screen h2 {
+        font-size: 2.3rem;
+        font-weight: 800;
+        color: #4dd0ff;
+        margin-bottom: 14px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-shadow: 0 0 20px rgba(77, 208, 255, 0.35);
+    }
+
+    .overlay-screen p {
+        font-size: 1.05rem;
+        color: #cbd5e1;
+        max-width: 640px;
+        line-height: 1.65;
+        margin-bottom: 24px;
+    }
+
+    .briefing-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        max-width: 780px;
+        width: 100%;
+        margin-bottom: 26px;
+        text-align: left;
+    }
+    .b-card {
+        background: #0d131f;
+        border: 1px solid #1e293b;
+        border-radius: 8px;
+        padding: 14px;
+    }
+    .b-card strong {
+        display: block;
+        font-family: 'Courier New', Courier, monospace;
+        color: #ffd966;
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+    }
+    .b-card span {
+        font-size: 0.88rem;
+        color: #94a3b8;
+        line-height: 1.45;
+    }
+
+    .overlay-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .restart-btn {
+        background: #4dd0ff;
+        color: #05070a;
+        border: none;
+        border-radius: 8px;
+        padding: 14px 26px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        letter-spacing: 1px;
+        transition: all 0.2s ease;
+    }
+    .restart-btn:hover {
+        background: #7ce0ff;
+        transform: scale(1.02);
+    }
+    .restart-btn.guided {
+        background: #8affb0;
+        color: #04140a;
+    }
+    .restart-btn.guided:hover {
+        background: #b0ffca;
+    }
+
+    .end-metrics {
+        display: flex;
+        gap: 24px;
+        background: #0d131f;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px 28px;
+        margin-bottom: 26px;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    .end-metrics div strong {
+        display: block;
+        font-size: 1.4rem;
+        color: #ffd966;
+        margin-top: 4px;
+    }
+
+    #code-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(3, 5, 8, 0.92);
+        z-index: 100;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .modal-box {
+        background: #0d111a;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 820px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        box-shadow: 0 25px 80px rgba(0,0,0,0.95);
+    }
+
+    .modal-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-family: 'Courier New', Courier, monospace;
+        color: #8affb0;
+    }
+
+    .modal-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .modal-btn {
+        background: #1e293b;
+        color: #e2e8f0;
+        border: 1px solid #475569;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.85rem;
+        cursor: pointer;
+    }
+    .modal-btn:hover {
+        border-color: #4dd0ff;
+        color: #4dd0ff;
+    }
+
+    #source-textarea {
+        width: 100%;
+        height: 360px;
+        background: #05070a;
+        color: #94a3b8;
+        border: 1px solid #1e293b;
+        border-radius: 8px;
+        padding: 14px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.82rem;
+        resize: none;
+        user-select: text;
+    }
+
+    @media (max-width: 900px) {
+        #main-content { flex-direction: column; }
+        #story-side { border-right: none; border-bottom: 1px solid #1e293b; }
+    }
+</style>
+</head>
+<body>
+
+<div id="game-wrapper">
+    <div id="top-bar">
+        <h1 id="game-title">Dossiê: O Código do Professor</h1>
+        <div class="hud-right">
+            <div class="hud-stats">
+                <div class="stat"><span id="lbl-cam" style="color:#94a3b8;font-weight:normal;">CÂMARA</span> <span id="cam-num">00 / 12</span></div>
+                <div class="stat"><span id="lbl-pts" style="color:#94a3b8;font-weight:normal;">PONTOS</span> <span id="score-display" class="gold">0</span></div>
+                <div class="stat"><span id="lbl-best" style="color:#94a3b8;font-weight:normal;">RECORDE</span> <span id="best-display" class="gold">0</span></div>
+                <div class="stat"><span id="lbl-life" style="color:#94a3b8;font-weight:normal;">ENERGIA</span> <span id="lives-display" class="lives">❤❤❤</span></div>
+            </div>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn active" data-lang="pt">🇵🇹 PT</button>
+                <button type="button" class="lang-btn" data-lang="en">🇬🇧 EN</button>
+                <button type="button" class="lang-btn" data-lang="es">🇪🇸 ES</button>
+            </div>
+            <button id="sound-btn" class="modal-btn" type="button">🔊</button>
+            <button id="code-btn" type="button">&lt;/&gt; CÓDIGO</button>
+        </div>
+    </div>
+
+    <div id="cipher-bar">
+        <span class="cipher-label" id="cipher-lbl">Circuito do Cofre:</span>
+        <div class="cipher-nodes" id="cipher-nodes"></div>
+        <span class="cipher-label" id="cipher-status">0 / 12 CHAVES</span>
+    </div>
+
+    <div id="main-content">
+        <div id="story-side">
+            <div class="panel-title" id="panel-log-title">Registo de Investigação</div>
+            <div id="story-text">...</div>
+
+            <div id="image-container">
+                <div class="tape-label" id="proof-tag">PROVA #01</div>
+                <div class="loading-text" id="loading-msg">A REVELAR PROVA FOTOGRÁFICA...</div>
+                <img id="scene-img" alt="Evidence Photo" />
+                <div class="fallback-card" id="fallback-box">
+                    <div class="fb-badge" id="fb-title">REGISTO FOTOGRÁFICO #01</div>
+                    <div class="fb-desc" id="fb-desc">Prova documental arquivada.</div>
+                </div>
+                <div class="photo-caption">
+                    <span><i class="rec-dot"></i><span id="ev-verified">EVIDÊNCIA VERIFICADA</span></span>
+                    <span id="cam-code">CAM-01 // RAW</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="terminal-side">
+            <div>
+                <div class="terminal-header">
+                    <span id="term-hdr">&gt; TERMINAL DE DESCODIFICAÇÃO_</span>
+                    <span class="deg-tag" id="deg-tag">GRAU 1</span>
+                </div>
+
+                <div class="screen-box">
+                    <div class="formula-func" id="func-display">f(x) = ?</div>
+                    <div class="formula-ask" id="ask-display">Calcula f(?)</div>
+                </div>
+
+                <div class="scratch-step">
+                    <label id="s1-lbl">Passo 1 // Substituição na Expressão</label>
+                    <div class="sub-preview" id="sub-preview">f(a) = ...</div>
+                </div>
+
+                <div class="scratch-step">
+                    <label id="s2-lbl">Passo 2 // Rascunho dos Termos Intermédios (Opcional)</label>
+                    <input type="text" class="term-input" id="notes-input" placeholder="Ex: 12 - 2 - 3" autocomplete="off">
+                </div>
+
+                <div class="scratch-step">
+                    <label id="s3-lbl">Passo 3 // Código Numérico Exato (Desbloqueia Câmara)</label>
+                    <div class="decode-row">
+                        <input type="number" class="decode-input" id="code-input" placeholder="f(x) = ?" autocomplete="off">
+                        <button type="button" class="decode-btn" id="submit-btn">DESCODIFICAR</button>
+                    </div>
+                    <div class="hint-bar">
+                        <button type="button" class="hint-btn" id="hint-btn">💡 PISTA DE DECOMPOSIÇÃO (-20 PTS)</button>
+                        <span id="enter-hint" style="font-family:'Courier New',monospace;font-size:0.75rem;color:#64748b;">ENTER para submeter</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedback-msg"></div>
+        </div>
+    </div>
+
+    <!-- Ecrã Inicial -->
+    <div class="overlay-screen" id="start-screen">
+        <div class="overlay-lang">
+            <button type="button" class="lang-btn active" data-lang="pt">🇵🇹 Português</button>
+            <button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button>
+            <button type="button" class="lang-btn" data-lang="es">🇪🇸 Español</button>
+        </div>
+        <h2 id="start-title">Dossiê: O Código do Professor</h2>
+        <p id="start-desc"></p>
+        <div class="briefing-cards">
+            <div class="b-card">
+                <strong id="b1-t">01 // RACIOCÍNIO PASSO A PASSO</strong>
+                <span id="b1-d"></span>
+            </div>
+            <div class="b-card">
+                <strong id="b2-t">02 // DIAGNÓSTICO DE SEGURANÇA</strong>
+                <span id="b2-d"></span>
+            </div>
+            <div class="b-card">
+                <strong id="b3-t">03 // CIRCUITO DO COFRE</strong>
+                <span id="b3-d"></span>
+            </div>
+        </div>
+        <div class="overlay-actions">
+            <button class="restart-btn guided" id="start-guided-btn" type="button"></button>
+            <button class="restart-btn" id="start-cam1-btn" type="button"></button>
+        </div>
+    </div>
+
+    <!-- Ecrã Final -->
+    <div class="overlay-screen" id="end-screen" style="display:none;">
+        <div class="overlay-lang">
+            <button type="button" class="lang-btn active" data-lang="pt">🇵🇹 PT</button>
+            <button type="button" class="lang-btn" data-lang="en">🇬🇧 EN</button>
+            <button type="button" class="lang-btn" data-lang="es">🇪🇸 ES</button>
+        </div>
+        <h2 id="end-title"># FIM</h2>
+        <p id="end-desc"></p>
+        <div class="end-metrics">
+            <div><span id="m-score-lbl">PONTUAÇÃO</span><strong id="final-score">0</strong></div>
+            <div><span id="m-best-lbl">RECORDE</span><strong id="final-best">0</strong></div>
+            <div><span id="m-acc-lbl">PRECISÃO</span><strong id="final-acc">100%</strong></div>
+        </div>
+        <button class="restart-btn" id="restart-btn" type="button"></button>
+    </div>
+</div>
+
+<div id="code-modal">
+    <div class="modal-box">
+        <div class="modal-top">
+            <span id="modal-title">&gt; CÓDIGO-FONTE COMPLETO (HTML/CSS/JS)</span>
+            <div class="modal-actions">
+                <button class="modal-btn" id="copy-code-btn" type="button">COPIAR CÓDIGO</button>
+                <button class="modal-btn" id="close-modal-btn" type="button">FECHAR [X]</button>
+            </div>
+        </div>
+        <textarea id="source-textarea" readonly></textarea>
+    </div>
+</div>
+
+<script>
+const I18N = {
+  pt: {
+    gameTitle: 'Dossiê: O Código do Professor',
+    cam: 'CÂMARA', pts: 'PONTOS', best: 'RECORDE', energy: 'ENERGIA',
+    codeBtn: '</> CÓDIGO', cipherLbl: 'Circuito do Cofre:',
+    keysCount: (s, t) => `${s} / ${t} CHAVES`,
+    logTitle: 'Registo de Investigação',
+    calibTag: 'CALIBRAÇÃO #00', proofTag: n => `PROVA #${n}`,
+    loadingImg: 'A REVELAR PROVA FOTOGRÁFICA...',
+    fbTag: n => `REGISTO FOTOGRÁFICO #${n}`,
+    evVerified: 'EVIDÊNCIA VERIFICADA',
+    termHdr: '> TERMINAL DE DESCODIFICAÇÃO_',
+    guidedDeg: 'EXEMPLO GUIADO', degTag: d => `GRAU ${d}`,
+    askFmt: x => `Calcula f(${x})`,
+    s1: 'Passo 1 // Substituição na Expressão',
+    s2: 'Passo 2 // Rascunho dos Termos Intermédios (Opcional)',
+    s2Ph: 'Ex: 12 - 2 - 3',
+    s3: 'Passo 3 // Código Numérico Exato (Desbloqueia Câmara)',
+    decodeBtn: 'DESCODIFICAR',
+    hintBtn: '💡 PISTA DE DECOMPOSIÇÃO (-20 PTS)',
+    enterHint: 'ENTER para submeter',
+    startTitle: 'Dossiê: O Código do Professor',
+    startDesc: 'Foste convocado de urgência ao gabinete encerrado do Professor. Para abrir o cofre final e recuperar a investigação desaparecida, terás de analisar <span class="highlight">12 provas fotográficas</span> e introduzir o valor numérico exato de cada função polinomial no terminal.',
+    b1t: '01 // RACIOCÍNIO PASSO A PASSO',
+    b1d: 'Usa o bloco de rascunho do terminal para substituir <em>x</em>, calcular primeiro as potências e evitar erros de sinal.',
+    b2t: '02 // DIAGNÓSTICO DE SEGURANÇA',
+    b2d: 'Se falhares a 1.ª tentativa, o terminal analisa o tipo de erro antes de consumir energia do sistema.',
+    b3t: '03 // CIRCUITO DO COFRE',
+    b3d: 'Cada código correto ilumina um nó do circuito superior até libertar a combinação final.',
+    startGuided: 'INICIAR PELO CASO 00 (EXEMPLO GUIADO)',
+    startCam1: 'AVANÇAR PARA A CÂMARA 01',
+    restartBtn: 'INICIAR NOVA INVESTIGAÇÃO',
+    mScore: 'PONTUAÇÃO', mBest: 'RECORDE', mAcc: 'PRECISÃO',
+    modalTitle: '> CÓDIGO-FONTE COMPLETO (HTML/CSS/JS)',
+    copyBtn: 'COPIAR CÓDIGO', copiedBtn: 'COPIADO!', closeBtn: 'FECHAR [X]',
+    fbGuided: '> [MODO GUIADO] Substituímos x=3 e somámos 6 + 1 = 7. Clica em DESCODIFICAR para validar.',
+    fbReady: '> Calcula o valor numérico exato e prime DESCODIFICAR.',
+    fbEmpty: '> ALERTA: Introduz um valor numérico antes de descodificar.',
+    fbOk: (pts, ans) => `>> ACESSO AUTORIZADO (+${pts} PTS). CHAVE [${ans}] REGISTADA NO CIRCUITO...`,
+    fbGuidedOk: '>> CALIBRAÇÃO CONCLUÍDA! A INICIAR CÂMARA 01...',
+    fbOut: diag => `>> ENERGIA ESGOTADA. TERMINAL BLOQUEADO. (${diag})`,
+    fbErr2: diag => `>> 2.ª FALHA (-1 ENERGIA): ${diag}`,
+    fbErr1: (val, diag) => `>> CÓDIGO INCORRETO [${val}]: ${diag} (Tens mais 1 tentativa sem perder energia)`,
+    fbHint: bd => `> [PISTA DE DECOMPOSIÇÃO] Cada parcela calculada dá: ${bd}. Soma/subtrai para obter o código final.`,
+    diagSign: 'Erro de sinal: o valor absoluto coincide, mas o sinal final está invertido.',
+    diagPow2: 'Prioridade das operações: calcula primeiro x² antes de multiplicar pelo coeficiente.',
+    diagPow3: 'Atenção à potência cúbica: lembra-te que 2³ = 8 antes de multiplicar pelo coeficiente.',
+    diagPow4: 'Potência de 4.º grau: calcula 2⁴ = 16 primeiro e só depois multiplica pelo coeficiente.',
+    diagSub: 'Verifica cuidadosamente as subtrações entre os termos (resultado negativo ou nulo).',
+    diagGen: 'Revê cada parcela no passo 2 antes de efetuar a soma final.',
+    winTitle: '# CASO RESOLVIDO',
+    winDesc: 'Descodificaste todas as 12 provas do terminal, completaste o circuito do cofre e recuperaste o dossiê completo do Professor!',
+    loseTitle: '# TERMINAL BLOQUEADO',
+    loseDesc: 'Ficaste sem energia antes de concluir a investigação. Revê a prioridade das operações e reinicia o terminal.'
+  },
+  en: {
+    gameTitle: "Dossier: The Professor's Code",
+    cam: 'CHAMBER', pts: 'SCORE', best: 'BEST', energy: 'ENERGY',
+    codeBtn: '</> CODE', cipherLbl: 'Vault Circuit:',
+    keysCount: (s, t) => `${s} / ${t} KEYS`,
+    logTitle: 'Investigation Log',
+    calibTag: 'CALIBRATION #00', proofTag: n => `EVIDENCE #${n}`,
+    loadingImg: 'DEVELOPING PHOTOGRAPHIC EVIDENCE...',
+    fbTag: n => `PHOTOGRAPHIC RECORD #${n}`,
+    evVerified: 'VERIFIED EVIDENCE',
+    termHdr: '> DECRYPTION TERMINAL_',
+    guidedDeg: 'GUIDED EXAMPLE', degTag: d => `DEGREE ${d}`,
+    askFmt: x => `Compute f(${x})`,
+    s1: 'Step 1 // Substitute into Expression',
+    s2: 'Step 2 // Intermediate Terms Scratchpad (Optional)',
+    s2Ph: 'e.g. 12 - 2 - 3',
+    s3: 'Step 3 // Exact Numerical Code (Unlocks Chamber)',
+    decodeBtn: 'DECRYPT',
+    hintBtn: '💡 BREAKDOWN HINT (-20 PTS)',
+    enterHint: 'Press ENTER to submit',
+    startTitle: "Dossier: The Professor's Code",
+    startDesc: 'You have been urgently summoned to the Professor’s locked study. To open the final vault and recover the missing research, analyze <span class="highlight">12 photographic pieces of evidence</span> and enter the exact numerical value of each polynomial function into the terminal.',
+    b1t: '01 // STEP-BY-STEP REASONING',
+    b1d: 'Use the terminal scratchpad to substitute <em>x</em>, evaluate powers first, and avoid sign errors.',
+    b2t: '02 // SECURITY DIAGNOSTICS',
+    b2d: 'If your 1st attempt is wrong, the terminal diagnoses the error type before draining system energy.',
+    b3t: '03 // VAULT CIRCUIT',
+    b3d: 'Each correct code illuminates a node in the top circuit until the final combination unlocks.',
+    startGuided: 'START WITH CASE 00 (GUIDED EXAMPLE)',
+    startCam1: 'PROCEED TO CHAMBER 01',
+    restartBtn: 'START NEW INVESTIGATION',
+    mScore: 'SCORE', mBest: 'BEST', mAcc: 'ACCURACY',
+    modalTitle: '> FULL SOURCE CODE (HTML/CSS/JS)',
+    copyBtn: 'COPY CODE', copiedBtn: 'COPIED!', closeBtn: 'CLOSE [X]',
+    fbGuided: '> [GUIDED MODE] We substituted x=3 and added 6 + 1 = 7. Click DECRYPT to verify.',
+    fbReady: '> Compute the exact numerical value and click DECRYPT.',
+    fbEmpty: '> ALERT: Enter a numerical value before decrypting.',
+    fbOk: (pts, ans) => `>> ACCESS GRANTED (+${pts} PTS). KEY [${ans}] LOGGED IN CIRCUIT...`,
+    fbGuidedOk: '>> CALIBRATION COMPLETE! INITIALIZING CHAMBER 01...',
+    fbOut: diag => `>> ENERGY DEPLETED. TERMINAL LOCKED. (${diag})`,
+    fbErr2: diag => `>> 2ND FAILURE (-1 ENERGY): ${diag}`,
+    fbErr1: (val, diag) => `>> INCORRECT CODE [${val}]: ${diag} (1 attempt left without losing energy)`,
+    fbHint: bd => `> [BREAKDOWN HINT] Each evaluated term gives: ${bd}. Add/subtract to get the final code.`,
+    diagSign: 'Sign error: the magnitude matches, but the final sign is inverted.',
+    diagPow2: 'Order of operations: evaluate x² first before multiplying by the coefficient.',
+    diagPow3: 'Watch the cubic power: remember that 2³ = 8 before multiplying by the coefficient.',
+    diagPow4: '4th-degree power: evaluate 2⁴ = 16 first and then multiply by the coefficient.',
+    diagSub: 'Check the subtractions between terms carefully (negative or zero result).',
+    diagGen: 'Review each term in Step 2 before performing the final addition.',
+    winTitle: '# CASE SOLVED',
+    winDesc: "You decrypted all 12 terminal proofs, completed the vault circuit, and recovered the Professor's full dossier!",
+    loseTitle: '# TERMINAL LOCKED',
+    loseDesc: 'You ran out of energy before completing the investigation. Review order of operations and restart the terminal.'
+  },
+  es: {
+    gameTitle: 'Expediente: El Código del Profesor',
+    cam: 'CÁMARA', pts: 'PUNTOS', best: 'RÉCORD', energy: 'ENERGÍA',
+    codeBtn: '</> CÓDIGO', cipherLbl: 'Circuito de la Bóveda:',
+    keysCount: (s, t) => `${s} / ${t} LLAVES`,
+    logTitle: 'Registro de Investigación',
+    calibTag: 'CALIBRACIÓN #00', proofTag: n => `PRUEBA #${n}`,
+    loadingImg: 'REVELANDO PRUEBA FOTOGRÁFICA...',
+    fbTag: n => `REGISTRO FOTOGRÁFICO #${n}`,
+    evVerified: 'EVIDENCIA VERIFICADA',
+    termHdr: '> TERMINAL DE DESCIFRADO_',
+    guidedDeg: 'EJEMPLO GUIADO', degTag: d => `GRADO ${d}`,
+    askFmt: x => `Calcula f(${x})`,
+    s1: 'Paso 1 // Sustitución en la Expresión',
+    s2: 'Paso 2 // Borrador de Términos Intermedios (Opcional)',
+    s2Ph: 'Ej: 12 - 2 - 3',
+    s3: 'Paso 3 // Código Numérico Exacto (Desbloquea Cámara)',
+    decodeBtn: 'DESCIFRAR',
+    hintBtn: '💡 PISTA DE DESCOMPOSICIÓN (-20 PTS)',
+    enterHint: 'ENTER para enviar',
+    startTitle: 'Expediente: El Código del Profesor',
+    startDesc: 'Has sido convocado de urgencia al despacho cerrado del Profesor. Para abrir la caja fuerte final y recuperar la investigación desaparecida, analiza <span class="highlight">12 pruebas fotográficas</span> e introduce el valor numérico exacto de cada función polinómica en el terminal.',
+    b1t: '01 // RAZONAMIENTO PASO A PASO',
+    b1d: 'Usa el bloc de borrador del terminal para sustituir <em>x</em>, calcular primero las potencias y evitar errores de signo.',
+    b2t: '02 // DIAGNÓSTICO DE SEGURIDAD',
+    b2d: 'Si fallas el 1.er intento, el terminal analiza el tipo de error antes de consumir energía del sistema.',
+    b3t: '03 // CIRCUITO DE LA BÓVEDA',
+    b3d: 'Cada código correcto ilumina un nodo del circuito superior hasta liberar la combinación final.',
+    startGuided: 'INICIAR POR EL CASO 00 (EJEMPLO GUIADO)',
+    startCam1: 'AVANZAR A LA CÁMARA 01',
+    restartBtn: 'INICIAR NUEVA INVESTIGACIÓN',
+    mScore: 'PUNTUACIÓN', mBest: 'RÉCORD', mAcc: 'PRECISIÓN',
+    modalTitle: '> CÓDIGO FUENTE COMPLETO (HTML/CSS/JS)',
+    copyBtn: 'COPIAR CÓDIGO', copiedBtn: '¡COPIADO!', closeBtn: 'CERRAR [X]',
+    fbGuided: '> [MODO GUIADO] Sustituimos x=3 y sumamos 6 + 1 = 7. Pulsa DESCIFRAR para validar.',
+    fbReady: '> Calcula el valor numérico exacto y pulsa DESCIFRAR.',
+    fbEmpty: '> ALERTA: Introduce un valor numérico antes de descifrar.',
+    fbOk: (pts, ans) => `>> ACCESO AUTORIZADO (+${pts} PTS). LLAVE [${ans}] REGISTRADA EN EL CIRCUITO...`,
+    fbGuidedOk: '>> ¡CALIBRACIÓN COMPLETADA! INICIANDO CÁMARA 01...',
+    fbOut: diag => `>> ENERGÍA AGOTADA. TERMINAL BLOQUEADO. (${diag})`,
+    fbErr2: diag => `>> 2.º FALLO (-1 ENERGÍA): ${diag}`,
+    fbErr1: (val, diag) => `>> CÓDIGO INCORRECTO [${val}]: ${diag} (Te queda 1 intento sin perder energía)`,
+    fbHint: bd => `> [PISTA DE DESCOMPOSICIÓN] Cada término calculado da: ${bd}. Suma/resta para obtener el código final.`,
+    diagSign: 'Error de signo: el valor absoluto coincide, pero el signo final está invertido.',
+    diagPow2: 'Prioridad de operaciones: calcula primero x² antes de multiplicar por el coeficiente.',
+    diagPow3: 'Atención a la potencia cúbica: recuerda que 2³ = 8 antes de multiplicar por el coeficiente.',
+    diagPow4: 'Potencia de 4.º grado: calcula 2⁴ = 16 primero y luego multiplica por el coeficiente.',
+    diagSub: 'Revisa con cuidado las restas entre los términos (resultado negativo o nulo).',
+    diagGen: 'Revisa cada término en el paso 2 antes de efectuar la suma final.',
+    winTitle: '# CASO RESUELTO',
+    winDesc: '¡Descifraste las 12 pruebas del terminal, completaste el circuito de la bóveda y recuperaste el expediente completo del Profesor!',
+    loseTitle: '# TERMINAL BLOQUEADO',
+    loseDesc: 'Te quedaste sin energía antes de concluir la investigación. Repasa la prioridad de operaciones y reinicia el terminal.'
+  }
+};
+
+const guidedLevel = {
+    isGuided: true,
+    story: {
+      pt: '<span class="highlight">[CALIBRAÇÃO DO TERMINAL]</span> Antes de analisares as provas reais, testa o terminal com esta nota de calibração deixada pelo Professor na entrada do laboratório.',
+      en: '<span class="highlight">[TERMINAL CALIBRATION]</span> Before examining the real evidence, test the terminal with this calibration note left by the Professor at the lab entrance.',
+      es: '<span class="highlight">[CALIBRACIÓN DEL TERMINAL]</span> Antes de analizar las pruebas reales, prueba el terminal con esta nota de calibración dejada por el Profesor en la entrada del laboratorio.'
+    },
+    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Einstein_formula_on_blackboard_20190401.jpg?width=900',
+    fallbackDesc: {
+      pt: 'Quadro negro de calibração no laboratório do Professor.',
+      en: "Calibration blackboard in the Professor's laboratory.",
+      es: 'Pizarra de calibración en el laboratorio del Profesor.'
+    },
+    func: 'f(x) = 2x + 1',
+    evalX: 3,
+    sub: 'f(3) = 2·(3) + 1 = 6 + 1',
+    breakdown: '6 + 1',
+    deg: 1,
+    answer: 7,
+    hintType: 'deg1'
+};
+
+const levels = [
+    {
+        story: {
+          pt: 'Na entrada do gabinete, encontras <span class="highlight">uma folha de papel rasgada e amarrotada</span> caída no chão. Alguém tentou destruir este rascunho antes de sair, mas ainda se lê a primeira função.',
+          en: 'At the study entrance, you find <span class="highlight">a torn and crumpled sheet of paper</span> on the floor. Someone tried to destroy this draft before leaving, but the first function is still legible.',
+          es: 'En la entrada del despacho encuentras <span class="highlight">una hoja de papel rasgada y arrugada</span> en el suelo. Alguien intentó destruir este borrador antes de salir, pero aún se lee la primera función.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Torn_Ripped_Wrinkled_Damaged_Paper_Free_High_Resolution_Texture_Creative_Commons_(8077074905).jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de uma folha de papel rasgada e amarrotada.', en: 'Photograph of a torn and crumpled sheet of paper.', es: 'Fotografía de una hoja de papel rasgada y arrugada.' },
+        func: 'f(x) = 3x² - x - 3', evalX: 2, sub: 'f(2) = 3·(2)² - (2) - 3', breakdown: '12 - 2 - 3', deg: 2, answer: 7, hintType: 'pow2'
+    },
+    {
+        story: {
+          pt: 'Sobre o rebordo da estante está <span class="highlight">um relógio de bolso antigo</span> com a tampa aberta. Os ponteiros ficaram parados no exato minuto em que o alarme silencioso foi ativado.',
+          en: 'Resting on the bookshelf ledge is <span class="highlight">an antique pocket watch</span> with its lid open. Its hands stopped at the exact minute the silent alarm was triggered.',
+          es: 'Sobre el borde de la estantería hay <span class="highlight">un reloj de bolsillo antiguo</span> con la tapa abierta. Las manecillas se detuvieron en el minuto exacto en que se activó la alarma silenciosa.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vienna_-_Vintage_pocket_watch_-_0598.jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de um relógio de bolso antigo.', en: 'Photograph of an antique pocket watch.', es: 'Fotografía de un reloj de bolsillo antiguo.' },
+        func: 'f(x) = 3x² - 2x - 1', evalX: 2, sub: 'f(2) = 3·(2)² - 2·(2) - 1', breakdown: '12 - 4 - 1', deg: 2, answer: 7, hintType: 'pow2'
+    },
+    {
+        story: {
+          pt: 'Na parede da sala privada há <span class="highlight">um quadro negro coberto de equações escritas a giz</span>. No canto inferior direito, o professor deixou o cálculo que desbloqueia o segundo painel.',
+          en: 'On the wall of the private room hangs <span class="highlight">a blackboard covered in chalk equations</span>. In the bottom-right corner, the Professor left the calculation that unlocks the second panel.',
+          es: 'En la pared de la sala privada hay <span class="highlight">una pizarra cubierta de ecuaciones escritas con tiza</span>. En la esquina inferior derecha, el profesor dejó el cálculo que desbloquea el segundo panel.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Einstein_formula_on_blackboard_20190401.jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de um quadro negro com fórmulas escritas a giz.', en: 'Photograph of a blackboard with chalk formulas.', es: 'Fotografía de una pizarra con fórmulas escritas con tiza.' },
+        func: 'f(x) = x³ + x² - 3', evalX: 1, sub: 'f(1) = (1)³ + (1)² - 3', breakdown: '1 + 1 - 3', deg: 3, answer: -1, hintType: 'sign'
+    },
+    {
+        story: {
+          pt: 'Dentro de uma caixa metálica encontra-se <span class="highlight">um molho de chaves antigas de latão</span>. Uma etiqueta presa na argola indica o valor de entrada para o terminal.',
+          en: 'Inside a metal box lies <span class="highlight">a bunch of old brass keys</span>. A tag attached to the ring indicates the input value for the terminal.',
+          es: 'Dentro de una caja metálica se encuentra <span class="highlight">un manojo de llaves antiguas de latón</span>. Una etiqueta sujeta en la anilla indica el valor de entrada para el terminal.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Metal_brass_keys.jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de chaves antigas de metal em latão.', en: 'Photograph of old brass metal keys.', es: 'Fotografía de llaves antiguas de metal en latón.' },
+        func: 'f(x) = 2x³ + 2x² + 1', evalX: 2, sub: 'f(2) = 2·(2)³ + 2·(2)² + 1', breakdown: '16 + 8 + 1', deg: 3, answer: 25, hintType: 'pow3'
+    },
+    {
+        story: {
+          pt: 'Em cima da secretária está <span class="highlight">uma caneca branca com café ao lado de um computador portátil desligado</span>. O ecrã bloqueado pede o resultado numérico da expressão seguinte.',
+          en: 'On top of the desk sits <span class="highlight">a white coffee mug next to a powered-off laptop</span>. The locked screen requests the numerical output of the following expression.',
+          es: 'Encima del escritorio hay <span class="highlight">una taza blanca con café junto a un ordenador portátil apagado</span>. La pantalla bloqueada pide el resultado numérico de la siguiente expresión.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Laptop_and_coffee_on_a_desk.jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de uma caneca de café ao lado de um computador portátil numa secretária.', en: 'Photograph of a coffee mug next to a laptop on a desk.', es: 'Fotografía de una taza de café junto a un portátil en un escritorio.' },
+        func: 'f(x) = 2x³ - x² + 1', evalX: 2, sub: 'f(2) = 2·(2)³ - (2)² + 1', breakdown: '16 - 4 + 1', deg: 3, answer: 13, hintType: 'pow3'
+    },
+    {
+        story: {
+          pt: 'A porta do arquivo está presa por <span class="highlight">um cadeado pesado de latão com a respetiva chave</span> ainda inserida na fechadura, mas o trinco eletrónico exige o código.',
+          en: 'The archive door is secured by <span class="highlight">a heavy brass padlock with its key</span> still inserted in the keyhole, yet the electronic latch demands the code.',
+          es: 'La puerta del archivo está cerrada con <span class="highlight">un pesado candado de latón con su llave</span> aún puesta en la cerradura, pero el pestillo electrónico exige el código.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brass_padlock_with_key.jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de um cadeado de latão com chave.', en: 'Photograph of a brass padlock with key.', es: 'Fotografía de un candado de latón con llave.' },
+        func: 'f(x) = x⁴ - 2x² - 3', evalX: 1, sub: 'f(1) = (1)⁴ - 2·(1)² - 3', breakdown: '1 - 2 - 3', deg: 4, answer: -4, hintType: 'sign'
+    },
+    {
+        story: {
+          pt: 'Na bancada técnica encontras <span class="highlight">um gravador de fita magnético antigo e várias cassetes</span>. A fita parou mesmo no momento em que o professor ditou esta fórmula.',
+          en: 'On the technical workbench you find <span class="highlight">a vintage reel-to-reel magnetic tape recorder and cassettes</span>. The tape stopped at the exact moment the Professor dictated this formula.',
+          es: 'En el banco técnico encuentras <span class="highlight">una grabadora de cinta magnética antigua y varios casetes</span>. La cinta se detuvo justo cuando el profesor dictó esta fórmula.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vintage_Reel-to-Reel_Tape_Recorder_%26_Cassette_Collection.jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de um gravador de fita antigo e cassetes.', en: 'Photograph of a vintage tape recorder and cassettes.', es: 'Fotografía de una grabadora de cinta antigua y casetes.' },
+        func: 'f(x) = 2x⁴ + 2x² - 3', evalX: 2, sub: 'f(2) = 2·(2)⁴ + 2·(2)² - 3', breakdown: '32 + 8 - 3', deg: 4, answer: 37, hintType: 'pow4'
+    },
+    {
+        story: {
+          pt: 'Sobre a mesa de cartografia repousa <span class="highlight">uma bússola antiga pousada sobre um mapa</span> com anotações de coordenadas. O ponteiro aponta diretamente para a próxima pista.',
+          en: 'On the cartography table rests <span class="highlight">an antique compass lying over a map</span> annotated with coordinates. The needle points directly toward the next clue.',
+          es: 'Sobre la mesa de cartografía reposa <span class="highlight">una brújula antigua sobre un mapa</span> con anotaciones de coordenadas. La aguja apunta directamente hacia la siguiente pista.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Compass_Study_(4925267732).jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de uma bússola antiga sobre um mapa.', en: 'Photograph of an antique compass on a map.', es: 'Fotografía de una brújula antigua sobre un mapa.' },
+        func: 'f(x) = x', evalX: 1, sub: 'f(1) = 1', breakdown: '1', deg: 1, answer: 1, hintType: 'deg1'
+    },
+    {
+        story: {
+          pt: 'À luz quente de um candeeiro, vês <span class="highlight">uma máquina de escrever clássica ao lado de um telefone antigo</span> sobre a mesa de madeira. No rolo ficou datilografada uma nova função.',
+          en: 'Under the warm glow of a lamp, you see <span class="highlight">a classic typewriter next to a vintage telephone</span> on a wooden desk. A new function was typed onto the roller sheet.',
+          es: 'A la cálida luz de una lámpara ves <span class="highlight">una máquina de escribir clásica junto a un teléfono antiguo</span> sobre la mesa de madera. En el rodillo quedó mecanografiada una nueva función.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vintage_telephone_and_typewriter_on_wooden_table_illuminated_by_soft_lamp_light_in_cozy_room_setting.jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de uma máquina de escrever e um telefone antigo numa mesa de madeira.', en: 'Photograph of a typewriter and vintage telephone on a wooden table.', es: 'Fotografía de una máquina de escribir y un teléfono antiguo sobre una mesa de madera.' },
+        func: 'f(x) = 2x² - 1', evalX: 2, sub: 'f(2) = 2·(2)² - 1', breakdown: '8 - 1', deg: 2, answer: 7, hintType: 'pow2'
+    },
+    {
+        story: {
+          pt: 'Numa folha de carta manuscrita está pousada <span class="highlight">uma caneta de tinta permanente com manchas de tinta preta</span> fresca junto ao bico. O último cálculo ficou escrito à mão.',
+          en: 'Resting on a handwritten letter is <span class="highlight">a fountain pen with fresh black ink blots</span> near the nib. The calculation was written by hand.',
+          es: 'Sobre una hoja de carta manuscrita reposa <span class="highlight">una pluma estilográfica con manchas de tinta negra</span> fresca junto al plumín. El cálculo quedó escrito a mano.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ink_Filler_Fountain_Pen_Write_Edited_inkblot_ink_closeup2020.jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de uma caneta de tinta permanente com manchas de tinta.', en: 'Photograph of a fountain pen with ink blots.', es: 'Fotografía de una pluma estilográfica con manchas de tinta.' },
+        func: 'f(x) = 3x² - x + 2', evalX: 2, sub: 'f(2) = 3·(2)² - (2) + 2', breakdown: '12 - 2 + 2', deg: 2, answer: 12, hintType: 'pow2'
+    },
+    {
+        story: {
+          pt: 'Escondido atrás da torre do computador estava <span class="highlight">um disco rígido externo com o seu cabo USB</span>. Para montar a partição encriptada, introduz o valor correto.',
+          en: 'Hidden behind the computer tower was <span class="highlight">an external hard drive with its USB cable</span>. To mount the encrypted partition, enter the exact value.',
+          es: 'Escondido detrás de la torre del ordenador había <span class="highlight">un disco duro externo con su cable USB</span>. Para montar la partición cifrada, introduce el valor correcto.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Typical_External_Hard_Drive.JPG?width=900',
+        fallbackDesc: { pt: 'Fotografia de um disco rígido externo e cabo USB.', en: 'Photograph of an external hard drive and USB cable.', es: 'Fotografía de un disco duro externo y cable USB.' },
+        func: 'f(x) = 2x³ - x² - 1', evalX: 1, sub: 'f(1) = 2·(1)³ - (1)² - 1', breakdown: '2 - 1 - 1', deg: 3, answer: 0, hintType: 'sign'
+    },
+    {
+        story: {
+          pt: 'No fundo do compartimento secreto surge <span class="highlight">um cofre metálico com fechadura de combinação</span>. Resolve este último cálculo para abrir o dossiê final do professor.',
+          en: 'At the back of the secret compartment stands <span class="highlight">a metal combination safe</span>. Solve this final calculation to unlock the Professor’s complete dossier.',
+          es: 'Al fondo del compartimento secreto aparece <span class="highlight">una caja fuerte metálica con cerradura de combinación</span>. Resuelve este último cálculo para abrir el expediente final del profesor.'
+        },
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Security_Safe_Deposit_Coin_Bank.jpg?width=900',
+        fallbackDesc: { pt: 'Fotografia de um cofre metálico com fechadura de combinação.', en: 'Photograph of a metal combination safe.', es: 'Fotografía de una caja fuerte metálica con cerradura de combinación.' },
+        func: 'f(x) = 2x⁴ - x² - 1', evalX: 2, sub: 'f(2) = 2·(2)⁴ - (2)² - 1', breakdown: '32 - 4 - 1', deg: 4, answer: 27, hintType: 'pow4'
+    }
+];
+
+const safeStorage = (() => { const memory = new Map(); return { getItem(key) { try { return window.localStorage.getItem(key); } catch { return memory.get(key) ?? null; } }, setItem(key, value) { try { window.localStorage.setItem(key, value); } catch { memory.set(key, String(value)); } } }; })();
+let currentLang = safeStorage.getItem('prof_code_lang') || 'pt';
+if(!I18N[currentLang]) currentLang = 'pt';
+
+let currentLevel = 0;
+let lives = 3;
+let score = 0;
+let bestScore = parseInt(safeStorage.getItem('prof_code_best') || '0', 10);
+let locked = false;
+let attemptsThisLevel = 0;
+let usedHintThisLevel = false;
+let totalAttempts = 0;
+let correctAttempts = 0;
+let solvedKeys = new Array(levels.length).fill(null);
+let lastFbState = { key: 'ready', args: [] };
+let lastEndState = null;
+
+
+// --- Motor de Som Web Audio API (sem dependências externas) ---
+const SFX = (function(){
+  let ctx = null;
+  let muted = safeStorage.getItem('game_muted') === '1';
+
+  function ensureCtx(){
+    if(!ctx){
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if(AudioCtx) ctx = new AudioCtx();
+    }
+    if(ctx && ctx.state === 'suspended'){
+      ctx.resume().catch(()=>{});
+    }
+    return ctx;
+  }
+
+  function tone(freq, type, duration, delay, gainVal, endFreq){
+    if(muted) return;
+    const c = ensureCtx();
+    if(!c) return;
+    const start = c.currentTime + (delay || 0);
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, start);
+    if(endFreq){
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), start + duration);
+    }
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.linearRampToValueAtTime(gainVal || 0.08, start + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(start);
+    osc.stop(start + duration + 0.02);
+  }
+
+  return {
+    isMuted: () => muted,
+    setMuted: (val) => {
+      muted = !!val;
+      safeStorage.setItem('game_muted', muted ? '1' : '0');
+      if(!muted) ensureCtx();
+    },
+    toggleMute: () => {
+      SFX.setMuted(!muted);
+      if(!muted) tone(520, 'sine', 0.09, 0, 0.07, 680);
+      return muted;
+    },
+    click: () => tone(560, 'triangle', 0.05, 0, 0.05, 420),
+    jump: (isDouble) => {
+      if(isDouble) tone(360, 'triangle', 0.14, 0, 0.08, 760);
+      else tone(260, 'sine', 0.13, 0, 0.08, 540);
+    },
+    coin: () => {
+      tone(987.77, 'sine', 0.08, 0, 0.08);
+      tone(1318.51, 'sine', 0.16, 0.07, 0.08);
+    },
+    success: () => {
+      tone(523.25, 'triangle', 0.11, 0, 0.08);
+      tone(659.25, 'triangle', 0.11, 0.09, 0.08);
+      tone(783.99, 'triangle', 0.14, 0.18, 0.08);
+      tone(1046.50, 'sine', 0.25, 0.27, 0.09);
+    },
+    error: () => {
+      tone(220, 'sawtooth', 0.14, 0, 0.06, 155);
+      tone(175, 'sawtooth', 0.18, 0.12, 0.06, 120);
+    },
+    hurt: () => {
+      tone(190, 'sawtooth', 0.12, 0, 0.08, 95);
+      tone(130, 'square', 0.22, 0.09, 0.06, 65);
+    },
+    hint: () => {
+      tone(660, 'sine', 0.08, 0, 0.06, 880);
+      tone(880, 'sine', 0.12, 0.07, 0.06, 1100);
+    },
+    levelUp: () => {
+      tone(587.33, 'triangle', 0.1, 0, 0.08);
+      tone(783.99, 'triangle', 0.1, 0.09, 0.08);
+      tone(987.77, 'triangle', 0.22, 0.18, 0.09);
+    },
+    gameOver: () => {
+      tone(392.00, 'sawtooth', 0.18, 0, 0.07, 349.23);
+      tone(329.63, 'sawtooth', 0.18, 0.18, 0.07, 293.66);
+      tone(261.63, 'sawtooth', 0.35, 0.36, 0.08, 146.83);
+    }
+  };
+})();
+
+const camNumEl = document.getElementById('cam-num');
+const scoreEl = document.getElementById('score-display');
+const bestEl = document.getElementById('best-display');
+const livesEl = document.getElementById('lives-display');
+const cipherNodesEl = document.getElementById('cipher-nodes');
+const cipherStatusEl = document.getElementById('cipher-status');
+const storyTextEl = document.getElementById('story-text');
+const proofTagEl = document.getElementById('proof-tag');
+const camCodeEl = document.getElementById('cam-code');
+const loadingMsgEl = document.getElementById('loading-msg');
+const sceneImgEl = document.getElementById('scene-img');
+const fallbackBoxEl = document.getElementById('fallback-box');
+const fbTitleEl = document.getElementById('fb-title');
+const fbDescEl = document.getElementById('fb-desc');
+const degTagEl = document.getElementById('deg-tag');
+const funcDisplayEl = document.getElementById('func-display');
+const askDisplayEl = document.getElementById('ask-display');
+const subPreviewEl = document.getElementById('sub-preview');
+const notesInputEl = document.getElementById('notes-input');
+const codeInputEl = document.getElementById('code-input');
+const feedbackMsgEl = document.getElementById('feedback-msg');
+const startScreenEl = document.getElementById('start-screen');
+const endScreenEl = document.getElementById('end-screen');
+const endTitleEl = document.getElementById('end-title');
+const endDescEl = document.getElementById('end-desc');
+
+bestEl.textContent = bestScore;
+
+function padZero(n) {
+    return n < 10 ? '0' + n : '' + n;
+}
+
+function applyLanguage(lang) {
+    currentLang = lang;
+    safeStorage.setItem('prof_code_lang', lang);
+    document.documentElement.lang = lang;
+    const t = I18N[lang];
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    document.getElementById('game-title').textContent = t.gameTitle;
+    document.getElementById('lbl-cam').textContent = t.cam;
+    document.getElementById('lbl-pts').textContent = t.pts;
+    document.getElementById('lbl-best').textContent = t.best;
+    document.getElementById('lbl-life').textContent = t.energy;
+    document.getElementById('code-btn').textContent = t.codeBtn;
+    const soundBtn = document.getElementById('sound-btn');
+    if(soundBtn) soundBtn.textContent = SFX.isMuted() ? '🔇' : '🔊';
+    document.getElementById('cipher-lbl').textContent = t.cipherLbl;
+    document.getElementById('panel-log-title').textContent = t.logTitle;
+    loadingMsgEl.textContent = t.loadingImg;
+    document.getElementById('ev-verified').textContent = t.evVerified;
+    document.getElementById('term-hdr').textContent = t.termHdr;
+    document.getElementById('s1-lbl').textContent = t.s1;
+    document.getElementById('s2-lbl').textContent = t.s2;
+    notesInputEl.placeholder = t.s2Ph;
+    document.getElementById('s3-lbl').textContent = t.s3;
+    document.getElementById('submit-btn').textContent = t.decodeBtn;
+    document.getElementById('hint-btn').textContent = t.hintBtn;
+    document.getElementById('enter-hint').textContent = t.enterHint;
+
+    document.getElementById('start-title').textContent = t.startTitle;
+    document.getElementById('start-desc').innerHTML = t.startDesc;
+    document.getElementById('b1-t').textContent = t.b1t;
+    document.getElementById('b1-d').innerHTML = t.b1d;
+    document.getElementById('b2-t').textContent = t.b2t;
+    document.getElementById('b2-d').innerHTML = t.b2d;
+    document.getElementById('b3-t').textContent = t.b3t;
+    document.getElementById('b3-d').innerHTML = t.b3d;
+    document.getElementById('start-guided-btn').textContent = t.startGuided;
+    document.getElementById('start-cam1-btn').textContent = t.startCam1;
+    document.getElementById('restart-btn').textContent = t.restartBtn;
+    document.getElementById('m-score-lbl').textContent = t.mScore;
+    document.getElementById('m-best-lbl').textContent = t.mBest;
+    document.getElementById('m-acc-lbl').textContent = t.mAcc;
+    document.getElementById('modal-title').textContent = t.modalTitle;
+    document.getElementById('copy-code-btn').textContent = t.copyBtn;
+    document.getElementById('close-modal-btn').textContent = t.closeBtn;
+
+    const isGuided = (currentLevel === -1);
+    const data = isGuided ? guidedLevel : levels[currentLevel];
+    const numStr = isGuided ? '00' : padZero(currentLevel + 1);
+    storyTextEl.innerHTML = data.story[lang];
+    proofTagEl.textContent = isGuided ? t.calibTag : t.proofTag(numStr);
+    fbTitleEl.textContent = t.fbTag(numStr);
+    fbDescEl.textContent = data.fallbackDesc[lang];
+    degTagEl.textContent = isGuided ? t.guidedDeg : t.degTag(data.deg);
+    askDisplayEl.textContent = t.askFmt(data.evalX);
+
+    renderCipherBar();
+    refreshFeedbackText();
+
+    if (lastEndState === 'win') {
+        endTitleEl.textContent = t.winTitle;
+        endDescEl.textContent = t.winDesc;
+    } else if (lastEndState === 'lose') {
+        endTitleEl.textContent = t.loseTitle;
+        endDescEl.textContent = t.loseDesc;
+    }
+}
+
+function getDiagnosticStr(hintType, userVal, answer) {
+    const t = I18N[currentLang];
+    if (userVal === -answer && answer !== 0) return t.diagSign;
+    if (hintType === 'pow2') return t.diagPow2;
+    if (hintType === 'pow3') return t.diagPow3;
+    if (hintType === 'pow4') return t.diagPow4;
+    if (hintType === 'sign') return t.diagSub;
+    return t.diagGen;
+}
+
+function refreshFeedbackText() {
+    const t = I18N[currentLang];
+    const fb = lastFbState;
+    if (fb.key === 'guided') feedbackMsgEl.innerHTML = t.fbGuided;
+    else if (fb.key === 'ready') feedbackMsgEl.innerHTML = t.fbReady;
+    else if (fb.key === 'empty') feedbackMsgEl.innerHTML = t.fbEmpty;
+    else if (fb.key === 'ok') feedbackMsgEl.innerHTML = t.fbOk(fb.args[0], fb.args[1]);
+    else if (fb.key === 'guidedOk') feedbackMsgEl.innerHTML = t.fbGuidedOk;
+    else if (fb.key === 'hint') feedbackMsgEl.innerHTML = t.fbHint(fb.args[0]);
+    else if (fb.key === 'out' || fb.key === 'err2' || fb.key === 'err1') {
+        const dStr = getDiagnosticStr(fb.args[1], fb.args[0], fb.args[2]);
+        if (fb.key === 'out') feedbackMsgEl.innerHTML = t.fbOut(dStr);
+        else if (fb.key === 'err2') feedbackMsgEl.innerHTML = t.fbErr2(dStr);
+        else feedbackMsgEl.innerHTML = t.fbErr1(fb.args[0], dStr);
+    }
+}
+
+function setFeedback(key, args = [], type = '') {
+    lastFbState = { key, args };
+    feedbackMsgEl.className = type;
+    refreshFeedbackText();
+}
+
+function updateScore(delta) {
+    score = Math.max(0, score + delta);
+    scoreEl.textContent = score;
+    if (score > bestScore) {
+        bestScore = score;
+        safeStorage.setItem('prof_code_best', bestScore);
+        bestEl.textContent = bestScore;
+    }
+}
+
+function renderCipherBar() {
+    const t = I18N[currentLang];
+    cipherNodesEl.innerHTML = '';
+    let solvedCount = 0;
+    for (let i = 0; i < levels.length; i++) {
+        const node = document.createElement('div');
+        node.className = 'c-node';
+        if (solvedKeys[i] !== null) {
+            node.classList.add('solved');
+            node.textContent = solvedKeys[i];
+            solvedCount++;
+        } else if (currentLevel === i) {
+            node.classList.add('active');
+            node.textContent = padZero(i + 1);
+        } else {
+            node.textContent = '•';
+        }
+        cipherNodesEl.appendChild(node);
+    }
+    cipherStatusEl.textContent = t.keysCount(solvedCount, levels.length);
+}
+
+function updateHUD() {
+    if (currentLevel === -1) {
+        camNumEl.textContent = '00 / 12';
+    } else {
+        camNumEl.textContent = `${padZero(currentLevel + 1)} / ${padZero(levels.length)}`;
+    }
+    scoreEl.textContent = score;
+    livesEl.textContent = lives > 0 ? '❤'.repeat(lives) : '---';
+    renderCipherBar();
+}
+
+function loadLevel(index) {
+    const t = I18N[currentLang];
+    currentLevel = index;
+    locked = false;
+    attemptsThisLevel = 0;
+    usedHintThisLevel = false;
+
+    const isGuided = (index === -1);
+    const data = isGuided ? guidedLevel : levels[index];
+    const numStr = isGuided ? '00' : padZero(index + 1);
+
+    updateHUD();
+    storyTextEl.innerHTML = data.story[currentLang];
+    proofTagEl.textContent = isGuided ? t.calibTag : t.proofTag(numStr);
+    camCodeEl.textContent = `CAM-${numStr} // RAW`;
+    fbTitleEl.textContent = t.fbTag(numStr);
+    fbDescEl.textContent = data.fallbackDesc[currentLang];
+    degTagEl.textContent = isGuided ? t.guidedDeg : t.degTag(data.deg);
+
+    sceneImgEl.style.opacity = '0';
+    sceneImgEl.style.display = 'block';
+    fallbackBoxEl.style.display = 'none';
+    loadingMsgEl.style.display = 'block';
+
+    sceneImgEl.onload = () => {
+        loadingMsgEl.style.display = 'none';
+        sceneImgEl.style.opacity = '0.92';
+    };
+    sceneImgEl.onerror = () => {
+        loadingMsgEl.style.display = 'none';
+        sceneImgEl.style.display = 'none';
+        fallbackBoxEl.style.display = 'flex';
+    };
+    sceneImgEl.src = data.img;
+
+    funcDisplayEl.textContent = data.func;
+    askDisplayEl.textContent = t.askFmt(data.evalX);
+    subPreviewEl.textContent = data.sub;
+
+    codeInputEl.className = 'decode-input';
+    codeInputEl.disabled = false;
+
+    if (isGuided) {
+        notesInputEl.value = data.breakdown;
+        codeInputEl.value = data.answer;
+        setFeedback('guided', [], 'warn');
+    } else {
+        notesInputEl.value = '';
+        codeInputEl.value = '';
+        setFeedback('ready', [], '');
+        setTimeout(() => codeInputEl.focus(), 50);
+    }
+}
+
+function handleAnswer() {
+    if (locked) return;
+    const raw = codeInputEl.value.trim();
+    if (raw === '') {
+        setFeedback('empty', [], 'warn');
+        return;
+    }
+
+    const userVal = Number(raw);
+    const isGuided = (currentLevel === -1);
+    const data = isGuided ? guidedLevel : levels[currentLevel];
+
+    totalAttempts++;
+
+    if (userVal === data.answer) {
+        SFX.success();
+        locked = true;
+        correctAttempts++;
+        codeInputEl.classList.remove('wrong');
+        codeInputEl.classList.add('correct');
+        codeInputEl.disabled = true;
+
+        if (!isGuided) {
+            solvedKeys[currentLevel] = data.answer;
+            const bonus = (attemptsThisLevel === 0 && !usedHintThisLevel) ? 50 : 0;
+            updateScore(100 + bonus);
+            renderCipherBar();
+            setFeedback('ok', [100 + bonus, data.answer], 'ok');
+        } else {
+            setFeedback('guidedOk', [], 'ok');
+        }
+
+        setTimeout(() => {
+            if (currentLevel + 1 < levels.length) {
+                loadLevel(currentLevel + 1);
+            } else {
+                showEnd(true);
+            }
+        }, 1050);
+    } else {
+        attemptsThisLevel++;
+        codeInputEl.classList.remove('wrong');
+        void codeInputEl.offsetWidth;
+        codeInputEl.classList.add('wrong');
+
+        if (attemptsThisLevel >= 2 && !isGuided) {
+            SFX.error();
+            lives--;
+            updateHUD();
+            if (lives <= 0) {
+                locked = true;
+                codeInputEl.disabled = true;
+                setFeedback('out', [userVal, data.hintType, data.answer], 'err');
+                setTimeout(() => showEnd(false), 1200);
+            } else {
+                setFeedback('err2', [userVal, data.hintType, data.answer], 'err');
+            }
+        } else {
+            SFX.error();
+            setFeedback('err1', [userVal, data.hintType, data.answer], 'warn');
+        }
+    }
+}
+
+function showEnd(victory) {
+    const t = I18N[currentLang];
+    endScreenEl.style.display = 'flex';
+    const acc = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 100;
+    document.getElementById('final-score').textContent = score;
+    document.getElementById('final-best').textContent = bestScore;
+    document.getElementById('final-acc').textContent = acc + '%';
+
+    if (victory) {
+        SFX.levelUp();
+        lastEndState = 'win';
+        endTitleEl.style.color = '#8affb0';
+        endTitleEl.textContent = t.winTitle;
+        endDescEl.textContent = t.winDesc;
+    } else {
+        SFX.gameOver();
+        lastEndState = 'lose';
+        endTitleEl.style.color = '#ff6b6b';
+        endTitleEl.textContent = t.loseTitle;
+        endDescEl.textContent = t.loseDesc;
+    }
+}
+
+function startRun(startIdx) {
+    lives = 3;
+    score = 0;
+    lastEndState = null;
+    totalAttempts = 0;
+    correctAttempts = 0;
+    solvedKeys = new Array(levels.length).fill(null);
+    startScreenEl.style.display = 'none';
+    endScreenEl.style.display = 'none';
+    loadLevel(startIdx);
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => { SFX.click(); applyLanguage(btn.dataset.lang); });
+});
+document.getElementById('sound-btn').addEventListener('click', () => { SFX.toggleMute(); applyLanguage(currentLang); });
+
+document.getElementById('submit-btn').addEventListener('click', handleAnswer);
+codeInputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleAnswer();
+});
+
+document.getElementById('hint-btn').addEventListener('click', () => {
+    if (locked) return;
+    const isGuided = (currentLevel === -1);
+    const data = isGuided ? guidedLevel : levels[currentLevel];
+    if (!usedHintThisLevel && !isGuided) {
+        usedHintThisLevel = true;
+        updateScore(-20);
+    }
+    SFX.hint();
+    notesInputEl.value = data.breakdown;
+    setFeedback('hint', [data.breakdown], 'warn');
+    codeInputEl.focus();
+});
+
+document.getElementById('start-guided-btn').addEventListener('click', () => startRun(-1));
+document.getElementById('start-cam1-btn').addEventListener('click', () => startRun(0));
+document.getElementById('restart-btn').addEventListener('click', () => startRun(0));
+
+const codeModal = document.getElementById('code-modal');
+const sourceTextarea = document.getElementById('source-textarea');
+
+document.getElementById('code-btn').addEventListener('click', () => {
+    sourceTextarea.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    codeModal.style.display = 'flex';
+});
+
+document.getElementById('close-modal-btn').addEventListener('click', () => {
+    codeModal.style.display = 'none';
+});
+
+document.getElementById('copy-code-btn').addEventListener('click', () => {
+    const t = I18N[currentLang];
+    sourceTextarea.select();
+    navigator.clipboard.writeText(sourceTextarea.value);
+    const copyBtn = document.getElementById('copy-code-btn');
+    copyBtn.textContent = t.copiedBtn;
+    setTimeout(() => { copyBtn.textContent = t.copyBtn; }, 1500);
+});
+
+applyLanguage(currentLang);
+</script>
+</body>
+</html>

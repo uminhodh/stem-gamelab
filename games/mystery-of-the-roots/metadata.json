@@ -1,0 +1,30 @@
+{
+  "title": "The Mystery of the Roots",
+  "description": "Investigate a disappearance by solving polynomial puzzles and uncovering clues across ten locations.",
+  "domain": "Polynomial Functions",
+  "discipline": "Mathematics",
+  "objective": "Reinforce",
+  "status": "Prototype",
+  "controls": "Mouse / Touch",
+  "concepts": [
+    "Degree",
+    "Roots",
+    "Polynomial evaluation",
+    "Factorisation",
+    "Remainder theorem"
+  ],
+  "learningObjectives": [
+    "Use polynomial properties to solve narrative puzzles.",
+    "Determine roots, coefficients and function values."
+  ],
+  "prerequisites": "Basic algebra and polynomial notation.",
+  "designProcess": "A detective adventure with clues, a map and interactive scenes.",
+  "credits": "Authorship and asset credits to be confirmed.",
+  "version": "0.1.0",
+  "languages": [
+    "pt",
+    "en",
+    "es"
+  ],
+  "thumbnail": "thumbnail.webp"
+}

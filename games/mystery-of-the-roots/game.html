@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+
+<html lang="pt-PT"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Mistério das Raízes</title>
+<style>
+:root{color-scheme:dark;--ink:#14231f;--panel:#1c3029;--line:#456359;--gold:#f5c879;--paper:#f9efd9;--muted:#c0cfc3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#30463b,transparent 58%),var(--ink);color:var(--paper);font:1rem/1.55 system-ui,sans-serif;min-height:100vh}
+.wrap{width:min(1080px,calc(100% - 32px));margin:auto}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 0}header{border-bottom:1px solid var(--line)}header strong{font-family:Georgia,serif;font-size:1.18rem} main{padding:36px 0 48px}h1,h2{font-family:Georgia,serif;line-height:1.05;margin:0 0 .45em}h1{font-size:clamp(2.6rem,8vw,5.6rem);max-width:11ch}h2{font-size:clamp(1.65rem,5vw,2.95rem)}p{margin:0 0 1em}button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#263d34;color:var(--paper);padding:10px 14px;text-align:left}button:hover:not(:disabled){border-color:var(--gold);background:#354d41}button:focus-visible,select:focus-visible{outline:3px solid #ffdf96;outline-offset:4px}button:disabled{cursor:default}.primary,.primary:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:#23190d;font-weight:750}.primary:hover:not(:disabled){background:#ffe0a6}.quiet{padding:5px 10px}.tag{color:var(--gold);font-size:.76rem;letter-spacing:.16em;font-weight:750;text-transform:uppercase}.muted{color:var(--muted)}.hero,.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px}.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px)}.hero .story{background:linear-gradient(140deg,#243b32,#172922);padding-block:clamp(25px,7vw,65px)}.start{display:grid;gap:12px;margin-top:22px}.fields{display:flex;gap:14px;flex-wrap:wrap}label{display:grid;gap:4px;color:var(--muted)}select{padding:8px;border:1px solid var(--line);border-radius:7px;background:#172822;color:var(--paper)}.chalk{display:grid;place-items:center;min-height:230px;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 26px,#89ab9930 26px 27px),repeating-linear-gradient(90deg,#1a2e26 0 26px,#89ab9930 26px 27px);position:relative}.chalk span{font:italic clamp(2rem,5vw,4rem) Georgia,serif;color:var(--gold);transform:rotate(-10deg);text-shadow:0 0 20px #f5c87955}.chalk small{position:absolute;bottom:18px;right:22px;color:var(--muted);font-family:Georgia,serif}.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 22px}.progress span{height:5px;border-radius:3px;background:var(--line)}.progress .done{background:#9dd5b0}.progress .active{background:var(--gold)}.formula{background:#14251f;border-left:3px solid var(--gold);padding:14px 15px;font:clamp(1.15rem,3vw,1.5rem)/1.5 Georgia,serif;color:var(--gold);border-radius:4px;margin:14px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.choices button{min-height:50px}.choices .wrong{background:#4b3029;border-color:#d98f78}.choices .right{background:#284735;border-color:#9dd5b0}.feedback{padding:12px 14px;background:#14251f;border-radius:8px;margin:12px 0}.feedback:empty{display:none}.clues{margin:0;padding-left:1.25em}.clues li{padding:8px 0;border-bottom:1px solid var(--line)}.clues li::marker{color:var(--gold)}aside h2{font-size:1.6rem}.win{max-width:740px;margin:auto}.win h1{max-width:none}.reveal{animation:reveal .35s ease-out}@keyframes reveal{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:none}}[hidden]{display:none!important}@media(max-width:710px){.hero,.layout{grid-template-columns:1fr}.chalk{min-height:155px}.choices{grid-template-columns:1fr}main{padding-top:24px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+:root{--ink:#1c1714;--panel:#30251e;--line:#6d5644;--gold:#f2c982;--paper:#fbecd7;--muted:#dbc9b1}
+body{background:radial-gradient(ellipse at 74% 0%,#453426,transparent 64%),var(--ink)}
+header{background:#211914}header strong{color:var(--gold);letter-spacing:.025em}
+.hero .story{background:linear-gradient(140deg,#3c2b21,#281e18)}
+button,select{background:#3c2e25}button:hover:not(:disabled){background:#4b382b}
+.formula,.feedback{background:#231a15}.layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.side{display:grid;align-content:start;gap:18px}
+.vista{isolation:isolate;position:relative;overflow:hidden;min-height:290px;border:1px solid #8a6a4b;border-radius:14px;background:radial-gradient(ellipse at 66% 36%,#aa77434d,transparent 63%),repeating-linear-gradient(90deg,#4b332c 0 16px,#493129 16px 18px,#3b2824 18px 32px);box-shadow:inset 0 0 45px #170e0c77}
+.vista figcaption{position:absolute;bottom:0;right:0;left:0;margin:0;padding:7px 12px;background:#211711ed;color:var(--paper);font:italic .95rem Georgia,serif;text-align:center}
+figure.vista{margin:0}
+.rival-caption{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:7px;font:italic .92rem/1.4 Georgia,serif;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.case{display:grid;grid-template-columns:minmax(0,3.25fr) minmax(215px,1fr);gap:16px;align-items:start}
+.case-header{grid-column:1/-1}.case-header .progress{max-width:350px;margin-bottom:11px}
+.case-header h1{font-size:clamp(1.75rem,5vw,3rem);max-width:none;margin-bottom:.3em}
+.case-header p:last-child{max-width:75ch;margin-bottom:0}
+.case .vista{min-height:0;padding:clamp(12px,3vw,25px) 0 0;display:flex;flex-direction:column;border:2px solid #97704e}
+.scene-puzzle{z-index:5;position:relative;width:min(91%,550px);margin:0 auto -12px;padding:13px 16px 10px;color:#3c261a;background:repeating-linear-gradient(#ffffff00 0 25px,#88563316 26px),linear-gradient(130deg,#f6e3bd,#e4c28b);border:4px double #946c45;border-radius:4px;box-shadow:0 8px 20px #180d0baa;font-family:Georgia,serif}
+.cacifos .scene-puzzle{border-style:solid;border-color:#969084;background:#e3d8c5}
+.porta .scene-puzzle{background:#292624;color:#f8dfab;border:4px ridge #a18a65}
+.scene-puzzle p{margin:4px 0}.scene-puzzle .tag{color:inherit;opacity:.86}
+.scene-puzzle .formula{padding:5px 8px;margin:4px 0;background:#60421f18;color:inherit;border-color:#9c6d37}
+.scene-puzzle .choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}.scene-puzzle .choices button{text-align:center;min-height:44px;padding:3px;font-size:.95rem}
+.scene-puzzle .feedback{background:#4b281519;color:inherit;margin:5px 0;padding:6px 8px}
+.scene-puzzle #hint{font-size:.84rem}
+.case-side{display:grid;gap:13px}.case-side .box{padding:16px}
+.clue-card{padding:16px;color:#3c271d;background:linear-gradient(130deg,#f8e6be,#dfba82);border:4px double #aa7645;border-radius:5px;box-shadow:0 5px 18px #1e1512;font-family:Georgia,serif;animation:side-card .65s .3s both}
+.clue-card h2{color:#4b2b1c;font-size:1.25rem}.clue-card p{margin-bottom:.65em}.clue-card button{width:100%}
+@keyframes side-card{from{opacity:0;transform:translateX(18px) rotate(2deg)}to{opacity:1;transform:none}}
+@media(max-width:730px){.case{grid-template-columns:minmax(0,1fr)}.case-side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.case-side:has(.clue-card[hidden]){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:490px){.case-side{grid-template-columns:1fr}.scene-puzzle .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.progress{grid-template-columns:repeat(10,1fr)}
+.folding-map{position:relative;order:2;width:min(92%,560px);margin:-25px auto 14px;padding:15px;color:#39271a;border:4px double #94633c;border-radius:4px;background:linear-gradient(90deg,transparent 49%,#9d70363b 50%,transparent 51%),#efd8aa;box-shadow:0 10px 24px #120905bd;z-index:6;transform-origin:top;animation:unfold .65s ease-out}
+.folding-map strong{font-family:Georgia,serif}.folding-map ol{padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:7px;list-style:none;counter-reset:rooms}.folding-map li{position:relative;counter-increment:rooms;padding:6px 7px;background:#ffedd1;border:1px solid #9c7447;border-radius:3px;font:600 .87rem Georgia,serif}.folding-map li::before{content:counter(rooms) " · ";color:#8b3c2a}
+@keyframes unfold{from{opacity:0;transform:perspective(420px) rotateX(-75deg)}to{opacity:1;transform:none}}
+.case .vista{padding:0}
+.world{position:relative;order:0;overflow:hidden;background:#2e211c}
+.world canvas{display:block;width:100%;height:clamp(275px,46vw,490px);cursor:grab;touch-action:pan-y}
+.world canvas:active{cursor:grabbing}
+.hero .world canvas{height:clamp(335px,46vw,500px)}
+.ending{margin-bottom:18px}.ending .world canvas{height:clamp(290px,38vw,415px)}
+.camera-controls{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.camera-controls button{min-width:42px;min-height:42px;text-align:center;background:#251a16ed;color:var(--gold)}
+.scene-puzzle{order:1;margin:-16px auto 17px}
+.folding-map{margin:0 auto 14px}
+.vista figcaption{position:relative;order:3}
+
+.view-eye span{position:relative;display:block;width:22px;height:15px;margin:auto;border:2px solid currentColor;border-radius:72% 11%;transform:rotate(45deg)}
+.view-eye span::after{content:"";position:absolute;width:7px;height:7px;top:2px;left:6px;background:currentColor;border-radius:50%}
+.clue-card{padding:9px;background:#b58252}.evidence-paper{margin-bottom:9px;padding:14px 12px 8px;border:1px solid #986737;background:repeating-linear-gradient(0deg,transparent 0 26px,#9e744223 27px),#f5dfb3;border-radius:3px}
+
+.folding-map{width:min(94%,650px);background:#e9d8af;color:#413322}
+
+.world .clue-card{position:absolute;z-index:3;left:clamp(9px,3vw,24px);bottom:12px;width:min(355px,calc(100% - 18px));padding:9px;background:linear-gradient(90deg,#9f673b,#c4995c);transform-origin:bottom left;animation:open-evidence .58s ease-out both}
+.world .evidence-paper{margin-bottom:7px}
+.world .evidence-paper h2{font-size:1.12rem}
+.world .evidence-paper p{font-size:.95rem;line-height:1.37}
+@keyframes open-evidence{from{opacity:0;transform:perspective(480px) rotateX(-60deg) scale(.69)}to{opacity:1;transform:none}}
+
+.treasure-map{width:min(96%,660px);padding:14px;color:#51311d;border:4px double #936033;background:radial-gradient(ellipse at 48% 40%,#f9e8b5 18%,#ebcd8d 60%,#b97f44 100%);box-shadow:inset 0 0 29px #87502165,0 10px 24px #120905bd}
+.treasure-title{text-align:center;background:none;border:0;color:inherit;font-family:Georgia,serif}
+.treasure-title strong{display:block;font-size:clamp(1.25rem,4vw,1.85rem);color:#51311d}
+.treasure-title small{font-style:italic}
+.parchment-route{position:relative;aspect-ratio:10/7;margin-top:10px;isolation:isolate;border:1px solid #86552c99;border-radius:26% 11% 14% 10% / 6% 12% 9% 12%;background:radial-gradient(ellipse at 50% 54%,#98673920 0 23%,transparent 24%),repeating-linear-gradient(107deg,transparent 0 8px,#77542f0d 9px,transparent 11px)}
+.treasure-trail{position:absolute;inset:0;pointer-events:none}
+.trail-segment{position:absolute;height:0;transform-origin:left center;border-top:2px dashed #805c42}
+.trail-segment.walked{border-color:#9a2f23;border-top-width:3px}
+.treasure-map .treasure-stops{position:absolute;inset:0;display:block;list-style:none;margin:0;padding:0}
+.treasure-map .treasure-stops li{position:absolute;display:grid;justify-items:center;gap:1px;width:max-content;max-width:27%;margin:0;padding:0;border:0;background:none;transform:translate(-50%,-10px);text-align:center;color:#51311d;font:700 clamp(.62rem,2.25vw,.93rem)/1.12 Georgia,serif;text-shadow:0 1px #ffe9bf}
+.treasure-map .treasure-stops li::before{content:none}
+.stop-mark{display:grid;place-items:center;width:20px;height:20px;border:1px solid #805c42;background:#f7dfa5;border-radius:50%;font-size:.68rem}
+.passed .stop-mark{border-color:#9a2f23;color:#862c22}
+[aria-current="location"] .stop-mark{outline:2px solid #9a2f23;outline-offset:2px;background:#9a2f23;color:#fff2cb;text-shadow:none}
+.treasure-stops strong{padding:1px 3px;background:#f5d99c;border-radius:4px}
+.destination .stop-mark{color:#8f251e;font:bold 1.85rem/.65 Georgia,serif;background:none;border:none;transform:rotate(-12deg)}
+.destination[aria-current="location"] .stop-mark{background:#9a2f23;color:#fff2cb}
+.compass-rose{position:absolute;right:7%;top:2%;display:grid;justify-items:center;color:#795131;font:700 .65rem Georgia,serif}
+.compass-rose b{font-size:clamp(1.25rem,5vw,2.1rem);line-height:.9}
+.map-engraving{position:absolute;left:30%;top:72%;width:24%;height:22%;display:grid;align-content:center;gap:4px;transform:rotate(-10deg);opacity:.54}
+.map-engraving i{height:9px;border-top:2px solid #a36c3e;border-radius:50%}
+.treasure-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 13px;margin:9px 0 0;font:italic .77rem Georgia,serif}
+.treasure-legend span{display:inline-flex;align-items:center;gap:4px}.treasure-legend i{width:18px;border-top:2px dashed #9a2f23}
+.treasure-legend span:nth-child(2) i{width:8px;height:8px;border:1px solid #9a2f23;background:#9a2f23;border-radius:50%}
+.treasure-legend b{color:#8f251e;font:700 1.1rem/.5 Georgia,serif}
+.header-actions{display:flex;align-items:center;gap:8px}#languages{position:relative;z-index:10}#languages summary{list-style:none;cursor:pointer;padding:7px 10px;border:1px solid #795844;border-radius:8px}#languages summary::-webkit-details-marker{display:none}#languages>div{position:absolute;right:0;top:calc(100% + 6px);display:grid;min-width:135px;padding:5px;background:#302419;border:1px solid #795844;border-radius:8px;box-shadow:0 6px 16px #0008}#languages [aria-pressed=true]{color:var(--gold);font-weight:bold}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong id="game-title">O Mistério das Raízes</strong><div class="header-actions">
+<button class="quiet" id="exit" hidden="">Voltar ao início</button>
+<details id="languages"><summary aria-label="Língua do jogo" title="Língua do jogo">🌐</summary><div>
+<button type="button" value="pt-PT" lang="pt-PT" aria-pressed="true">Português</button>
+<button type="button" value="en" lang="en" aria-pressed="false">English</button>
+<button type="button" value="es" lang="es" aria-pressed="false">Español</button>
+</div></details></div></div></header>
+<main class="wrap" id="game"><div class="hero reveal"><section class="box story">
+    <p class="tag">Aventura de investigação matemática</p>
+    <h1 tabindex="-1">O Mistério das Raízes</h1>
+    <p>Na véspera da final de uma competição de matemática, alguém da tua família desaparece. No escritório de casa, fica um bilhete à espera de quem saiba ler as pistas escondidas nas funções polinomiais.</p>
+    <div class="start"><div class="fields">
+      <label>Jogar como<select name="player"><option value="Filha">Filha</option><option value="Filho">Filho</option></select></label>
+      <label>Quem desapareceu?<select name="parent"><option value="mãe">A minha mãe</option><option value="pai">O meu pai</option></select></label>
+    </div><div><button class="primary" type="button" id="start">Começar a investigação →</button></div></div>
+  </section><figure class="vista entrada">
+    <div class="world">
+      <canvas aria-label="Entrada do Centro de Matemática. Vista tridimensional." role="img" width="764" height="1000"></canvas>
+      <div class="camera-controls" role="group" aria-label="Rodar a câmara">
+        <button type="button" class="quiet view-eye" aria-label="Mudar o ângulo da câmara" title="Mudar o ângulo da câmara"><span aria-hidden="true"></span></button>
+      </div>
+      
+    </div>
+    <figcaption>Entrada do Centro de Matemática</figcaption>
+  </figure></div></main>
+<noscript><p class="wrap">Ativa o JavaScript no navegador para jogar.</p></noscript>
+<script>
+"use strict";
+const game = document.getElementById("game");
+const exit = document.getElementById("exit");
+let player, parent, chapter, errors, solved;
+let language = "pt-PT";
+const translations = {
+  "O Mistério das Raízes": [
+    "The Mystery of the Roots",
+    "El misterio de las raíces"
+  ],
+  "Voltar ao início": [
+    "Back to start",
+    "Volver al inicio"
+  ],
+  "Mapa": [
+    "Map",
+    "Mapa"
+  ],
+  "Centro de Matemática": [
+    "Mathematics Centre",
+    "Centro de Matemáticas"
+  ],
+  "Entrada": [
+    "Entrance",
+    "Entrada"
+  ],
+  "Cacifos": [
+    "Lockers",
+    "Taquillas"
+  ],
+  "Sala 3": [
+    "Room 3",
+    "Sala 3"
+  ],
+  "Arquivo": [
+    "Archive",
+    "Archivo"
+  ],
+  "Biblioteca": [
+    "Library",
+    "Biblioteca"
+  ],
+  "Oficina": [
+    "Workshop",
+    "Taller"
+  ],
+  "Galeria": [
+    "Gallery",
+    "Galería"
+  ],
+  "Vestíbulo": [
+    "Lobby",
+    "Vestíbulo"
+  ],
+  "Gabinetes": [
+    "Offices",
+    "Despachos"
+  ],
+  "Percurso pela ordem das salas": [
+    "Route in room order",
+    "Recorrido por orden de visita"
+  ],
+  "Trilho percorrido": [
+    "Path travelled",
+    "Camino recorrido"
+  ],
+  "Estás aqui": [
+    "You are here",
+    "Estás aquí"
+  ],
+  "Destino": [
+    "Destination",
+    "Destino"
+  ],
+  "Vista tridimensional.": [
+    "3D view.",
+    "Vista tridimensional."
+  ],
+  "Rodar a câmara": [
+    "Rotate camera",
+    "Girar la cámara"
+  ],
+  "Mudar o ângulo da câmara": [
+    "Change camera angle",
+    "Cambiar el ángulo de la cámara"
+  ],
+  "Aventura de investigação matemática": [
+    "A mathematical mystery adventure",
+    "Una aventura de investigación matemática"
+  ],
+  "Na véspera da final de uma competição de matemática, alguém da tua família desaparece. No escritório de casa, fica um bilhete à espera de quem saiba ler as pistas escondidas nas funções polinomiais.": [
+    "On the eve of a mathematics competition final, someone in your family disappears. A note in the study is waiting for someone who can read the clues hidden in polynomial functions.",
+    "La víspera de la final de un concurso de matemáticas, alguien de tu familia desaparece. En el despacho de casa queda una nota para quien sepa leer las pistas ocultas en las funciones polinómicas."
+  ],
+  "Jogar como": [
+    "Play as",
+    "Jugar como"
+  ],
+  "Filha": [
+    "Daughter",
+    "Hija"
+  ],
+  "Filho": [
+    "Son",
+    "Hijo"
+  ],
+  "Quem desapareceu?": [
+    "Who disappeared?",
+    "¿Quién ha desaparecido?"
+  ],
+  "A minha mãe": [
+    "My mother",
+    "Mi madre"
+  ],
+  "O meu pai": [
+    "My father",
+    "Mi padre"
+  ],
+  "Começar a investigação →": [
+    "Start investigating →",
+    "Empezar la investigación →"
+  ],
+  "Entrada do Centro de Matemática": [
+    "Mathematics Centre entrance",
+    "Entrada del Centro de Matemáticas"
+  ],
+  "Bilhete na secretária": [
+    "Note on the desk",
+    "Nota sobre el escritorio"
+  ],
+  "Etiqueta do cacifo": [
+    "Locker label",
+    "Etiqueta de la taquilla"
+  ],
+  "Anotação no convite": [
+    "Note on the invitation",
+    "Anotación en la invitación"
+  ],
+  "Chapa do armário": [
+    "Cabinet plaque",
+    "Placa del armario"
+  ],
+  "Ficha da estante": [
+    "Shelf card",
+    "Ficha de la estantería"
+  ],
+  "Tampa da caixa": [
+    "Box lid",
+    "Tapa de la caja"
+  ],
+  "Inscrição do painel": [
+    "Inscription on the panel",
+    "Inscripción del panel"
+  ],
+  "Inscrição no chão": [
+    "Inscription on the floor",
+    "Inscripción en el suelo"
+  ],
+  "Legenda no mapa": [
+    "Map annotation",
+    "Anotación en el mapa"
+  ],
+  "Painel da fechadura": [
+    "Lock keypad",
+    "Teclado de la cerradura"
+  ],
+  "Mostrar ajuda": [
+    "Show hint",
+    "Mostrar pista"
+  ],
+  "Ocultar ajuda": [
+    "Hide hint",
+    "Ocultar pista"
+  ],
+  "Entrar no gabinete →": [
+    "Enter the office →",
+    "Entrar en el despacho →"
+  ],
+  "Seguir a pista →": [
+    "Follow the clue →",
+    "Seguir la pista →"
+  ],
+  "Capítulo": [
+    "Chapter",
+    "Capítulo"
+  ],
+  "de": [
+    "of",
+    "de"
+  ],
+  "António recua ao ver a equipa de segurança. Tens espaço para introduzir o código.": [
+    "António backs away when he sees security. You have room to enter the code.",
+    "António retrocede al ver al equipo de seguridad. Ya tienes espacio para introducir el código."
+  ],
+  "80 anos.": [
+    "aged 80.",
+    "80 años."
+  ],
+  "Caderno de pistas": [
+    "Clue notebook",
+    "Cuaderno de pistas"
+  ],
+  "As pistas que descobrires ficam guardadas aqui durante a partida.": [
+    "The clues you find are kept here during the game.",
+    "Las pistas que encuentres se guardan aquí durante la partida."
+  ],
+  "Essa resposta não abre a pista. Revê os cálculos ou consulta a ajuda e tenta de novo.": [
+    "That answer doesn’t unlock the clue. Check your working or read the hint and try again.",
+    "Esa respuesta no desbloquea la pista. Revisa los cálculos o consulta la ayuda y vuelve a intentarlo."
+  ],
+  "Certo! ": [
+    "Correct! ",
+    "¡Correcto! "
+  ],
+  "Investigação concluída": [
+    "Investigation complete",
+    "Investigación completada"
+  ],
+  "Reencontro": [
+    "Reunion",
+    "Reencuentro"
+  ],
+  "Reencontro no gabinete": [
+    "Reunion in the office",
+    "Reencuentro en el despacho"
+  ],
+  "Entregas a gravação à equipa de segurança. Com o testemunho e os rascunhos datados, o júri confirma a autoria do projeto e exclui António da competição.": [
+    "You hand the recording to security. The testimony and dated drafts let the judges confirm who created the project and disqualify António.",
+    "Entregas la grabación al equipo de seguridad. Con el testimonio y los borradores fechados, el jurado confirma la autoría del proyecto y descalifica a António."
+  ],
+  "enigmas resolvidos": [
+    "puzzles solved",
+    "enigmas resueltos"
+  ],
+  "resposta incorreta": [
+    "incorrect answer",
+    "respuesta incorrecta"
+  ],
+  "respostas incorretas": [
+    "incorrect answers",
+    "respuestas incorrectas"
+  ],
+  "Jogar de novo": [
+    "Play again",
+    "Volver a jugar"
+  ],
+  "Secretária com gaveta e candeeiro": [
+    "Desk with a drawer and lamp",
+    "Escritorio con cajón y lámpara"
+  ],
+  "Cartão da competição": [
+    "Competition card",
+    "Tarjeta del concurso"
+  ],
+  "Cacifos do centro de matemática": [
+    "Lockers at the mathematics centre",
+    "Taquillas del centro de matemáticas"
+  ],
+  "Convite · Reunião privada": [
+    "Invitation · Private meeting",
+    "Invitación · Reunión privada"
+  ],
+  "Mesa da sala de reunião": [
+    "Meeting room table",
+    "Mesa de la sala de reuniones"
+  ],
+  "Gravador e mapa": [
+    "Recorder and map",
+    "Grabadora y mapa"
+  ],
+  "Ficha da biblioteca": [
+    "Library card",
+    "Ficha de la biblioteca"
+  ],
+  "Horário da oficina": [
+    "Workshop schedule",
+    "Horario del taller"
+  ],
+  "Chave da galeria": [
+    "Gallery key",
+    "Llave de la galería"
+  ],
+  "Passagem para o vestíbulo": [
+    "Passage to the lobby",
+    "Paso al vestíbulo"
+  ],
+  "Entrada da ala dos gabinetes": [
+    "Entrance to the office wing",
+    "Entrada al ala de despachos"
+  ],
+  "Gabinete de António": [
+    "António’s office",
+    "Despacho de António"
+  ],
+  "Gabinete 12": [
+    "Office 12",
+    "Despacho 12"
+  ],
+  "António, de 80 anos, diante da porta do gabinete": [
+    "António, aged 80, outside the office door",
+    "António, de 80 años, ante la puerta del despacho"
+  ],
+  "Fechadura aberta": [
+    "Lock open",
+    "Cerradura abierta"
+  ],
+  "Língua do jogo": [
+    "Game language",
+    "Idioma del juego"
+  ],
+  "O escritório de casa": [
+    "The study at home",
+    "El despacho de casa"
+  ],
+  "O bilhete à luz do candeeiro": [
+    "The note by lamplight",
+    "La nota bajo la lámpara"
+  ],
+  "O candeeiro ainda está aceso. Na secretária de {quem}, encontras um bilhete escrito à pressa. «Se eu falhar a chamada, procura a gaveta com o número do grau.»": [
+    "The lamp is still on. On the desk you find a note your {parent} wrote in a hurry. “If I miss the call, look in the drawer whose number matches the degree.”",
+    "La lámpara sigue encendida. En el escritorio encuentras una nota que tu {parent} escribió deprisa. «Si no te llamo, busca el cajón cuyo número coincide con el grado»."
+  ],
+  "Qual é o grau de P?": [
+    "What is the degree of P?",
+    "¿Cuál es el grado de P?"
+  ],
+  "Procura o maior expoente de x cujo coeficiente é diferente de zero.": [
+    "Find the highest power of x with a non-zero coefficient.",
+    "Busca el mayor exponente de x cuyo coeficiente sea distinto de cero."
+  ],
+  "O termo de maior grau é 3x⁴, por isso o grau é 4.": [
+    "The highest-degree term is 3x⁴, so the degree is 4.",
+    "El término de mayor grado es 3x⁴, así que el grado es 4."
+  ],
+  "Na gaveta 4 encontras um cartão da Competição Nacional de Matemática e uma nota a indicar o cacifo cujo número é P(2).": [
+    "In drawer 4 you find a National Mathematics Competition card and a note telling you that the locker number is P(2).",
+    "En el cajón 4 encuentras una tarjeta del Concurso Nacional de Matemáticas y una nota que indica que el número de la taquilla es P(2)."
+  ],
+  "Os cacifos da competição": [
+    "The competition lockers",
+    "Las taquillas del concurso"
+  ],
+  "O cartão abre a entrada do centro. Junto aos cacifos numerados, viras a nota e descobres a função que {nome} escreveu no verso.": [
+    "The card opens the entrance to the centre. By the numbered lockers, you turn over the note and discover the function your {parent} wrote on the back.",
+    "La tarjeta abre la entrada del centro. Junto a las taquillas numeradas, das la vuelta a la nota y descubres la función que tu {parent} escribió en el reverso."
+  ],
+  "Qual é o número do cacifo, dado por P(2)?": [
+    "Which locker number is given by P(2)?",
+    "¿Qué número de taquilla da P(2)?"
+  ],
+  "Substitui os dois x por 2. Calcula a potência antes de somar.": [
+    "Replace both occurrences of x with 2. Evaluate the power before adding.",
+    "Sustituye las dos x por 2. Calcula la potencia antes de sumar."
+  ],
+  "P(2) = 2² + 3 × 2 + 1 = 4 + 6 + 1 = 11.": [
+    "P(2) = 2² + 3 × 2 + 1 = 4 + 6 + 1 = 11.",
+    "P(2) = 2² + 3 × 2 + 1 = 4 + 6 + 1 = 11."
+  ],
+  "No cacifo 11 está um convite de António Jeremias Manuel Correia Silva da Costa Ferreira, também finalista. Marcou uma reunião privada. A sala corresponde ao zero positivo anotado no convite.": [
+    "In locker 11 there is an invitation from fellow finalist António Jeremias Manuel Correia Silva da Costa Ferreira. He arranged a private meeting. The room number is the positive zero written on the invitation.",
+    "En la taquilla 11 hay una invitación de otro finalista, António Jeremias Manuel Correia Silva da Costa Ferreira. Ha convocado una reunión privada. El número de la sala corresponde a la raíz positiva anotada en la invitación."
+  ],
+  "Corredor dos finalistas": [
+    "Finalists’ corridor",
+    "Pasillo de los finalistas"
+  ],
+  "A sala da reunião": [
+    "The meeting room",
+    "La sala de reuniones"
+  ],
+  "Pelo convite percebes que a reunião foi marcada para poucas horas antes da entrega dos projetos. No canto da folha, {nome} escreveu uma equação.": [
+    "The invitation says the meeting was scheduled just hours before the projects were due. Your {parent} wrote an equation in the corner of the page.",
+    "La invitación indica que la reunión se convocó pocas horas antes de la entrega de los proyectos. Tu {parent} escribió una ecuación en una esquina de la hoja."
+  ],
+  "Qual é o zero positivo de P?": [
+    "What is the positive zero of P?",
+    "¿Cuál es la raíz positiva de P?"
+  ],
+  "Procura dois números cujo produto seja −6 e cuja soma seja −1.": [
+    "Find two numbers with a product of −6 and a sum of −1.",
+    "Busca dos números cuyo producto sea −6 y cuya suma sea −1."
+  ],
+  "P(x) = (x − 3)(x + 2). Os zeros são 3 e −2. O zero positivo é 3.": [
+    "P(x) = (x − 3)(x + 2). The zeros are 3 and −2, so the positive zero is 3.",
+    "P(x) = (x − 3)(x + 2). Las raíces son 3 y −2, así que la raíz positiva es 3."
+  ],
+  "Na sala 3 encontras um gravador. Ouves António a exigir a demonstração do projeto e a dizer que vai apresentá-la como sua. Junto ao gravador está o mapa da ala dos gabinetes.": [
+    "In room 3 you find a recorder. You hear António demanding the project’s proof and saying he will present it as his own. A map of the office wing lies next to the recorder.",
+    "En la sala 3 encuentras una grabadora. Oyes a António exigir la demostración del proyecto y decir que la presentará como suya. Junto a la grabadora hay un mapa del ala de despachos."
+  ],
+  "O armário dos registos": [
+    "The records cabinet",
+    "El armario de los registros"
+  ],
+  "O mapa indica o arquivo. Um armário tem um polinómio gravado na chapa.": [
+    "The map leads to the archive. One cabinet has a polynomial engraved on its plaque.",
+    "El mapa señala el archivo. Uno de los armarios tiene un polinomio grabado en la placa."
+  ],
+  "Qual é o coeficiente de x²?": [
+    "What is the coefficient of x²?",
+    "¿Cuál es el coeficiente de x²?"
+  ],
+  "Procura o número que multiplica x².": [
+    "Look for the number multiplying x².",
+    "Busca el número que multiplica a x²."
+  ],
+  "O termo de segundo grau é −5x², logo o coeficiente é −5.": [
+    "The quadratic term is −5x², so its coefficient is −5.",
+    "El término de segundo grado es −5x², así que el coeficiente es −5."
+  ],
+  "Dentro do armário encontras uma ficha da biblioteca com o símbolo pintado na porta.": [
+    "Inside the cabinet you find a library card bearing the symbol painted on the door.",
+    "Dentro del armario encuentras una ficha de la biblioteca con el símbolo pintado en la puerta."
+  ],
+  "A estante marcada": [
+    "The marked shelf",
+    "La estantería marcada"
+  ],
+  "Na biblioteca, a ficha manda-te procurar a estante cujo número é o valor de P em zero.": [
+    "In the library, the card tells you to find the shelf numbered with the value of P at zero.",
+    "En la biblioteca, la ficha te indica que busques la estantería cuyo número es el valor de P en cero."
+  ],
+  "Qual é o número da estante, P(0)?": [
+    "What is the shelf number, P(0)?",
+    "¿Qué número de estantería da P(0)?"
+  ],
+  "Quando x = 0, só sobra o termo independente.": [
+    "When x = 0, only the constant term remains.",
+    "Cuando x = 0, solo queda el término independiente."
+  ],
+  "P(0) = 4 × 0³ − 2 × 0 + 6 = 6.": [
+    "P(0) = 4 × 0³ − 2 × 0 + 6 = 6.",
+    "P(0) = 4 × 0³ − 2 × 0 + 6 = 6."
+  ],
+  "Na estante 6 aparece o horário da oficina. Alguém escreveu um produto à margem.": [
+    "On shelf 6 you find the workshop schedule. Someone has written a product in the margin.",
+    "En la estantería 6 encuentras el horario del taller. Alguien ha escrito un producto en el margen."
+  ],
+  "A caixa das ferramentas": [
+    "The toolbox",
+    "La caja de herramientas"
+  ],
+  "O horário aponta para uma caixa. Na tampa, a combinação está escrita como um produto.": [
+    "The schedule points to a box. Its combination is written on the lid as a product.",
+    "El horario te lleva hasta una caja. En la tapa, la combinación está escrita como un producto."
+  ],
+  "Qual é a forma desenvolvida de P?": [
+    "What is the expanded form of P?",
+    "¿Cuál es la forma desarrollada de P?"
+  ],
+  "Multiplica cada termo do primeiro parêntesis por cada termo do segundo.": [
+    "Multiply each term in the first bracket by each term in the second.",
+    "Multiplica cada término del primer paréntesis por cada término del segundo."
+  ],
+  "Os termos em x são 4x e −2x. A soma dá 2x e o termo independente é −8.": [
+    "The x terms are 4x and −2x. They add to 2x, and the constant term is −8.",
+    "Los términos en x son 4x y −2x. Su suma es 2x y el término independiente es −8."
+  ],
+  "Na caixa está a chave da galeria e um bilhete com um teste de divisibilidade.": [
+    "The box contains the gallery key and a note with a divisibility puzzle.",
+    "En la caja están la llave de la galería y una nota con un enigma de divisibilidad."
+  ],
+  "O painel de madeira": [
+    "The wooden panel",
+    "El panel de madera"
+  ],
+  "Na galeria, a chave abre o painel com a inscrição. A passagem certa depende do resto da divisão.": [
+    "In the gallery, the key opens the inscribed panel. The correct passage depends on the remainder of the division.",
+    "En la galería, la llave abre el panel con la inscripción. El paso correcto depende del resto de la división."
+  ],
+  "Qual é o resto da divisão de P(x) por x − 2?": [
+    "What is the remainder when P(x) is divided by x − 2?",
+    "¿Cuál es el resto al dividir P(x) entre x − 2?"
+  ],
+  "Pelo teorema do resto, calcula P(2).": [
+    "Use the remainder theorem and calculate P(2).",
+    "Aplica el teorema del resto y calcula P(2)."
+  ],
+  "P(2) = 8 − 8 + 5 = 5.": [
+    "P(2) = 8 − 8 + 5 = 5.",
+    "P(2) = 8 − 8 + 5 = 5."
+  ],
+  "O painel desliza e expõe uma passagem para o vestíbulo. Há uma equação desenhada no chão.": [
+    "The panel slides aside to reveal a passage to the lobby. An equation is drawn on the floor.",
+    "El panel se desliza y deja al descubierto un paso al vestíbulo. Hay una ecuación dibujada en el suelo."
+  ],
+  "As marcas no chão": [
+    "The marks on the floor",
+    "Las marcas del suelo"
+  ],
+  "Duas marcas circulares indicam a porta certa. A inscrição pede todos os zeros reais.": [
+    "Two circular marks indicate the right door. The inscription asks for all real zeros.",
+    "Dos marcas circulares indican la puerta correcta. La inscripción pide todas las raíces reales."
+  ],
+  "Quais são os zeros reais de P?": [
+    "What are the real zeros of P?",
+    "¿Cuáles son las raíces reales de P?"
+  ],
+  "Fatora como diferença de quadrados e lembra-te de que x² nunca é negativo.": [
+    "Factor the difference of squares and remember that x² is never negative.",
+    "Factoriza como diferencia de cuadrados y recuerda que x² nunca es negativo."
+  ],
+  "P(x) = (x² − 4)(x² + 4). Só x² − 4 pode valer zero, em x = −2 e x = 2.": [
+    "P(x) = (x² − 4)(x² + 4). Only x² − 4 can equal zero, at x = −2 and x = 2.",
+    "P(x) = (x² − 4)(x² + 4). Solo x² − 4 puede valer cero, en x = −2 y x = 2."
+  ],
+  "As marcas revelam a entrada da ala dos gabinetes. A última anotação no mapa indica como identificar o gabinete.": [
+    "The marks reveal the entrance to the office wing. The last note on the map tells you how to identify the office.",
+    "Las marcas revelan la entrada al ala de despachos. La última anotación del mapa indica cómo identificar el despacho."
+  ],
+  "Ala dos gabinetes": [
+    "Office wing",
+    "Ala de despachos"
+  ],
+  "O mapa anotado": [
+    "The annotated map",
+    "El mapa anotado"
+  ],
+  "Depois de atravessares a passagem, abres o mapa outra vez. A indicação de {nome} é clara: «O número do gabinete corresponde ao menor valor que esta função pode tomar.»": [
+    "After crossing the passage, you open the map again. Your {parent} left a clear note: “The office number is the smallest value this function can take.”",
+    "Después de atravesar el pasadizo, vuelves a abrir el mapa. Tu {parent} dejó una indicación clara: «El número del despacho es el menor valor que puede tomar esta función»."
+  ],
+  "Qual é o valor mínimo de P?": [
+    "What is the minimum value of P?",
+    "¿Cuál es el valor mínimo de P?"
+  ],
+  "Escreve P(x) na forma (x − 4)² + k. Um quadrado vale, no mínimo, zero.": [
+    "Rewrite P(x) as (x − 4)² + k. A square is always at least zero.",
+    "Escribe P(x) como (x − 4)² + k. Un cuadrado vale, como mínimo, cero."
+  ],
+  "P(x) = (x − 4)² + 12. Quando x = 4, o quadrado vale zero e P atinge o mínimo de 12.": [
+    "P(x) = (x − 4)² + 12. At x = 4 the square is zero, so P reaches its minimum of 12.",
+    "P(x) = (x − 4)² + 12. Cuando x = 4, el cuadrado vale cero y P alcanza su mínimo de 12."
+  ],
+  "O gabinete 12 pertence a António Jeremias Manuel Correia Silva da Costa Ferreira. Do outro lado da porta, ouves a voz de {quem}. Avisas a equipa de segurança, que vem a caminho. No teclado da porta há um último enigma.": [
+    "Office 12 belongs to António Jeremias Manuel Correia Silva da Costa Ferreira. You hear your {parent} on the other side. You call security, who are on their way. There is one last puzzle on the keypad.",
+    "El despacho 12 pertenece a António Jeremias Manuel Correia Silva da Costa Ferreira. Al otro lado de la puerta, oyes a tu {parent}. Avisas al equipo de seguridad, que ya está de camino. En el teclado queda un último enigma."
+  ],
+  "Gabinete de António Jeremias Manuel Correia Silva da Costa Ferreira": [
+    "Office of António Jeremias Manuel Correia Silva da Costa Ferreira",
+    "Despacho de António Jeremias Manuel Correia Silva da Costa Ferreira"
+  ],
+  "O último código": [
+    "The final code",
+    "El último código"
+  ],
+  "{nome} fala pela porta: «O António trancou-me aqui e foi à sala do júri. Pelos passos, parece que voltou. O teclado pede os coeficientes que faltam. Usa o que sabes sobre os zeros de um polinómio.»": [
+    "Your {parent} speaks through the door: “António locked me in here and went to the judges’ room. I think those are his footsteps again. The keypad asks for the missing coefficients. Use what you know about polynomial zeros.”",
+    "Tu {parent} habla a través de la puerta: «António me encerró aquí y se fue a la sala del jurado. Por los pasos, parece que ha vuelto. El teclado pide los coeficientes que faltan. Usa lo que sabes sobre las raíces de un polinomio»."
+  ],
+  "Sabendo que 1 e 2 são zeros de P, qual é o par (a, b) que abre a porta?": [
+    "If 1 and 2 are zeros of P, which pair (a, b) opens the door?",
+    "Si 1 y 2 son raíces de P, ¿qué par (a, b) abre la puerta?"
+  ],
+  "Escreve P(1) = 0 e P(2) = 0. Simplifica cada equação e resolve o sistema.": [
+    "Write P(1) = 0 and P(2) = 0. Simplify each equation and solve the system.",
+    "Escribe P(1) = 0 y P(2) = 0. Simplifica cada ecuación y resuelve el sistema."
+  ],
+  "De P(1) = 0 resulta a + b = 5. De P(2) = 0 resulta 4a + 2b = −2, ou 2a + b = −1. Subtraindo a primeira equação da segunda, obténs a = −6 e depois b = 11.": [
+    "P(1) = 0 gives a + b = 5. P(2) = 0 gives 4a + 2b = −2, or 2a + b = −1. Subtract the first equation from the second to get a = −6, then b = 11.",
+    "De P(1) = 0 se obtiene a + b = 5. De P(2) = 0 se obtiene 4a + 2b = −2, es decir, 2a + b = −1. Al restar la primera ecuación de la segunda, se obtiene a = −6 y después b = 11."
+  ],
+  "O teclado aceita os coeficientes. A fechadura destranca-se. {nome} sai de patins, com um sorriso macabro.": [
+    "The keypad accepts the coefficients and the lock opens. Your {parent} rolls out on skates with an eerie grin.",
+    "El teclado acepta los coeficientes y la cerradura se abre. Tu {parent} sale en patines con una sonrisa macabra."
+  ],
+  "−4 e 4": [
+    "−4 and 4",
+    "−4 y 4"
+  ],
+  "−2 e 2": [
+    "−2 and 2",
+    "−2 y 2"
+  ],
+  "Apenas 2": [
+    "Only 2",
+    "Solo 2"
+  ],
+  "0 e 4": [
+    "0 and 4",
+    "0 y 4"
+  ]
+};
+function t(value) {
+  return language === "pt-PT" ? value : translations[value]?.[language === "en" ? 0 : 1] ?? value;
+}
+const chapters = [
+  {
+    place:"O escritório de casa", title:"O bilhete à luz do candeeiro",
+    scene:"O candeeiro ainda está aceso. Na secretária de {quem}, encontras um bilhete escrito à pressa. «Se eu falhar a chamada, procura a gaveta com o número do grau.»",
+    formula:"P(x) = 3x⁴ − 2x² + 7",
+    question:"Qual é o grau de P?",
+    choices:["2","3","4","7"], correct:2,
+    hint:"Procura o maior expoente de x cujo coeficiente é diferente de zero.",
+    why:"O termo de maior grau é 3x⁴, por isso o grau é 4.",
+    clue:"Na gaveta 4 encontras um cartão da Competição Nacional de Matemática e uma nota a indicar o cacifo cujo número é P(2)."
+  },
+  {
+    place:"Centro de Matemática", title:"Os cacifos da competição",
+    scene:"O cartão abre a entrada do centro. Junto aos cacifos numerados, viras a nota e descobres a função que {nome} escreveu no verso.",
+    formula:"P(x) = x² + 3x + 1",
+    question:"Qual é o número do cacifo, dado por P(2)?",
+    choices:["7","11","9","13"], correct:1,
+    hint:"Substitui os dois x por 2. Calcula a potência antes de somar.",
+    why:"P(2) = 2² + 3 × 2 + 1 = 4 + 6 + 1 = 11.",
+    clue:"No cacifo 11 está um convite de António Jeremias Manuel Correia Silva da Costa Ferreira, também finalista. Marcou uma reunião privada. A sala corresponde ao zero positivo anotado no convite."
+  },
+  {
+    place:"Corredor dos finalistas", title:"A sala da reunião",
+    scene:"Pelo convite percebes que a reunião foi marcada para poucas horas antes da entrega dos projetos. No canto da folha, {nome} escreveu uma equação.",
+    formula:"P(x) = x² − x − 6",
+    question:"Qual é o zero positivo de P?",
+    choices:["2","6","−2","3"], correct:3,
+    hint:"Procura dois números cujo produto seja −6 e cuja soma seja −1.",
+    why:"P(x) = (x − 3)(x + 2). Os zeros são 3 e −2. O zero positivo é 3.",
+    clue:"Na sala 3 encontras um gravador. Ouves António a exigir a demonstração do projeto e a dizer que vai apresentá-la como sua. Junto ao gravador está o mapa da ala dos gabinetes."
+  },
+  {"place": "Arquivo", "title": "O armário dos registos", "scene": "O mapa indica o arquivo. Um armário tem um polinómio gravado na chapa.", "formula": "P(x) = 2x⁴ − 5x² + 3x − 7", "question": "Qual é o coeficiente de x²?", "choices": ["2", "−5", "3", "−7"], "correct": 1, "hint": "Procura o número que multiplica x².", "why": "O termo de segundo grau é −5x², logo o coeficiente é −5.", "clue": "Dentro do armário encontras uma ficha da biblioteca com o símbolo pintado na porta."},
+  {"place": "Biblioteca", "title": "A estante marcada", "scene": "Na biblioteca, a ficha manda-te procurar a estante cujo número é o valor de P em zero.", "formula": "P(x) = 4x³ − 2x + 6", "question": "Qual é o número da estante, P(0)?", "choices": ["0", "4", "6", "8"], "correct": 2, "hint": "Quando x = 0, só sobra o termo independente.", "why": "P(0) = 4 × 0³ − 2 × 0 + 6 = 6.", "clue": "Na estante 6 aparece o horário da oficina. Alguém escreveu um produto à margem."},
+  {"place": "Oficina", "title": "A caixa das ferramentas", "scene": "O horário aponta para uma caixa. Na tampa, a combinação está escrita como um produto.", "formula": "P(x) = (x − 2)(x + 4)", "question": "Qual é a forma desenvolvida de P?", "choices": ["x² + 2x − 8", "x² − 2x − 8", "x² + 6x + 8", "x² − 8"], "correct": 0, "hint": "Multiplica cada termo do primeiro parêntesis por cada termo do segundo.", "why": "Os termos em x são 4x e −2x. A soma dá 2x e o termo independente é −8.", "clue": "Na caixa está a chave da galeria e um bilhete com um teste de divisibilidade."},
+  {"place": "Galeria", "title": "O painel de madeira", "scene": "Na galeria, a chave abre o painel com a inscrição. A passagem certa depende do resto da divisão.", "formula": "P(x) = x³ − 4x + 5", "question": "Qual é o resto da divisão de P(x) por x − 2?", "choices": ["0", "1", "9", "5"], "correct": 3, "hint": "Pelo teorema do resto, calcula P(2).", "why": "P(2) = 8 − 8 + 5 = 5.", "clue": "O painel desliza e expõe uma passagem para o vestíbulo. Há uma equação desenhada no chão."},
+  {"place": "Vestíbulo", "title": "As marcas no chão", "scene": "Duas marcas circulares indicam a porta certa. A inscrição pede todos os zeros reais.", "formula": "P(x) = x⁴ − 16", "question": "Quais são os zeros reais de P?", "choices": ["−4 e 4", "−2 e 2", "Apenas 2", "0 e 4"], "correct": 1, "hint": "Fatora como diferença de quadrados e lembra-te de que x² nunca é negativo.", "why": "P(x) = (x² − 4)(x² + 4). Só x² − 4 pode valer zero, em x = −2 e x = 2.", "clue": "As marcas revelam a entrada da ala dos gabinetes. A última anotação no mapa indica como identificar o gabinete."},
+  {
+    place:"Ala dos gabinetes", title:"O mapa anotado",
+    scene:"Depois de atravessares a passagem, abres o mapa outra vez. A indicação de {nome} é clara: «O número do gabinete corresponde ao menor valor que esta função pode tomar.»",
+    formula:"P(x) = x² − 8x + 28",
+    question:"Qual é o valor mínimo de P?",
+    choices:["12","4","28","16"], correct:0,
+    hint:"Escreve P(x) na forma (x − 4)² + k. Um quadrado vale, no mínimo, zero.",
+    why:"P(x) = (x − 4)² + 12. Quando x = 4, o quadrado vale zero e P atinge o mínimo de 12.",
+    clue:"O gabinete 12 pertence a António Jeremias Manuel Correia Silva da Costa Ferreira. Do outro lado da porta, ouves a voz de {quem}. Avisas a equipa de segurança, que vem a caminho. No teclado da porta há um último enigma."
+  },
+  {
+    place:"Gabinete de António Jeremias Manuel Correia Silva da Costa Ferreira", title:"O último código",
+    scene:"{nome} fala pela porta: «O António trancou-me aqui e foi à sala do júri. Pelos passos, parece que voltou. O teclado pede os coeficientes que faltam. Usa o que sabes sobre os zeros de um polinómio.»",
+    formula:"P(x) = x³ + ax² + bx − 6",
+    question:"Sabendo que 1 e 2 são zeros de P, qual é o par (a, b) que abre a porta?",
+    choices:["(−6, 11)","(0, 5)","(−2, 7)","(6, −1)"], correct:0,
+    hint:"Escreve P(1) = 0 e P(2) = 0. Simplifica cada equação e resolve o sistema.",
+    why:"De P(1) = 0 resulta a + b = 5. De P(2) = 0 resulta 4a + 2b = −2, ou 2a + b = −1. Subtraindo a primeira equação da segunda, obténs a = −6 e depois b = 11.",
+    clue:"O teclado aceita os coeficientes. A fechadura destranca-se. {nome} sai de patins, com um sorriso macabro."
+  }
+];
+
+
+const scenes = [
+  { style:"escritorio", label:"Secretária com gaveta e candeeiro", object:"Cartão da competição" },
+  { style:"cacifos", label:"Cacifos do centro de matemática", object:"Convite · Reunião privada" },
+  { style:"sala", label:"Mesa da sala de reunião", object:"Gravador e mapa" },
+  {"style": "arquivo", "label": "Arquivo", "object": "Ficha da biblioteca"},
+  {"style": "biblioteca", "label": "Biblioteca", "object": "Horário da oficina"},
+  {"style": "oficina", "label": "Oficina", "object": "Chave da galeria"},
+  {"style": "galeria", "label": "Galeria", "object": "Passagem para o vestíbulo"},
+  {"style": "vestibulo", "label": "Vestíbulo", "object": "Entrada da ala dos gabinetes"},
+  { style:"porta", label:"Gabinete de António", object:"Gabinete 12" },
+  { style:"porta", label:"António, de 80 anos, diante da porta do gabinete", object:"Fechadura aberta" }
+];
+const rivalName = "António Jeremias Manuel Correia Silva da Costa Ferreira";
+
+function map() {
+  // Coordinates share the reference proportions of the parchment.
+  const stops = [
+    ["Entrada",12,78], ["Cacifos",21,59], ["Sala 3",14,32],
+    ["Arquivo",34,20], ["Biblioteca",53,30], ["Oficina",78,21],
+    ["Galeria",87,47], ["Vestíbulo",64,65], ["Gabinetes",83,79]
+  ];
+  const current = Math.min(stops.length-1,chapter);
+  const trail = stops.slice(0,-1).map(([,x,y],i)=>{
+    const [,nx,ny]=stops[i+1];
+    const dx=nx-x,dy=(ny-y)*.70;
+    const length=Math.hypot(dx,dy);
+    const angle=Math.atan2(dy,dx)*180/Math.PI;
+    return `<span class="trail-segment ${i<current?"walked":""}" style="left:${x}%;top:${y}%;width:${length}%;transform:rotate(${angle}deg)"></span>`;
+  }).join("");
+  return `<div class="folding-map treasure-map" id="map" hidden>
+    <header class="treasure-title"><strong>${t("Mapa")}</strong><small>${t("Centro de Matemática")}</small></header>
+    <div class="parchment-route">
+      <div class="treasure-trail" aria-hidden="true">${trail}</div>
+      <div class="compass-rose" aria-hidden="true"><span>N</span><b>✦</b></div>
+      <div class="map-engraving" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ol class="treasure-stops" aria-label="${t("Percurso pela ordem das salas")}">
+        ${stops.map(([label,x,y],i)=>`<li class="${i<current?"passed":""} ${i===stops.length-1?"destination":""}" style="left:${x}%;top:${y}%" ${i===current?'aria-current="location"':""}>
+          <span class="stop-mark" aria-hidden="true">${i===stops.length-1?"×":i+1}</span>
+          <strong>${t(label)}</strong>
+        </li>`).join("")}
+      </ol>
+    </div>
+    <p class="treasure-legend"><span><i></i> ${t("Trilho percorrido")}</span><span><i></i> ${t("Estás aqui")}</span><span><b>×</b> ${t("Destino")}</span></p>
+  </div>`;
+}
+
+const palettes = {
+  escritorio: ["#f536a8","#c62c80","#ff8edc","#9e316c","#e83b9d"],
+  entrada: ["#ef8529","#c46423","#ffbb63","#b36530","#ee8a32"],
+  cacifos: ["#416aaa","#345282","#9ac5f3","#304c74","#387dd7"],
+  sala: ["#629151","#3d6c49","#acd283","#496a45","#5b884e"],
+  arquivo: ["#9160b1","#694889","#d9b5f1","#58406e","#8d52b5"],
+  biblioteca: ["#ac4149","#82323c","#f4a298","#73313c","#bd4247"],
+  oficina: ["#f1ede2","#dddfe0","#ffffff","#c6ccd1","#fafaf6"],
+  galeria: ["#9fa9b4","#778591","#ebf5ff","#626e7c","#b8c8d7"],
+  vestibulo: ["#e89b84","#be7463","#ffd0b9","#b27166","#dc8f7e"],
+  porta: ["#d6a647","#a8762b","#ffdf85","#a47631","#d8ac4e"]
+};
+
+function illustration(scene, puzzle = "", mapScene = false, card = "") {
+  return `<figure class="vista ${scene.style}">
+    <div class="world">
+      <canvas aria-label="${t(scene.label)}. ${t("Vista tridimensional.")}" role="img"></canvas>
+      <div class="camera-controls" role="group" aria-label="${t("Rodar a câmara")}">
+        <button type="button" class="quiet view-eye" aria-label="${t("Mudar o ângulo da câmara")}" title="${t("Mudar o ângulo da câmara")}"><span aria-hidden="true"></span></button>
+      </div>
+      ${card}
+    </div>
+    ${puzzle}${mapScene ? map() : ""}<figcaption>${t(scene.label)}</figcaption>
+  </figure>`;
+}
+
+let world;
+
+// Each mesh is defined in world coordinates. The camera projects its faces onto the canvas.
+function mountWorld(style, role, relative, finalRoom = false) {
+  const canvas = game.querySelector(".world canvas");
+  const ctx = canvas.getContext("2d");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let yaw = -.22;
+  let progress = 0;
+  let frame = 0;
+  let drag;
+  let faces = [];
+
+  function face(vertices, color) {
+    faces.push({ vertices, color });
+  }
+
+  function box(x, y, z, w, h, d, color, turn = 0) {
+    const c = Math.cos(turn), s = Math.sin(turn);
+    const vertices = [
+      [-1,-1,-1], [1,-1,-1], [1,1,-1], [-1,1,-1],
+      [-1,-1,1], [1,-1,1], [1,1,1], [-1,1,1]
+    ].map(([a,b,e]) => [x+a*w*c/2+e*d*s/2,y+b*h/2,z-a*w*s/2+e*d*c/2]);
+    for (const indices of [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]]) {
+      face(indices.map(i => vertices[i]), color);
+    }
+  }
+
+  function oval(x, y, z, w, h, d, color, rings = 5, sectors = 10) {
+    function point(i, j) {
+      const a = Math.PI*i/rings, b = 2*Math.PI*j/sectors;
+      return [x+w*Math.sin(a)*Math.cos(b),y+h*Math.cos(a),z+d*Math.sin(a)*Math.sin(b)];
+    }
+    for (let i=0; i<rings; i++) {
+      for (let j=0; j<sectors; j++) {
+        face([point(i,j),point(i,j+1),point(i+1,j+1),point(i+1,j)], color);
+      }
+    }
+  }
+
+  function avatar(kind, x, z, skate = false, hug = 0, facing = 0) {
+    const firstFace = faces.length;
+    const son = kind === "filho";
+    const rival = kind === "rival";
+    const adult = kind === "mae" || kind === "pai";
+    const size = rival ? .68 : adult ? 1.13 : 1.76;
+    const coat = rival ? "#573b55" : adult ? "#436378" : kind === "filha" ? "#a7513e" : "#17181d";
+    const head = rival ? .35 : .24;
+    const skin = rival ? "#d4a28a" : kind === "pai" ? "#75442f" : "#d89b78";
+    const base = skate ? .07 : 0;
+    const yy = h => base+h*size;
+    for (const side of [-1,1]) {
+      if (adult || rival || side === -1) {
+        const foot = x+side*(adult || rival ? .13 : .035);
+        box(foot,yy(.26),z,son ? .29 : .18,.46*size,son ? .29 : .20,rival ? skin : son ? "#141418" : "#39302d");
+        box(foot,yy(.08),z+.06,son ? .27 : .20,.13,.31,skate ? "#ae362f" : son ? "#111115" : "#302322");
+        if (skate) for (const wheel of [-.035,.14]) oval(foot+.105,yy(.01),z+wheel,.031,.045,.047,"#e7c88c",4,8);
+      }
+      if (!adult && !rival && side === 1) continue;
+      if (hug) {
+        const shoulder = x+side*.25;
+        const hand = x+side*.18;
+        const height = yy(.84+side*.10);
+        box((shoulder+hand)/2,height,z+.19*hug,.125,.13,.36*hug+.08,adult || son ? coat : skin,side*-.29);
+        oval(hand,height,z+.37*hug,.068,.063,.074,skin);
+      } else {
+        oval(x+side*.29,yy(.77),z,son ? .142 : .095,.27*size,son ? .162 : .12,adult || son ? coat : skin);
+      }
+    }
+    if (rival) {
+      const rainbow = ["#853fe1","#367ada","#2ca36a","#e6bc47","#ea8244","#ce4657"];
+      rainbow.forEach((color,i)=>box(x,yy(.69+i*.055),z,.54-i*.018,.055*size,.41,color));
+      oval(x,yy(.57),z,.317,.16,.257,"#8c48b6");
+      box(x,yy(.49),z,.59,.108,.43,"#78399c");
+    } else if (son) {
+      oval(x,yy(.76),z,.359,.39,.245,coat);
+      box(x,yy(.51),z-.13,.67,yy(.91),.22,"#19191e");
+      for (const side of [-1,1]) {
+        box(x+side*.267,yy(.51),z+.043,.22,yy(.91),.35,"#16171c",side*.12);
+        box(x+side*.213,yy(.925),z+.239,.109,.24,.055,"#28292f",side*.14);
+      }
+    } else if (adult) {
+      oval(x,yy(.72),z,.31,.36*size,.19,coat);
+      box(x,yy(.96),z+.12,.12,.14,.08,"#f1d9ad");
+    } else {
+      oval(x,yy(.875),z,.243,.236,.154,skin);
+      oval(x,yy(.69),z,.264,.345,.172,coat);
+      for (const side of [-1,1]) box(x+side*.166,yy(.95),z,.051,.18,.232,coat,side*.13);
+    }
+    const y = yy(1.27);
+    if (!adult && !rival) {
+      // The top and bottom overlap the head and upper chest at the taller scale.
+      const neckBase = yy(.875)+.13;
+      const neckTop = y-.135;
+      oval(x,(neckBase+neckTop)/2,z,.115,(neckTop-neckBase)/2,.11,skin,7,12);
+    }
+    oval(x,y,z,head,rival ? .35 : .27,head*.82,skin,9,16);
+    if (!rival) {
+      const hair = kind === "mae" ? "#ee76ae" : kind === "pai" ? "#61a957" : son ? "#087fff" : "#d8452e";
+      oval(x,y+.154,z-.035,head*1.06,.145,head*.79,hair);
+      if (son) {
+        oval(x+.047,y+.252,z-.012,.182,.087,.164,"#38c8ff");
+        oval(x-.094,y+.21,z+.091,.12,.068,.107,"#1aa5ff");
+      }
+      if (kind === "pai") oval(x,y+.23,z-.055,head*.9,.095,head*.68,"#231f20");
+      if (kind === "mae" || kind === "filha") oval(x-head*.72,y-.02,z-.04,.092,.26,.15,hair);
+    }
+    for (const side of [-1,1]) {
+      const eye = x+head*.42*side;
+      if (rival) {
+        oval(eye,y+.023,z+.28,.092,.078,.028,"#513e36",6,12);
+        oval(eye,y+.023,z+.299,.072,.058,.027,"#e6afa2",6,12);
+        box(eye,y+.115,z+.257,.115,.035,.043,"#75584f",side*.1);
+      }
+      oval(eye,y+.024,z+head*.76+(rival ? .063 : 0),.024,.029,.018,rival ? "#a51f2a" : "#342121",5,8);
+    }
+    if (rival) {
+      box(x,y+.02,z+.31,.115,.023,.018,"#513e36");
+      oval(x,y-.218,z+.196,.163,.066,.104,"#eee8dc",7,14);
+      oval(x,yy(1.14),z+.277,.092,.026,.022,"#593229");
+    } else if (skate) {
+      oval(x,y-.112,z+.181,.139,.065,.045,"#4d1d20",7,14);
+      for (let i=-2;i<=2;i++) box(x+i*.042,y-.101,z+.221,.035,.039,.025,"#fff0d3");
+    } else {
+      oval(x,y-.105,z+.19,.046,.018,.023,"#814137");
+    }
+    if (facing) {
+      const c=Math.cos(facing), q=Math.sin(facing);
+      for (let i=firstFace;i<faces.length;i++) {
+        faces[i].vertices=faces[i].vertices.map(([vx,vy,vz])=>{
+          const dx=vx-x, dz=vz-z;
+          return [x+dx*c+dz*q,vy,z-dx*q+dz*c];
+        });
+      }
+    }
+  }
+
+  function build() {
+    faces = [];
+    const [wall,panel,trim,floor,fixture] = palettes[style === "ending" ? "porta" : style];
+    box(0,1.83,-2.85,10,3.68,.16,wall);
+    for(let i=-5;i<=5;i++) {
+      box(i,.63,-2.73,.92,1.22,.13,i%2 ? panel : wall);
+      box(i,1.28,-2.64,.96,.065,.15,trim);
+      box(i,3.36,-2.72,.93,.059,.13,trim);
+      for(let j=-3;j<4;j++) box(i*.97+(j%2)*.23,-.035,j*.92,.955,.06,.90,(i+j)%2 ? floor : panel);
+    }
+    box(-2.78,2.22,-2.69,1.24,1.64,.16,"#865d43");
+    box(-2.78,2.22,-2.58,1.07,1.47,.04,"#3b5963");
+    oval(-2.99,2.58,-2.54,.15,.16,.02,"#edce91");
+    box(-2.78,2.22,-2.53,.045,1.45,.03,"#8c6042");
+    box(-2.78,2.22,-2.53,1.06,.048,.03,"#8c6042");
+
+    if (style === "porta" || style === "ending") {
+      const opening = finalRoom ? -1.25*Math.min(1,progress*3) : style === "ending" ? -1.25 : 0;
+      box(-1.25,1.25,-2.45,1.53,2.50,.28,"#2a201f");
+      for (const side of [-1,1]) box(-1.25+side*.78,1.29,-2.24,.12,2.58,.22,"#edc46e");
+      box(-1.25,2.59,-2.24,1.68,.12,.22,"#edc46e");
+      for (const x of [.1,2.73]) {
+        box(x,1.77,-2.52,.10,3.45,.12,"#e3b44e");
+        box(x,1.77,-2.43,.031,3.17,.05,"#f7dd90");
+      }
+      box(1.45,2.43,-2.51,1.23,.67,.09,"#f2c76c");
+      box(1.45,2.43,-2.44,1.04,.51,.035,"#634628");
+      const hinge = -1.98;
+      box(hinge+.72*Math.cos(opening),1.24,-2.21-.72*Math.sin(opening),1.44,2.46,.12,fixture,opening);
+      box(hinge+1.29*Math.cos(opening),1.21,-2.21-1.29*Math.sin(opening)+.11,.095,.10,.10,"#e7bc63",opening);
+      if (finalRoom) avatar("rival",1.74+progress*.46,-1.08);
+      if (style === "ending") {
+        const meet = progress*progress*(3-2*progress);
+        avatar(relative,-.83+.45*meet,.37,true,meet,1.23*meet);
+        avatar(role,.83-.45*meet,.48,false,meet,-1.20*meet);
+      }
+      if (finalRoom && progress>.18) {
+        const roll = Math.min(1,(progress-.18)/.82);
+        avatar(relative,-1.24+1.28*roll,-2.18+3.0*roll,true);
+      }
+    } else if (style === "entrada") {
+      for (const x of [-2.64,-.32]) box(x,1.40,-2.46,.16,2.83,.28,trim);
+      box(-1.48,2.82,-2.46,2.48,.16,.28,trim);
+      box(-1.48,1.40,-2.57,2.13,2.64,.09,fixture);
+      for (const x of [-1.94,-1.02]) box(x,1.82,-2.49,.68,1.15,.08,"#ffe5bd");
+    } else if (["cacifos","arquivo","biblioteca","galeria"].includes(style)) {
+      for (let i=0;i<3;i++) {
+        const x = -2.7+i*.82;
+        box(x,1.02,-1.93,.79,2.02,.69,panel);
+        const material = fixture;
+        const turn = i===1 ? -1.27*progress : 0;
+        box(x-.38+.38*Math.cos(turn),1.02,-1.54-.38*Math.sin(turn),.76,1.94,.085,material,turn);
+        box(x-.38+.64*Math.cos(turn),1.05,-1.47-.64*Math.sin(turn),.09,.10,.09,"#ddba77");
+      }
+    } else if (style === "vestibulo") {
+      for (const x of [-2.75,-.65]) {
+        box(x,1.3,-2.55,1.38,2.60,.24,trim);
+        box(x,1.3,-2.40,1.15,2.38,.11,fixture);
+        box(x+.38,1.17,-2.31,.10,.09,.09,"#cca663");
+        oval(x,.012,-1.2,.48,.018,.38,"#b59468");
+      }
+    } else {
+      box(-1.48,1.0,-.93,2.55,.13,1.16,fixture);
+      for (const x of [-2.56,-.41]) for (const z of [-1.38,-.51]) box(x,.48,z,.14,.98,.14,panel);
+      box(-1.49,.85,-.44,1.64,.26,.54,panel);
+      box(-1.49,.84,-.27+.56*progress,1.64,.24,.44,panel);
+      box(-1.49,.83,-.018+.56*progress,.37,.045,.065,"#d6a95f");
+      box(-1.66,1.08,-.73,.55,.026,.34,"#edd3a0",-.17);
+      box(-2.15,1.23,-1.02,.071,.4,.071,"#bb9156");
+      oval(-2.15,1.48,-1.02,.26,.135,.235,"#eab775");
+    }
+    if (style !== "ending") avatar(role,.98,-.26);
+    if (progress > .04 && style !== "ending") {
+      const y = 1.08+progress*.56;
+      const z = -.15+progress*.35;
+      box(-1.61,y,z,.68,.036,.39,"#eac993");
+      const angle = Math.max(0,progress-.35)*2.9;
+      const lid = faces.length;
+      box(-1.61,y+.035,z,.68,.027,.39,"#f2d7a4");
+      for (let i=lid;i<faces.length;i++) {
+        faces[i].vertices=faces[i].vertices.map(([x,h,d])=>[
+          x,h+(d-z+.195)*Math.sin(angle),z-.195+(d-z+.195)*Math.cos(angle)
+        ]);
+      }
+    }
+  }
+
+  function draw() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(width*ratio) || canvas.height !== Math.round(height*ratio)) {
+      canvas.width = Math.round(width*ratio);
+      canvas.height = Math.round(height*ratio);
+    }
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    const backdrop = ctx.createRadialGradient(width*.42,height*.38,12,width*.49,height*.48,width*.65);
+    backdrop.addColorStop(0,"#776047");
+    backdrop.addColorStop(1,"#211719");
+    ctx.fillStyle = backdrop;
+    ctx.fillRect(0,0,width,height);
+    build();
+
+    const c=Math.cos(yaw), s=Math.sin(yaw);
+    const focal=Math.min(width*1.10,height*1.9);
+    const viewDistance=7.3;
+    const pitch=.25, cp=Math.cos(pitch), sp=Math.sin(pitch);
+    function project([x,y,z]) {
+      const horizontal=x*c-z*s;
+      const depth=x*s+z*c;
+      const vertical=(y-1.56)*cp-depth*sp;
+      const distance=viewDistance-(depth*cp+(y-1.56)*sp);
+      return [width*.5+horizontal*focal/distance,height*.53-vertical*focal/distance,distance];
+    }
+    const visible = [];
+    for (const surface of faces) {
+      const points=surface.vertices.map(project);
+      const [a,b,c]=points;
+      if ((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]) >= 0) continue;
+      const [u,v,w]=surface.vertices;
+      const n=[
+        (v[1]-u[1])*(w[2]-u[2])-(v[2]-u[2])*(w[1]-u[1]),
+        (v[2]-u[2])*(w[0]-u[0])-(v[0]-u[0])*(w[2]-u[2]),
+        (v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0])
+      ];
+      const length=Math.hypot(...n)||1;
+      const shade=.73+.31*Math.max(0,(-n[0]*.5+n[1]*.81+n[2]*.28)/length);
+      const reflective = (style === "galeria" || style === "porta" || style === "ending") &&
+        (surface.color === palettes[style === "ending" ? "porta" : style][4] || surface.color === palettes[style === "ending" ? "porta" : style][2]);
+      const highlight = reflective ? Math.pow(Math.max(0,(n[0]*(.32+s*.63)+n[1]*.24+n[2]*.89)/length),12) : 0;
+      const streak = reflective ? Math.pow(.5+.5*Math.sin(u[0]*5+u[1]*2+yaw*8),12)*.11 : 0;
+      const rgb=surface.color.slice(1).match(/../g).map(hex=>{
+        const base=parseInt(hex,16)*shade;
+        return Math.min(255,Math.round(base+(255-base)*(highlight*.79+streak)));
+      });
+      visible.push({points, depth:points.reduce((sum,p)=>sum+p[2],0)/points.length, color:"rgb("+rgb.join(",")+")"});
+    }
+    visible.sort((a,b)=>b.depth-a.depth);
+    for (const surface of visible) {
+      ctx.beginPath();
+      surface.points.forEach(([x,y],i)=> i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+      ctx.closePath();
+      ctx.fillStyle=surface.color;
+      ctx.strokeStyle=surface.color;
+      ctx.lineWidth=.65;
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  function turn(amount) {
+    yaw = Math.max(-.68,Math.min(.68,yaw+amount));
+    draw();
+  }
+
+  const angles = [-.46, 0, .46];
+  let angleIndex = 0;
+  game.querySelector(".view-eye").onclick = () => {
+    angleIndex = (angleIndex+1)%angles.length;
+    turn(angles[angleIndex]-yaw);
+  };
+  canvas.onpointerdown = event => {
+    drag=event.clientX;
+    canvas.setPointerCapture(event.pointerId);
+  };
+  canvas.onpointermove = event => {
+    if (drag === undefined) return;
+    turn((event.clientX-drag)*.009);
+    drag=event.clientX;
+  };
+  canvas.onlostpointercapture = () => {drag=undefined;};
+  const observer = new ResizeObserver(draw);
+  observer.observe(canvas);
+  draw();
+  return {
+    open(done) {
+      const duration = style === "ending" ? 1550 : finalRoom ? 2050 : 650;
+      if (motion.matches) {
+        progress=1;
+        draw();
+        done();
+        return;
+      }
+      const start=performance.now();
+      function tick(now) {
+        progress=Math.max(0,Math.min(1,(now-start)/duration));
+        draw();
+        if (progress<1) frame=requestAnimationFrame(tick);
+        else done();
+      }
+      frame=requestAnimationFrame(tick);
+    },
+    dispose() {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    }
+  };
+}
+
+function story(text) {
+  if (language !== "pt-PT") {
+    const relative = language === "en" ? (parent === "mãe" ? "mother" : "father") : (parent === "mãe" ? "madre" : "padre");
+    return t(text).replaceAll("{parent}", relative);
+  }
+  return text.replaceAll("{quem}", parent === "mãe" ? "tua mãe" : "teu pai")
+    .replaceAll("{nome}", parent === "mãe" ? "A tua mãe" : "O teu pai")
+    .replaceAll("que A tua mãe", "que a tua mãe").replaceAll("que O teu pai", "que o teu pai")
+    .replaceAll("de A tua mãe", "da tua mãe").replaceAll("de O teu pai", "do teu pai")
+    .replaceAll("de tua mãe", "da tua mãe").replaceAll("de teu pai", "do teu pai");
+}
+
+function focusTitle() {
+  game.querySelector("h1, h2").focus();
+}
+
+function showStart(moveFocus = false) {
+  world?.dispose();
+  exit.hidden = true;
+  game.innerHTML = `<div class="hero reveal"><section class="box story">
+    <p class="tag">${t("Aventura de investigação matemática")}</p>
+    <h1 tabindex="-1">${t("O Mistério das Raízes")}</h1>
+    <p>${t("Na véspera da final de uma competição de matemática, alguém da tua família desaparece. No escritório de casa, fica um bilhete à espera de quem saiba ler as pistas escondidas nas funções polinomiais.")}</p>
+    <div class="start"><div class="fields">
+      <label>${t("Jogar como")}<select name="player"><option value="Filha">${t("Filha")}</option><option value="Filho">${t("Filho")}</option></select></label>
+      <label>${t("Quem desapareceu?")}<select name="parent"><option value="mãe">${t("A minha mãe")}</option><option value="pai">${t("O meu pai")}</option></select></label>
+    </div><div><button class="primary" type="button" id="start">${t("Começar a investigação →")}</button></div></div>
+  </section>${illustration({style:"entrada",label:"Entrada do Centro de Matemática"})}</div>`;
+  game.querySelector("#start").addEventListener("click", () => {
+    player = game.querySelector('[name="player"]').value;
+    parent = game.querySelector('[name="parent"]').value;
+    chapter = 0;
+    errors = 0;
+    exit.hidden = false;
+    showChapter();
+  });
+  world = mountWorld("entrada", "filha", "mae");
+  game.querySelector('[name="player"]').onchange = event => {
+    world.dispose();
+    world = mountWorld("entrada", event.currentTarget.value.toLowerCase(), "mae");
+  };
+  if (moveFocus) focusTitle();
+}
+
+function showChapter(previous = null) {
+  world?.dispose();
+  solved = previous?.solved ?? false;
+  const entry = chapters[chapter];
+  const scene = scenes[chapter];
+  const finalChapter = chapter === chapters.length - 1;
+  const clues = chapters.slice(0, chapter).map(item => `<li>${story(item.clue)}</li>`).join("");
+  const surfaces = ["Bilhete na secretária", "Etiqueta do cacifo", "Anotação no convite", "Chapa do armário", "Ficha da estante", "Tampa da caixa", "Inscrição do painel", "Inscrição no chão", "Legenda no mapa", "Painel da fechadura"];
+  const puzzle = `<section class="scene-puzzle" aria-labelledby="question">
+    <p class="tag">${t(surfaces[chapter])}</p>
+    <div class="formula">${entry.formula}</div>
+    <p id="question"><strong>${t(entry.question)}</strong></p>
+    <div class="choices" role="group" aria-labelledby="question">${entry.choices.map((answer, i) => `<button data-choice="${i}">${t(answer)}</button>`).join("")}</div>
+    <button class="quiet" id="hint" aria-expanded="false" aria-controls="help">${t("Mostrar ajuda")}</button>
+    <p class="feedback" id="help" hidden>${t(entry.hint)}</p>
+    <div class="feedback" id="feedback" role="status"></div>
+  </section>`;
+  const evidence = `    <aside class="clue-card" id="clue-card" hidden>
+      <article class="evidence-paper">
+        <h2>${t(scene.object)}</h2>
+        <p>${story(entry.clue)}</p>
+      </article>
+      <button class="primary" id="next">${finalChapter ? t("Entrar no gabinete →") : t("Seguir a pista →")}</button>
+    </aside>`;
+  game.innerHTML = `<div class="case reveal"><section class="case-header">
+    <p class="tag">${t("Capítulo")} ${chapter + 1} ${t("de")} ${chapters.length} · ${t(entry.place)}</p>
+    <div class="progress" aria-hidden="true">${chapters.map((_, i) => `<span class="${i < chapter ? "done" : i === chapter ? "active" : ""}"></span>`).join("")}</div>
+    <h1 tabindex="-1" style="font-size:clamp(2rem,6vw,3.6rem);max-width:none">${t(entry.title)}</h1>
+    <p>${chapter === 0 ? language === "en" ? `You are the ${t(player).toLowerCase()} of a mathematician who spent months preparing a project for the competition. They were supposed to call before dinner. You start looking for clues at home.</p><p>` : language === "es" ? `Eres ${player === "Filha" ? "la hija" : "el hijo"} de ${parent === "mãe" ? "una matemática" : "un matemático"} que llevaba meses preparando un proyecto para el concurso. Tenía que llamarte antes de cenar. Empiezas a buscar pistas en casa.</p><p>` : `És ${player === "Filha" ? "a filha" : "o filho"} de ${parent === "mãe" ? "uma matemática" : "um matemático"} que passou meses a preparar um projeto para a competição. Hoje, devia ter-te ligado antes do jantar. Começas a procurar pistas em casa.</p><p>` : ""}${story(entry.scene)}</p>
+    ${finalChapter ? `<p>${t("António recua ao ver a equipa de segurança. Tens espaço para introduzir o código.")}</p>` : ""}
+  </section>
+  ${illustration(scene, puzzle, chapter >= 2 && !finalChapter, evidence)}
+  <div class="case-side">
+    ${finalChapter ? `<p class="rival-caption">${rivalName}, ${t("80 anos.")}</p>` : ""}
+    <aside class="box"><h2>${t("Caderno de pistas")}</h2>
+    <p class="muted" id="empty" ${clues ? "hidden" : ""}>${t("As pistas que descobrires ficam guardadas aqui durante a partida.")}</p>
+    <ol class="clues">${clues}</ol>
+  </aside></div></div>`;
+
+  world = mountWorld(scene.style, player.toLowerCase(), parent === "mãe" ? "mae" : "pai", finalChapter);
+  const discoveredMap = document.getElementById("map");
+  if (discoveredMap && chapter > 2) discoveredMap.hidden = false;
+  const buttons = [...game.querySelectorAll("[data-choice]")];
+  const feedback = document.getElementById("feedback");
+  const next = document.getElementById("next");
+  const card = document.getElementById("clue-card");
+  const hint = document.getElementById("hint");
+  if (previous?.hint) {
+    document.getElementById("help").hidden = false;
+    hint.setAttribute("aria-expanded", "true");
+    hint.textContent = t("Ocultar ajuda");
+  }
+  if (previous) {
+    buttons.forEach((button,i) => {
+      button.disabled = solved || previous.wrong.includes(i);
+      if (previous.wrong.includes(i)) button.classList.add("wrong");
+    });
+    if (solved) {
+      buttons[entry.correct].classList.add("right");
+      feedback.textContent = t("Certo! ") + t(entry.why);
+      document.getElementById("empty").hidden = true;
+      game.querySelector(".clues").insertAdjacentHTML("beforeend", `<li>${story(entry.clue)}</li>`);
+      card.hidden = false;
+      if (discoveredMap) discoveredMap.hidden = false;
+      world.open(() => {});
+    } else if (previous.wrong.length) {
+      feedback.textContent = t("Essa resposta não abre a pista. Revê os cálculos ou consulta a ajuda e tenta de novo.");
+    }
+  }
+  hint.onclick = () => {
+    const help = document.getElementById("help");
+    help.hidden = !help.hidden;
+    hint.setAttribute("aria-expanded", String(!help.hidden));
+    hint.textContent = help.hidden ? t("Mostrar ajuda") : t("Ocultar ajuda");
+  };
+  buttons.forEach((button, i) => {
+    button.onclick = () => {
+      if (solved) return;
+      if (i !== entry.correct) {
+        errors++;
+        button.classList.add("wrong");
+        feedback.textContent = t("Essa resposta não abre a pista. Revê os cálculos ou consulta a ajuda e tenta de novo.");
+        const available = buttons.find(candidate => candidate !== button && !candidate.disabled);
+        available?.focus();
+        button.disabled = true;
+        return;
+      }
+      solved = true;
+      game.querySelector(".vista").classList.add(scene.style === "porta" && !finalChapter ? "found" : "solved");
+      button.classList.add("right");
+      feedback.textContent = t("Certo! ") + t(entry.why);
+      const clue = document.createElement("li");
+      clue.textContent = story(entry.clue);
+      game.querySelector(".clues").append(clue);
+      document.getElementById("empty").hidden = true;
+      const revealClue = () => {
+        if (discoveredMap) discoveredMap.hidden = false;
+        if (!card.isConnected || !card.hidden) return;
+        card.hidden = false;
+        next.focus({preventScroll: true});
+      };
+      world.open(revealClue);
+      buttons.forEach(choice => { choice.disabled = true; });
+    };
+  });
+  next.onclick = () => {
+    chapter++;
+    if (chapter === chapters.length) showEnd();
+    else showChapter();
+  };
+  focusTitle();
+}
+
+function showEnd() {
+  world?.dispose();
+  game.innerHTML = `<section class="box win reveal">
+    <p class="tag">${t("Investigação concluída")}</p><h1 tabindex="-1">${t("Reencontro")}</h1>
+    ${illustration({style:"ending", label:"Reencontro no gabinete"})}
+    ${language === "en" ? `<p>Your ${parent === "mãe" ? "mother" : "father"} brakes beside you and hugs you. “I knew you would work out the note.”</p>
+    <p>António had seen a draft and realised the proof solved a problem his own work left open. He arranged the meeting to steal the idea and locked the office door when your ${parent === "mãe" ? "mother" : "father"} refused to give him the proof. He wanted to pass off the project as his own and win.</p>` : language === "es" ? `<p>Tu ${parent === "mãe" ? "madre" : "padre"} frena junto a ti y te abraza. «Sabía que entenderías la nota».</p>
+    <p>António había visto un borrador y se dio cuenta de que la demostración resolvía un problema que su trabajo dejaba abierto. Convocó la reunión para robar la idea y cerró el despacho con llave cuando tu ${parent === "mãe" ? "madre" : "padre"} se negó a darle la demostración. Quería presentar el proyecto como suyo y ganar.</p>` : `    <p>${story("{nome}")} trava os patins junto de ti e abraça-te. «Sabia que ias perceber o bilhete.»</p>
+    <p>António tinha visto uma versão preliminar do projeto e percebido que a demonstração resolvia um problema que o seu trabalho deixava em aberto. Marcou a reunião para tentar ficar com a ideia e, quando ${parent === "mãe" ? "a tua mãe se recusou" : "o teu pai se recusou"} a entregar a demonstração, trancou a porta do gabinete. Queria apresentar o projeto ao júri como se fosse dele e ganhar a competição.</p>`}
+    <p>${t("Entregas a gravação à equipa de segurança. Com o testemunho e os rascunhos datados, o júri confirma a autoria do projeto e exclui António da competição.")}</p>
+    <p class="formula">${chapters.length} ${t("enigmas resolvidos")} · ${errors} ${errors === 1 ? t("resposta incorreta") : t("respostas incorretas")}</p>
+    <button class="primary" id="restart">${t("Jogar de novo")}</button>
+  </section>`;
+  world = mountWorld("ending", player.toLowerCase(), parent === "mãe" ? "mae" : "pai");
+  world.open(() => {});
+  document.getElementById("restart").onclick = () => showStart(true);
+  focusTitle();
+}
+
+const languageMenu = document.getElementById("languages");
+const languageButtons = [...languageMenu.querySelectorAll("button")];
+languageButtons.forEach(button => button.onclick = () => {
+  languageMenu.open = false;
+  if (language === button.value) return;
+  language = button.value;
+  document.documentElement.lang = language;
+  document.title = document.getElementById("game-title").textContent = t("O Mistério das Raízes");
+  exit.textContent = t("Voltar ao início");
+  const globe = languageMenu.querySelector("summary");
+  globe.setAttribute("aria-label", t("Língua do jogo"));
+  globe.title = t("Língua do jogo");
+  languageButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+  if (exit.hidden) {
+    const role = game.querySelector('[name="player"]').value;
+    const relative = game.querySelector('[name="parent"]').value;
+    showStart();
+    const select = game.querySelector('[name="player"]');
+    select.value = role;
+    game.querySelector('[name="parent"]').value = relative;
+    select.dispatchEvent(new Event("change"));
+  } else if (chapter === chapters.length) showEnd();
+  else {
+    const wrong = [...game.querySelectorAll("[data-choice]")].flatMap((choice,i) => choice.classList.contains("wrong") ? [i] : []);
+    showChapter({solved, wrong, hint: !document.getElementById("help").hidden});
+  }
+  globe.focus();
+});
+exit.onclick = () => showStart(true);
+showStart();
+</script>
+
+
+</body></html>

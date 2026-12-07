@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html lang="pt-PT"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Montanha-russa polinomial</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;color:#f4f2ff;background:#100e20;--mint:#9df9dc;--muted:#c0bad9}*{box-sizing:border-box}body{margin:0;padding:clamp(15px,3vw,44px)}main{max-width:1400px;margin:auto}header{margin-bottom:26px}header p{color:var(--mint);text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;font-weight:800;margin:0 0 8px}h1{font-size:clamp(2rem,5vw,4.4rem);letter-spacing:-.055em;line-height:1;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,365px);gap:18px;align-items:start}.scene,.panel{border:1px solid #4c456a;border-radius:22px;overflow:hidden}.scene{position:relative;background:#191433}.scene canvas{width:100%;height:clamp(330px,58vw,610px);display:block}.hud{position:absolute;top:14px;left:14px;background:#151127e8;border:1px solid #64587e;padding:9px 13px;border-radius:10px;font-weight:750;max-width:85%;overflow-wrap:anywhere}.panel{padding:22px;background:#201b36}h2{margin:0 0 12px;font-size:1.5rem;letter-spacing:-.03em}p{line-height:1.48}.hint{color:var(--muted);font-size:.92rem}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 20px}.wide{grid-column:1/-1}label{display:grid;gap:5px;font-size:.83rem;color:var(--muted)}input,select,button{font:inherit;border-radius:9px;border:1px solid #655782;background:#17132a;color:inherit;padding:9px;min-width:0;width:100%}input[type=color]{height:39px;padding:4px}button{cursor:pointer;text-align:left;font-weight:650;padding:11px 13px}button:hover:not(:disabled){border-color:var(--mint);background:#31294d}button:disabled{cursor:default;opacity:.7}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:3px}.primary{background:var(--mint);color:#152831;border-color:transparent;text-align:center;font-weight:850}.primary:hover:not(:disabled){background:#c2ffe9}.secondary{margin-top:14px;text-align:center}.answers{display:grid;gap:8px;margin:15px 0}.answers button.good{border-color:#8ff7cf;background:#254741}.answers button.bad{border-color:#ffa4b9;background:#50263d}#feedback{min-height:2.5em;color:#fbd2a3}.help{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.help button{text-align:center;font-size:.87rem}.help-copy{padding:10px 12px;background:#151128;border-left:3px solid var(--mint);border-radius:6px;margin:8px 0;font-size:.92rem}.next{margin-top:12px}.counter{color:var(--mint);font-size:.79rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}progress{width:100%;height:8px;accent-color:var(--mint);margin-bottom:14px}.math{font-weight:750;color:#fff;line-height:1.6}[hidden]{display:none!important}@media(max-width:760px){.layout{grid-template-columns:1fr}.scene canvas{height:clamp(300px,68vw,450px)}.panel{padding:18px}}
+header{position:relative;padding-right:60px}.languages{position:absolute;top:0;right:0;z-index:5}.languages summary{list-style:none;cursor:pointer;border:1px solid #655782;border-radius:10px;padding:8px 11px;background:#201b36}.languages summary::-webkit-details-marker{display:none}.languages nav{position:absolute;right:0;top:calc(100% + 6px);display:grid;gap:4px;padding:6px;border:1px solid #655782;border-radius:10px;background:#201b36}.languages button[aria-pressed=true]{color:var(--mint)}
+</style></head>
+<body><main>
+<header><p>Jogo de matemática</p><h1>Montanha-russa polinomial</h1><details id="languages" class="languages"><summary aria-label="Idioma">🌐</summary><nav aria-label="Idioma"><button type="button" lang="pt-PT" data-language="pt" aria-pressed="true">Português</button><button type="button" lang="en" data-language="en" aria-pressed="false">English</button><button type="button" lang="es" data-language="es" aria-pressed="false">Español</button></nav></details></header>
+<div class="layout">
+<div class="scene"><canvas id="scene" aria-label="Montanha-russa em três dimensões com o avatar no carrinho" width="2030" height="1220"></canvas><div class="hud" id="rider">Piloto · Jogador</div></div>
+<section class="panel">
+<div id="setup">
+<h2>Personaliza o avatar</h2>
+<div class="form">
+<label class="wide">Nome<input id="name" maxlength="24" placeholder="Jogador" autocomplete="off"></label>
+<label>Avatar<select id="body"><option value="Mulher">Mulher</option><option value="Homem">Homem</option></select></label>
+<label>Cor de pele<input id="skin" type="color" value="#eab18a"></label>
+<label>Penteado<select id="hair"><option value="Comprido">Comprido</option><option value="Curto">Curto</option><option value="Caracóis">Caracóis</option><option value="Rabo de cavalo">Rabo de cavalo</option><option value="Rapado">Rapado</option></select></label>
+<label>Cor do cabelo<input id="hairColor" type="color" value="#3a2033"></label>
+<label>Roupa<select id="outfit"><option value="Camisola">Camisola</option><option value="Casaco">Casaco</option><option value="Top">Top</option></select></label>
+<label>Cor da roupa<input id="shirt" type="color" value="#f889df"></label>
+<label class="wide">Cor do carrinho<input id="cartColor" type="color" value="#28b9aa"></label>
+</div>
+<button class="primary" id="start">Começar o jogo</button>
+</div>
+<div id="quiz" hidden="">
+<div class="counter" id="counter"></div><progress id="progress" value="0" max="15" aria-label="Respostas certas"></progress>
+<h2 id="questionTitle" tabindex="-1">Pergunta</h2><p id="question" class="math"></p><div id="answers" class="answers"></div>
+<div class="help">
+<button id="hintButton" aria-expanded="false" aria-controls="hintCopy">Ver pista</button>
+<button id="explanationButton" aria-expanded="false" aria-controls="explanationCopy" disabled="">Ver explicação</button>
+</div>
+<p id="hintCopy" class="help-copy" hidden=""></p>
+<p id="explanationCopy" class="help-copy" hidden=""></p>
+<p id="feedback" role="status"></p>
+<button id="next" class="primary next" hidden="">Próxima pergunta</button>
+</div>
+<div id="result" hidden=""><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p></div>
+<button class="secondary" id="home" hidden="">Voltar ao início</button>
+</section></div></main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const questions = [
+ ['Qual é o grau de P(x) = 3x⁴ − 2x² + 7?', ['2','3','4','7'], 2, 'O maior expoente com coeficiente diferente de zero é 4.'],
+ ['Qual é o termo independente de P(x) = 2x³ − x + 5?', ['5','−1','2','0'], 0, 'O termo independente é P(0) = 5.'],
+ ['Se P(x) = x² − 3x + 2, quanto vale P(4)?', ['4','8','14','6'], 3, 'P(4) = 16 − 12 + 2 = 6.'],
+ ['Quais são os zeros de P(x) = x² − 9?', ['0 e 9','−3 e 3','−9 e 9','Apenas 3'], 1, 'Como x² = 9, temos x = −3 ou x = 3.'],
+ ['Qual é a fatorização de P(x) = x² − 5x + 6?', ['(x + 2)(x + 3)','(x − 1)(x − 6)','(x − 2)(x − 3)','(x + 2)(x − 3)'], 2, 'Ao desenvolver (x − 2)(x − 3), obtém-se x² − 5x + 6.'],
+ ['Que zero de P(x) = (x + 1)²(x − 4) tem multiplicidade 2?', ['−1','1','2','4'], 0, 'O fator (x + 1) tem expoente 2, logo o zero −1 é duplo.'],
+ ['Qual é o resto da divisão de P(x) = 2x³ − x + 3 por x + 2?', ['−15','11','17','−11'], 3, 'Pelo teorema do resto, calcula-se P(−2) = −16 + 2 + 3 = −11.'],
+ ['Qual é o coeficiente de x² em P(x) = 4x³ − 7x² + x − 9?', ['7','−7','2','−9'], 1, 'O termo de segundo grau é −7x², logo o seu coeficiente é −7.'],
+ ['Se P(x) = x³ + kx − 6 e 2 é um zero, qual é o valor de k?', ['1','−2','−1','2'], 2, 'P(2) = 8 + 2k − 6 = 2 + 2k. Igualando a zero, obtém-se k = −1.'],
+ ['Qual é o quociente da divisão de x³ − 8 por x − 2?', ['x² + 2x + 4','x² − 2x + 4','x² + 4','x² + 2x − 4'], 0, '(x − 2)(x² + 2x + 4) = x³ − 8, pelo que o quociente é x² + 2x + 4 e o resto é zero.'],
+ ['Qual é a ordenada do vértice da parábola P(x) = (x − 2)² − 5?', ['2','−2','5','−5'], 3, 'O quadrado atinge o mínimo zero em x = 2. Nesse ponto P(2) = −5, a ordenada do vértice.'],
+ ['Quantos zeros reais distintos tem P(x) = (x² + 1)(x − 3)²?', ['0','1','2','4'], 1, 'x² + 1 é sempre positivo nos reais. O único zero real é 3, mesmo tendo multiplicidade 2.'],
+ ['Qual dos polinómios é uma função par?', ['x³ − x','x⁴ + x','2x⁴ − 3x² + 1','x² + 2x − 1'], 2, 'Ao trocar x por −x, todas as potências pares e o termo constante mantêm o valor. Assim, P(−x) = P(x).'],
+ ['Como se comporta P(x) = −2x⁵ + 4x² − 1 nos extremos?', ['Sobe à esquerda e desce à direita','Desce nos dois extremos','Sobe nos dois extremos','Desce à esquerda e sobe à direita'], 0, 'O termo dominante é −2x⁵. Para x muito negativo, esse termo é positivo, e para x muito positivo, é negativo.'],
+ ['Em que intervalo é P(x) = (x + 2)²(x − 1)(x − 3) estritamente negativo?', [']−∞, −2[',']1, 3[',']−2, 1[',']3, +∞['], 1, 'O quadrado é positivo fora de x = −2. Os fatores (x − 1) e (x − 3) têm sinais opostos apenas entre 1 e 3.']
+];
+const hints = [
+ 'Compara os expoentes dos termos que têm coeficiente diferente de zero.',
+ 'Substitui x por 0 e observa que termo sobra.',
+ 'Substitui cada x por 4 e calcula primeiro a potência.',
+ 'Isola x² e lembra-te de que dois números simétricos podem ter o mesmo quadrado.',
+ 'Procura dois números cujo produto seja 6 e cuja soma seja −5.',
+ 'Iguala cada fator a zero e compara os expoentes dos fatores.',
+ 'Para aplicar o teorema do resto, começa por resolver x + 2 = 0.',
+ 'Localiza o termo que contém x² e lê o número que o multiplica, incluindo o sinal.',
+ 'Se 2 é um zero de P, então P(2) = 0. Usa essa igualdade para isolar k.',
+ 'Usa a identidade a³ − b³ = (a − b)(a² + ab + b²), com b = 2.',
+ 'Descobre para que valor de x o quadrado se anula e calcula aí o valor de P.',
+ 'Iguala cada fator a zero. Um zero repetido conta uma só vez quando se pedem zeros distintos.',
+ 'Uma função par verifica P(−x) = P(x). Vê o que acontece aos termos de expoente ímpar.',
+ 'Para valores de x muito grandes em módulo, olha para o grau e o sinal do termo dominante.',
+ 'Marca −2, 1 e 3 numa reta. Fora dos zeros, o quadrado é positivo. Compara os sinais dos dois fatores lineares.'
+];
+const incorrect = [
+ ['2 é o expoente do segundo termo. O primeiro termo tem um expoente maior.', '3 é o coeficiente de x⁴. O grau corresponde a um expoente.', '', '7 é o termo independente. Procura o maior expoente de x.'],
+ ['', '−1 é o coeficiente de x. Esse termo anula-se quando x = 0.', '2 é o coeficiente de x³. Esse termo anula-se quando x = 0.', 'Ao substituir x por 0, os termos com x anulam-se, mas sobra a constante.'],
+ ['4 é o valor de x. Ainda é preciso calcular a expressão.', 'Revê o termo −3 × 4. O seu valor é −12.', 'A expressão é 16 − 12 + 2. Revê a soma e a subtração.', ''],
+ ['Nem 0² nem 9² é igual a 9. Procura números cujo quadrado seja 9.', '', 'Ao elevar −9 ou 9 ao quadrado, obténs 81.', '3 é um zero, mas existe outro número com o mesmo quadrado.'],
+ ['Estes fatores dão um termo em x positivo.', 'Estes fatores dão −7x, em vez de −5x.', '', 'O produto dos termos constantes é −6. O polinómio tem constante +6.'],
+ ['', 'x + 1 anula-se em −1. Em 1, esse fator vale 2.', '2 é o expoente do fator repetido. Para obter o zero, iguala x + 1 a zero.', '4 é um zero simples, pois o expoente de (x − 4) é 1.'],
+ ['P(−2) começa por −16, mas ainda tens de somar −(−2) e 3.', 'O termo 2(−2)³ é negativo. Revê o sinal do resultado.', 'O divisor anula-se em −2. Substitui x por esse valor e revê o sinal do cubo.', ''],
+ ['O sinal faz parte do coeficiente. O termo é −7x².', '', '2 é o expoente de x, não o seu coeficiente.', '−9 é o termo independente.'],
+ ['Com k = 1, P(2) vale 4.', 'Com k = −2, P(2) vale −2.', '', 'Com k = 2, P(2) vale 6.'],
+ ['', 'O termo intermédio do quociente tem sinal positivo.', 'Falta o termo que cancela o x² ao multiplicar por x − 2.', 'O termo constante do quociente deve ser +4 para obter −8.'],
+ ['2 é a abcissa do vértice. A ordenada é o valor de P(2).', 'O quadrado anula-se em x = 2. Calcula P nesse ponto.', 'O termo fora do quadrado tem sinal negativo.', ''],
+ ['O fator (x − 3)² anula-se em x = 3.', '', 'O quadrado indica multiplicidade 2, mas o zero é o mesmo.', 'O grau é 4, mas isso não obriga a ter quatro zeros reais distintos.'],
+ ['Os dois termos têm expoentes ímpares, por isso mudam de sinal.', 'O termo x muda de sinal quando se troca x por −x.', '', 'O termo 2x muda de sinal quando se troca x por −x.'],
+ ['', 'O grau ímpar dá sinais opostos nos dois extremos.', 'O grau ímpar dá sinais opostos nos dois extremos.', 'O coeficiente dominante é negativo, por isso à direita a função desce.'],
+ ['Antes de −2, os dois fatores lineares são negativos, por isso o produto é positivo.', '', 'Entre −2 e 1 os dois fatores lineares continuam negativos. O produto é positivo.', 'Depois de 3 os dois fatores lineares são positivos. O produto também é positivo.']
+];
+const interfaceKeys = ['title','category','custom','name','body','skin','hair','hairColor','outfit','shirt','cartColor','start','next','home','rider','player','scene','progress','language','count','subject','final','hintOpen','hintClose','explanationOpen','explanationClose','retry','correct','wrong','ready','win','loss','winText','lossText','woman','man','long','short','curly','ponytail','shaved','sweater','jacket','top'];
+const interfaceCopy = {
+ pt: ['Montanha-russa polinomial','Jogo de matemática','Personaliza o avatar','Nome','Avatar','Cor de pele','Penteado','Cor do cabelo','Roupa','Cor da roupa','Cor do carrinho','Começar o jogo','Próxima pergunta','Voltar ao início','Piloto','Jogador','Montanha-russa em três dimensões com o avatar no carrinho','Respostas certas','Idioma','Pergunta {n} de {total}','Funções polinomiais','Desafio final','Ver pista','Ocultar pista','Ver explicação','Ocultar explicação','O carrinho fica parado. Tenta outra resposta.','Resposta certa!','Resposta incorreta.','Resposta certa! Podes avançar quando quiseres.','Percurso concluído!','A pista partiu!','Acertaste nas quinze perguntas e completaste três voltas de celebração.','Carrega em «Ver explicação» para rever a resposta ou em «Voltar ao início» para recomeçar.','Mulher','Homem','Comprido','Curto','Caracóis','Rabo de cavalo','Rapado','Camisola','Casaco','Top'],
+ en: ['Polynomial Roller Coaster','Maths game','Customise your avatar','Name','Avatar','Skin colour','Hairstyle','Hair colour','Outfit','Outfit colour','Cart colour','Start game','Next question','Back to start','Rider','Player','3D roller coaster with your avatar in the cart','Correct answers','Language','Question {n} of {total}','Polynomial functions','Final challenge','Show hint','Hide hint','Show explanation','Hide explanation','The cart stays still. Try another answer.','Correct answer!','Incorrect answer.','Correct answer! Continue when you’re ready.','Ride completed!','The track broke!','You answered all fifteen questions correctly and completed three celebration laps.','Select “Show explanation” to review the answer or “Back to start” to try again.','Woman','Man','Long','Short','Curly','Ponytail','Shaved','Sweater','Jacket','Top'],
+ es: ['Montaña rusa polinómica','Juego de matemáticas','Personaliza tu avatar','Nombre','Avatar','Color de piel','Peinado','Color del pelo','Ropa','Color de la ropa','Color del vagón','Empezar el juego','Siguiente pregunta','Volver al inicio','Piloto','Jugador','Montaña rusa en tres dimensiones con el avatar en el vagón','Respuestas correctas','Idioma','Pregunta {n} de {total}','Funciones polinómicas','Desafío final','Ver pista','Ocultar pista','Ver explicación','Ocultar explicación','El vagón se queda quieto. Prueba otra respuesta.','¡Respuesta correcta!','Respuesta incorrecta.','¡Respuesta correcta! Avanza cuando quieras.','¡Recorrido completado!','¡La vía se ha roto!','Has acertado las quince preguntas y completado tres vueltas de celebración.','Pulsa «Ver explicación» para repasar la respuesta o «Volver al inicio» para intentarlo de nuevo.','Mujer','Hombre','Largo','Corto','Rizado','Coleta','Rapado','Jersey','Chaqueta','Top']
+};
+const translatedQuestions = {
+ en: [
+ ['What is the degree of P(x) = 3x⁴ − 2x² + 7?','Find the highest power with a non-zero coefficient.','The highest power with a non-zero coefficient is 4.'],
+ ['What is the constant term of P(x) = 2x³ − x + 5?','Substitute x = 0 and see what remains.','The constant term is P(0) = 5.'],
+ ['If P(x) = x² − 3x + 2, what is P(4)?','Replace each x with 4 and calculate the power first.','P(4) = 16 − 12 + 2 = 6.'],
+ ['What are the zeros of P(x) = x² − 9?','Solve x² = 9. Remember that opposite numbers have the same square.','Since x² = 9, either x = −3 or x = 3.'],
+ ['How do you factorise P(x) = x² − 5x + 6?','Find two numbers with product 6 and sum −5.','Expanding (x − 2)(x − 3) gives x² − 5x + 6.'],
+ ['Which zero of P(x) = (x + 1)²(x − 4) has multiplicity 2?','Set each factor equal to zero and compare the exponents.','The factor (x + 1) is squared, so −1 is a double zero.'],
+ ['What is the remainder when P(x) = 2x³ − x + 3 is divided by x + 2?','Use the remainder theorem and solve x + 2 = 0 first.','The remainder is P(−2) = −16 + 2 + 3 = −11.'],
+ ['What is the coefficient of x² in P(x) = 4x³ − 7x² + x − 9?','Find the number multiplying x², including its sign.','The quadratic term is −7x², so its coefficient is −7.'],
+ ['If 2 is a zero of P(x) = x³ + kx − 6, what is k?','Set P(2) = 0 and isolate k.','P(2) = 8 + 2k − 6 = 2 + 2k. Setting it to zero gives k = −1.'],
+ ['What is the quotient when x³ − 8 is divided by x − 2?','Use a³ − b³ = (a − b)(a² + ab + b²), with b = 2.','(x − 2)(x² + 2x + 4) = x³ − 8, so the quotient is x² + 2x + 4.'],
+ ['What is the y-coordinate of the vertex of P(x) = (x − 2)² − 5?','Find where the squared term is zero and evaluate P there.','The squared term is zero at x = 2, so the vertex has y-coordinate P(2) = −5.'],
+ ['How many distinct real zeros does P(x) = (x² + 1)(x − 3)² have?','Set each factor to zero and count repeated zeros just once.','x² + 1 is always positive over the reals. The only real zero is 3, with multiplicity 2.'],
+ ['Which polynomial defines an even function?','An even function satisfies P(−x) = P(x). Watch what happens to odd powers.','Even powers and constants keep their values when x is replaced by −x.'],
+ ['What is the end behaviour of P(x) = −2x⁵ + 4x² − 1?','Check the degree and sign of the leading term.','The leading term −2x⁵ is positive far to the left and negative far to the right.'],
+ ['On which interval is P(x) = (x + 2)²(x − 1)(x − 3) strictly negative?','Mark −2, 1 and 3. The square is positive away from −2. Compare the signs of the linear factors.','The square is positive away from −2. The factors (x − 1) and (x − 3) have opposite signs only between 1 and 3.']
+ ],
+ es: [
+ ['¿Cuál es el grado de P(x) = 3x⁴ − 2x² + 7?','Busca el mayor exponente cuyo coeficiente no sea cero.','El mayor exponente con coeficiente distinto de cero es 4.'],
+ ['¿Cuál es el término independiente de P(x) = 2x³ − x + 5?','Sustituye x por 0 y mira qué término queda.','El término independiente es P(0) = 5.'],
+ ['Si P(x) = x² − 3x + 2, ¿cuánto vale P(4)?','Sustituye cada x por 4 y calcula primero la potencia.','P(4) = 16 − 12 + 2 = 6.'],
+ ['¿Cuáles son las raíces de P(x) = x² − 9?','Resuelve x² = 9. Recuerda que dos números opuestos tienen el mismo cuadrado.','Como x² = 9, las raíces son −3 y 3.'],
+ ['¿Cómo se factoriza P(x) = x² − 5x + 6?','Busca dos números cuyo producto sea 6 y cuya suma sea −5.','Al desarrollar (x − 2)(x − 3) se obtiene x² − 5x + 6.'],
+ ['¿Qué raíz de P(x) = (x + 1)²(x − 4) tiene multiplicidad 2?','Iguala cada factor a cero y compara los exponentes.','El factor (x + 1) está elevado al cuadrado, así que −1 es una raíz doble.'],
+ ['¿Cuál es el resto de dividir P(x) = 2x³ − x + 3 entre x + 2?','Para aplicar el teorema del resto, resuelve primero x + 2 = 0.','El resto es P(−2) = −16 + 2 + 3 = −11.'],
+ ['¿Cuál es el coeficiente de x² en P(x) = 4x³ − 7x² + x − 9?','Busca el número que multiplica a x², incluido su signo.','El término de segundo grado es −7x², así que su coeficiente es −7.'],
+ ['Si 2 es una raíz de P(x) = x³ + kx − 6, ¿cuánto vale k?','Iguala P(2) a cero y despeja k.','P(2) = 8 + 2k − 6 = 2 + 2k. Al igualarlo a cero se obtiene k = −1.'],
+ ['¿Cuál es el cociente de dividir x³ − 8 entre x − 2?','Usa a³ − b³ = (a − b)(a² + ab + b²), con b = 2.','(x − 2)(x² + 2x + 4) = x³ − 8, así que el cociente es x² + 2x + 4.'],
+ ['¿Cuál es la ordenada del vértice de P(x) = (x − 2)² − 5?','Averigua dónde se anula el cuadrado y calcula P allí.','El cuadrado se anula en x = 2, por lo que la ordenada del vértice es P(2) = −5.'],
+ ['¿Cuántas raíces reales distintas tiene P(x) = (x² + 1)(x − 3)²?','Iguala cada factor a cero. Cuenta las raíces repetidas una sola vez.','x² + 1 siempre es positivo en los reales. La única raíz real es 3, con multiplicidad 2.'],
+ ['¿Qué polinomio define una función par?','Una función par cumple P(−x) = P(x). Fíjate en las potencias impares.','Las potencias pares y las constantes conservan su valor al sustituir x por −x.'],
+ ['¿Cómo se comporta P(x) = −2x⁵ + 4x² − 1 en los extremos?','Fíjate en el grado y el signo del término principal.','El término principal −2x⁵ es positivo muy a la izquierda y negativo muy a la derecha.'],
+ ['¿En qué intervalo es P(x) = (x + 2)²(x − 1)(x − 3) estrictamente negativo?','Marca −2, 1 y 3. El cuadrado es positivo salvo en −2. Compara los signos de los factores lineales.','El cuadrado es positivo salvo en −2. Los factores (x − 1) y (x − 3) solo tienen signos opuestos entre 1 y 3.']
+ ]
+};
+const translatedOptions = {
+ en: {3:['0 and 9','−3 and 3','−9 and 9','Only 3'],13:['Rises on the left and falls on the right','Falls at both ends','Rises at both ends','Falls on the left and rises on the right'],14:['(−∞, −2)','(1, 3)','(−2, 1)','(3, +∞)']},
+ es: {3:['0 y 9','−3 y 3','−9 y 9','Solo 3'],13:['Sube a la izquierda y baja a la derecha','Baja en ambos extremos','Sube en ambos extremos','Baja a la izquierda y sube a la derecha'],14:['(−∞, −2)','(1, 3)','(−2, 1)','(3, +∞)']}
+};
+const translatedErrors = {
+ en: [
+ ['2 is the exponent of the second term.','3 is a coefficient.','','7 is the constant term.'],
+ ['','−1 multiplies x and disappears when x = 0.','2 multiplies x³ and disappears when x = 0.','The terms with x vanish, but the constant remains.'],
+ ['4 is the input. Work out the value of the expression.','Recheck −3 × 4 = −12.','Recheck the sum 16 − 12 + 2.',''],
+ ['Neither 0² nor 9² equals 9.','','Both −9 and 9 square to 81.','3 is a zero, but so is its opposite.'],
+ ['These factors give a positive coefficient of x.','These factors give −7x.','','These factors give a constant of −6.'],
+ ['','The factor x + 1 is 2 at x = 1.','2 is the exponent of the repeated factor.','4 is a simple zero.'],
+ ['After −16, still add −(−2) and 3.','Check the sign of 2(−2)³.','The divisor is zero at −2, so evaluate P at −2.',''],
+ ['The minus sign is part of the coefficient.','','2 is the exponent.','−9 is the constant term.'],
+ ['With k = 1, P(2) is 4.','With k = −2, P(2) is −2.','','With k = 2, P(2) is 6.'],
+ ['','The middle term of the quotient has a plus sign.','The term that cancels x² is missing.','The constant must be +4 to give −8.'],
+ ['2 is the x-coordinate of the vertex.','The square vanishes at x = 2.','The constant outside the square has a minus sign.',''],
+ ['The factor (x − 3)² vanishes at x = 3.','','A double zero is still a single distinct value.','Degree 4 does not guarantee four distinct real zeros.'],
+ ['Both terms change sign.','The term x changes sign.','','The term 2x changes sign.'],
+ ['','The odd degree gives opposite behaviour at the two ends.','The odd degree gives opposite behaviour at the two ends.','The negative leading coefficient makes the graph fall on the right.'],
+ ['Both linear factors are negative before −2.','','Both linear factors are negative between −2 and 1.','Both linear factors are positive after 3.']
+ ],
+ es: [
+ ['2 es el exponente del segundo término.','3 es un coeficiente.','','7 es el término independiente.'],
+ ['','−1 multiplica a x y ese término se anula en x = 0.','2 multiplica a x³ y ese término se anula en x = 0.','Los términos con x se anulan, pero el término independiente permanece.'],
+ ['4 es el valor de entrada. Falta calcular la expresión.','Revisa −3 × 4 = −12.','Revisa la suma 16 − 12 + 2.',''],
+ ['Ni 0² ni 9² son iguales a 9.','','Tanto −9 como 9 dan 81 al cuadrado.','3 es una raíz y su opuesto también.'],
+ ['Estos factores dan un coeficiente de x positivo.','Estos factores dan −7x.','','Estos factores dan un término independiente de −6.'],
+ ['','El factor x + 1 vale 2 en x = 1.','2 es el exponente del factor repetido.','4 es una raíz simple.'],
+ ['Después de −16, aún debes sumar −(−2) y 3.','Revisa el signo de 2(−2)³.','El divisor se anula en −2. Calcula P en ese punto.',''],
+ ['El signo menos forma parte del coeficiente.','','2 es el exponente.','−9 es el término independiente.'],
+ ['Con k = 1, P(2) vale 4.','Con k = −2, P(2) vale −2.','','Con k = 2, P(2) vale 6.'],
+ ['','El término intermedio del cociente tiene signo positivo.','Falta el término que cancela x².','El término independiente debe ser +4 para obtener −8.'],
+ ['2 es la abscisa del vértice.','El cuadrado se anula en x = 2.','El término fuera del cuadrado tiene signo negativo.',''],
+ ['El factor (x − 3)² se anula en x = 3.','','Una raíz doble sigue siendo un solo valor distinto.','El grado 4 no garantiza cuatro raíces reales distintas.'],
+ ['Los dos términos cambian de signo.','El término x cambia de signo.','','El término 2x cambia de signo.'],
+ ['','El grado impar da comportamientos opuestos en los extremos.','El grado impar da comportamientos opuestos en los extremos.','El coeficiente principal negativo hace que la gráfica baje a la derecha.'],
+ ['Ambos factores lineales son negativos antes de −2.','','Ambos factores lineales son negativos entre −2 y 1.','Ambos factores lineales son positivos después de 3.']
+ ]
+};
+let language='pt', lastChoice=null, feedbackKey='';
+const tr = key => interfaceCopy[language][interfaceKeys.indexOf(key)];
+function questionCopy(i){
+ const [prompt,options,correct,reason]=questions[i];
+ const row=translatedQuestions[language]?.[i];
+ return row ? [row[0],translatedOptions[language]?.[i]??options,correct,row[2],row[1]] : [prompt,options,correct,reason,hints[i]];
+}
+function refreshFeedback(key){
+ feedbackKey=key;
+ get('feedback').textContent=key ? tr(key) : '';
+}
+function refreshExplanation(){
+ const [,,correct,reason]=questionCopy(index);
+ const errors=translatedErrors[language]??incorrect;
+ get('explanationCopy').textContent=lastChoice===null ? '' :
+   lastChoice===correct ? reason :
+   errors[index][lastChoice]+(index===questions.length-1?' '+reason:'');
+}
+function refreshQuestion(){
+ const [prompt,options,,,hint]=questionCopy(index);
+ get('counter').textContent=tr('count').replace('{n}',index+1).replace('{total}',questions.length);
+ get('questionTitle').textContent=tr(index===questions.length-1?'final':'subject');
+ get('question').textContent=prompt;
+ get('hintCopy').textContent=hint;
+ for(const [i,button] of Array.from(get('answers').children).entries()) button.textContent=options[i];
+ refreshExplanation();
+ refreshFeedback(feedbackKey);
+ for(const name of ['hint','explanation'])setHelp(name,!get(name+'Copy').hidden);
+}
+function changeLanguage(value){
+ language=value;
+ document.documentElement.lang={pt:'pt-PT',en:'en',es:'es'}[language];
+ document.title=tr('title');
+ for(const [selector,key] of [['header h1','title'],['header p','category'],['#setup h2','custom'],['#start','start'],['#next','next'],['#home','home']]){
+  document.querySelector(selector).textContent=tr(key);
+ }
+ for(const id of ['name','body','skin','hair','hairColor','outfit','shirt','cartColor'])get(id).parentElement.firstChild.nodeValue=tr(id);
+ const optionGroups={body:['woman','man'],hair:['long','short','curly','ponytail','shaved'],outfit:['sweater','jacket','top']};
+ for(const [id,keys] of Object.entries(optionGroups)){
+  Array.from(get(id).options).forEach((option,i)=>{
+   if(!option.hasAttribute('value'))option.value=option.textContent;
+   option.textContent=tr(keys[i]);
+  });
+ }
+ get('name').placeholder=tr('player');
+ for(const id of ['scene','progress'])get(id).setAttribute('aria-label',tr(id));
+ for(const item of document.querySelectorAll('#languages summary,#languages nav'))item.setAttribute('aria-label',tr('language'));
+ for(const button of document.querySelectorAll('[data-language]'))button.setAttribute('aria-pressed',String(button.dataset.language===language));
+ updateAvatar();
+ if(!get('quiz').hidden)refreshQuestion();
+ if(mode==='won'||mode==='lost')refreshResult(mode==='won');
+}
+const canvas = get('scene'), ctx = canvas.getContext('2d');
+const avatar = {};
+function updateAvatar() {
+  for (const id of ['name','body','skin','hair','hairColor','outfit','shirt','cartColor']) avatar[id] = get(id).value;
+  get('rider').textContent = tr('rider')+' · '+(avatar.name.trim() || tr('player'));
+}
+get('setup').addEventListener('input',updateAvatar);
+get('setup').addEventListener('change',updateAvatar);
+updateAvatar();
+
+let index = 0, position = 0, mode = 'setup', motion, broken = false, fireworks = [], nextBurst = 0;
+let width, height, scale, camera, right, up, forward, shapes;
+const tau = 2 * Math.PI, segments = 480, gap = 441;
+const add = (a,b) => a.map((v,i)=>v+b[i]);
+const sub = (a,b) => a.map((v,i)=>v-b[i]);
+const mul = (a,s) => a.map(v=>v*s);
+const dot = (a,b) => a.reduce((sum,v,i)=>sum+v*b[i],0);
+const unit = a => mul(a,1/Math.hypot(...a));
+const cross = ([a,b,c],[d,e,f]) => [b*f-c*e,c*d-a*f,a*e-b*d];
+function track(t) {
+  t -= Math.floor(t);
+  const a=t*tau;
+  let angle=a, elevation=5.8+2.8*Math.sin(3*a+.4)+1.8*Math.sin(2*a);
+  let offset=3.7*Math.sin(7*a+.7)+2.2*Math.sin(4*a);
+  for(const [start,end,radius] of [[.065,.225,6.3],[.265,.425,6.8],[.465,.625,7.1],[.665,.825,7.4]]){
+    if(t<=start || t>=end)continue;
+    const phase=tau*(t-start)/(end-start);
+    const envelope=(1-Math.cos(phase))/2;
+    angle+=radius/25*Math.sin(phase)*envelope;
+    elevation+=radius*(1-Math.cos(phase));
+    offset+=2.1*(1-Math.cos(phase));
+  }
+  return [(31+offset)*Math.cos(angle),elevation,(22+offset)*Math.sin(angle)];
+}
+function basis(t) {
+  const f=unit(sub(track(t+.00015),track(t-.00015)));
+  const a=t*tau;
+  const outward=[Math.cos(a)/31,0,Math.sin(a)/22];
+  const r=unit(sub(outward,mul(f,dot(outward,f))));
+  const u=cross(f,r), bank=.46*Math.sin(7*a+.7);
+  return [add(mul(r,Math.cos(bank)),mul(u,Math.sin(bank))),
+    add(mul(u,Math.cos(bank)),mul(r,-Math.sin(bank))),f];
+}
+function setCamera(eye,target) {
+  camera=eye;
+  forward=unit(sub(target,eye)); right=unit(cross(forward,[0,1,0])); up=cross(right,forward);
+}
+function project(p) {
+  const v=sub(p,camera), d=dot(v,forward);
+  return [width/2+dot(v,right)*scale/d,height*.49-dot(v,up)*scale/d,d];
+}
+function poly(points,color,stroke) {
+  const p=points.map(project);
+  if(p.some(v=>v[2]<.5))return;
+  shapes.push({p,color,stroke,d:p.reduce((s,v)=>s+v[2],0)/p.length});
+}
+function beam(a,b,color,size) {
+  const p=[a,b].map(project);
+  if(p.some(v=>v[2]<.5))return;
+  const d=(p[0][2]+p[1][2])/2;
+  shapes.push({p,color,size:Math.max(.8,size*scale/d),d});
+}
+function box(transform,x,y,z,w,h,l,color) {
+  const vertices=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]
+    .map(([a,b,c])=>transform([x+a*w/2,y+b*h/2,z+c*l/2]));
+  const faces=[[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]];
+  faces.forEach((f,i)=>{
+    const points=f.map(j=>vertices[j]);
+    if(dot(cross(sub(points[1],points[0]),sub(points[2],points[0])),sub(camera,points[0]))<=0)return;
+    poly(points,shade(color,[.7,.94,.76,.88,1.13,.53][i]));
+  });
+}
+function shade(color,factor) {
+  const channels=color.slice(1).match(/../g).map(c=>Math.min(255,Math.round(parseInt(c,16)*factor)));
+  return 'rgb('+channels.join(',')+')';
+}
+function local(origin,axes) {
+  return ([x,y,z])=>add(origin,add(mul(axes[0],x),add(mul(axes[1],y),mul(axes[2],z))));
+}
+const rails = Array.from({length:segments+1},(_,i)=>{
+  const t=i/segments, p=track(t), r=basis(t)[0];
+  return [p,add(p,mul(r,.65)),add(p,mul(r,-.65))];
+});
+function drawTrack(fall) {
+  for(let i=0;i<segments;i++){
+    const [p,a,b]=rails[i], [,c,d]=rails[i+1];
+    if(broken && i>=gap && i<gap+12){
+      if(i%2===0 && fall<.9){
+        const offset=[(i-gap)*fall*.7,-15*fall*fall,fall*i%3];
+        beam(add(a,offset),add(c,offset),'#ffab91',.18);
+        beam(add(b,offset),add(d,offset),'#db6a96',.16);
+      }
+      continue;
+    }
+    if(i%12===0){
+      const foot=[p[0],0,p[2]], brace=[p[0]+.7,0,p[2]+.7];
+      beam(p,foot,'#77629b',.18); beam(p,brace,'#4e426f',.14);
+    }
+    if(i%2===0)beam(a,b,'#ab7dc0',.15);
+    beam(a,c,'#ff8fc2',.15); beam(b,d,'#ffc6e4',.15);
+  }
+}
+function drawCart(origin,axes) {
+  const t=local(origin,axes), item=(...args)=>box(t,...args);
+  for(const x of [-.7,.7])for(const z of [-.74,.74])item(x,.11,z,.23,.29,.33,'#25203e');
+  item(0,.34,0,1.53,.36,2.08,avatar.cartColor);
+  item(0,.63,.9,1.48,.38,.28,avatar.cartColor);
+  item(0,.66,-.91,1.44,.56,.26,avatar.cartColor);
+  for(const x of [-.68,.68])item(x,.62,0,.16,.32,1.85,avatar.cartColor);
+  const {skin,hair,hairColor,shirt,outfit,body}=avatar;
+  const shoulders=body==='Homem'?.68:.55;
+  for(const x of [-.16,.16]){
+    item(x,.63,.32,.23,.25,.73,'#3b3563');
+    item(x,.58,.69,.23,.23,.27,'#2b233e');
+  }
+  item(0,.98,-.20,shoulders,.60,.36,shirt);
+  for(const x of [-shoulders/2-.08,shoulders/2+.08]){
+    item(x,1.00,-.11,.16,.44,.23,outfit==='Casaco'?shirt:skin);
+    if(outfit==='Casaco')item(x,.80,.01,.16,.15,.19,skin);
+    if(outfit==='Camisola')item(x,1.12,-.11,.17,.20,.24,shirt);
+  }
+  if(outfit==='Casaco')item(0,1.02,-.013,.075,.49,.018,'#372847');
+  if(outfit==='Top')for(const x of [-.19,.19])item(x,1.29,-.12,.075,.10,.23,shirt);
+  item(0,1.30,-.20,.22,.17,.22,skin);
+  if(hair==='Comprido')item(0,1.54,-.40,.59,.72,.24,hairColor);
+  if(hair==='Rabo de cavalo')item(.10,1.55,-.51,.21,.55,.25,hairColor);
+  item(0,1.62,-.18,.47,.49,.43,skin);
+  if(hair!=='Rapado'){
+    item(0,1.87,-.19,.51,.15,.47,hairColor);
+    if(hair==='Caracóis')for(let i=0;i<5;i++)item((i-2)*.116,1.91+.035*(i%2),-.06,.14,.16,.29,hairColor);
+    if(hair==='Comprido')for(const x of [-.245,.245])item(x,1.55,-.24,.10,.52,.35,hairColor);
+  }
+  for(const x of [-.11,.11])item(x,1.65,.042,.052,.058,.021,'#302036');
+  item(0,1.51,.045,.099,.030,.020,'#9a4b5f');
+  item(0,.88,.42,1.12,.10,.14,'#303253');
+}
+const stars = Array.from({length:130},()=>[Math.random(),Math.random()*.74,Math.random()]);
+function backdrop(){
+  const sky=ctx.createLinearGradient(0,0,0,height);
+  sky.addColorStop(0,'#15102f');sky.addColorStop(.63,'#4c285f');sky.addColorStop(1,'#18172c');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,width,height);
+  for(const [x,y,s] of stars){
+    ctx.fillStyle='rgba(255,229,251,'+(.18+.65*s)+')';
+    ctx.fillRect(x*width,y*height,1+s,1+s);
+  }
+  const moon=ctx.createRadialGradient(width*.74,height*.23,4,width*.74,height*.23,height*.2);
+  moon.addColorStop(0,'#ff9aba55');moon.addColorStop(1,'#ff9aba00');
+  ctx.fillStyle=moon;ctx.fillRect(0,0,width,height);
+  ctx.fillStyle='#ffcad9';ctx.beginPath();ctx.arc(width*.74,height*.23,height*.052,0,tau);ctx.fill();
+  for(let layer=0;layer<3;layer++){
+    ctx.fillStyle=['#372849','#25203e','#1b1931'][layer];
+    ctx.beginPath();ctx.moveTo(0,height);
+    for(let x=0;x<=width+16;x+=16){
+      const u=x/width;
+      ctx.lineTo(x,height*(.57+layer*.078+.065*Math.sin(u*14+layer*2)+.037*Math.cos(u*31-layer)));
+    }
+    ctx.lineTo(width,height);ctx.closePath();ctx.fill();
+  }
+}
+function drawFireworks(now){
+  if(now>nextBurst){
+    nextBurst=now+240;
+    const hue=Math.random()*360, x=width*(.10+Math.random()*.8), y=height*(.10+Math.random()*.46);
+    const sparks=Array.from({length:48},(_,i)=>[i*tau/48,28+Math.random()*height*.18]);
+    fireworks.push({hue,x,y,sparks,born:now});
+  }
+  fireworks=fireworks.filter(f=>now-f.born<1250);
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(const f of fireworks){
+    const age=(now-f.born)/1250;
+    ctx.strokeStyle='hsla('+f.hue+',100%,72%,'+(1-age)+')';ctx.lineWidth=1.8;
+    ctx.beginPath();
+    for(const [angle,speed] of f.sparks){
+      const dx=Math.cos(angle)*speed,dy=Math.sin(angle)*speed;
+      ctx.moveTo(f.x+dx*age*.80,f.y+dy*age*.80+45*age*age);
+      ctx.lineTo(f.x+dx*age,f.y+dy*age+55*age*age);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function render(now) {
+  width=canvas.clientWidth;height=canvas.clientHeight;
+  const dpi=Math.min(devicePixelRatio||1,2);
+  const w=Math.round(width*dpi),h=Math.round(height*dpi);
+  if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
+  ctx.setTransform(dpi,0,0,dpi,0,0);
+  backdrop();
+  if(mode==='victory'||mode==='won')drawFireworks(now);
+  const t=position, origin=track(t), axes=basis(t);
+  const fall=broken?(motion?.fall||0):0;
+  if(mode==='setup'){
+    setCamera(add(origin,[7,5,9]),add(origin,[-1,.8,0]));scale=Math.min(width*1.05,height*1.55);
+  }else{
+    const target=add(mul(origin,.27),[0,6,0]);
+    setCamera(add(target,[48,35,64]),target);
+    scale=Math.min(width*1.50,height*1.62);
+  }
+  shapes=[];
+  drawTrack(fall);
+  if(fall<.96){
+    if(fall){
+      origin[1]-=17*fall*fall;
+      origin[0]+=3*fall;
+      origin[2]+=3*fall;
+      const angle=fall*3.6, [r,u,f]=axes;
+      axes[1]=add(mul(u,Math.cos(angle)),mul(f,-Math.sin(angle)));
+      axes[2]=add(mul(u,Math.sin(angle)),mul(f,Math.cos(angle)));
+    }
+    drawCart(origin,axes);
+  }
+  shapes.sort((a,b)=>b.d-a.d);
+  ctx.lineCap='round';
+  for(const s of shapes){
+    ctx.beginPath();ctx.moveTo(s.p[0][0],s.p[0][1]);
+    for(const p of s.p.slice(1))ctx.lineTo(p[0],p[1]);
+    if(s.size){ctx.lineWidth=s.size;ctx.strokeStyle=s.color;ctx.stroke();}
+    else{ctx.closePath();ctx.fillStyle=s.color;ctx.fill();}
+  }
+}
+function setHelp(name,open){
+  const button=get(name+'Button');
+  get(name+'Copy').hidden=!open;
+  button.setAttribute('aria-expanded',String(open));
+  button.textContent=tr(name+(open?'Close':'Open'));
+}
+for(const name of ['hint','explanation']){
+  get(name+'Button').onclick=()=>setHelp(name,get(name+'Copy').hidden);
+}
+get('next').onclick=()=>{
+  if(mode!=='waiting')return;
+  index++;
+  showQuestion();
+};
+function showQuestion(){
+  mode='question';
+  const [,options]=questionCopy(index);
+  get('progress').value=index;
+  lastChoice=null;
+  refreshFeedback('');
+  get('next').hidden=true;
+  get('next').disabled=true;
+  get('explanationCopy').textContent='';
+  get('explanationButton').disabled=true;
+  setHelp('hint',false);
+  setHelp('explanation',false);
+  get('answers').replaceChildren(...options.map((label,i)=>{
+    const button=document.createElement('button');
+    button.type='button';button.textContent=label;button.onclick=()=>answer(i,button);
+    return button;
+  }));
+  refreshQuestion();
+  get('questionTitle').focus();
+}
+function answer(choice,button){
+  if(mode!=='question')return;
+  const [,,correct]=questions[index], final=index===questions.length-1;
+  lastChoice=choice;
+  refreshExplanation();
+  get('explanationButton').disabled=false;
+  if(choice!==correct && !final){
+    button.classList.add('bad');button.disabled=true;
+    refreshFeedback('retry');
+    Array.from(get('answers').children).find(option=>!option.disabled)?.focus();
+    return;
+  }
+  for(const option of get('answers').children)option.disabled=true;
+  button.classList.add(choice===correct?'good':'bad');
+  refreshFeedback(choice===correct?'correct':'wrong');
+  if(choice===correct){
+    get('progress').value=index+1;
+    mode=final?'victory':'moving';
+    motion={start:performance.now(),from:position,to:final?position+3:(index+1)*(gap/segments-.035)/(questions.length-1),duration:final?13500:1550};
+  }else{
+    mode='falling';
+    motion={start:performance.now(),from:position,to:(gap+.15)/segments,duration:2400,fall:0};
+  }
+}
+function endGame(won){
+  mode=won?'won':'lost';
+  get('result').hidden=false;
+  refreshResult(won);
+  get('resultTitle').focus();
+}
+function refreshResult(won){
+  get('resultTitle').textContent=tr(won?'win':'loss');
+  get('resultText').textContent=tr(won?'winText':'lossText');
+}
+get('start').onclick=()=>{
+  updateAvatar();
+  get('setup').hidden=true;get('quiz').hidden=false;get('home').hidden=false;
+  showQuestion();
+};
+get('home').onclick=()=>{
+  index=0;position=0;mode='setup';motion=null;broken=false;fireworks=[];nextBurst=0;
+  get('setup').hidden=false;get('quiz').hidden=true;get('result').hidden=true;get('home').hidden=true;
+  get('start').focus();
+};
+function frame(now){
+  if(mode==='moving'||mode==='victory'||mode==='falling'){
+    const p=Math.max(0,Math.min(1,(now-motion.start)/motion.duration));
+    if(mode==='falling'){
+      const approach=Math.min(1,p/.25);
+      position=motion.from+(motion.to-motion.from)*approach;
+      if(p>=.22){broken=true;motion.fall=Math.max(0,(p-.25)/.75);}
+    }else{
+      const eased=mode==='victory'?p-Math.sin(tau*p)/tau*.72:p*p*(3-2*p);
+      position=motion.from+(motion.to-motion.from)*eased;
+    }
+    if(p===1){
+      if(mode==='moving'){
+        mode='waiting';
+        get('next').hidden=false;
+        get('next').disabled=false;
+        refreshFeedback('ready');
+      }
+      else endGame(mode==='victory');
+    }
+  }
+  render(now);
+  requestAnimationFrame(frame);
+}
+for(const button of document.querySelectorAll('[data-language]')){
+ button.onclick=()=>{
+  changeLanguage(button.dataset.language);
+  get('languages').open=false;
+  get('languages').querySelector('summary').focus();
+ };
+}
+changeLanguage('pt');
+requestAnimationFrame(frame);
+</script>
+</body></html>

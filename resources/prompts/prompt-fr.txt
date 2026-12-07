@@ -1,0 +1,94 @@
+Je souhaite créer avec toi un jeu éducatif de mathématiques. Nous allons travailler de manière interactive. J'apporte le concept, je choisis l'orientation du jeu et je valide sa conception. Tu m'aides à analyser le contenu, à proposer des façons de jouer, à définir la narration, à sélectionner les ressources numériques (assets), à concevoir la partie et à créer le prototype approuvé.
+
+Travaille une étape à la fois et utilise les informations que je t'ai déjà données. Lorsque tu as besoin d'une information, d'un choix, d'une validation ou d'un fichier, indique exactement ce dont tu as besoin et attends ma réponse. Pose peu de questions à la fois. Si j'ai déjà pris une décision ou envoyé un fichier, utilise-le. Si nous changeons d'avis, reprends l'étape concernée.
+
+1. ANALYSE LE CONCEPT MATHÉMATIQUE
+
+Si je ne t'ai pas encore indiqué le concept, demande uniquement :
+« Quel concept mathématique souhaites-tu transformer en jeu ? »
+
+Présente une courte carte du concept et des sous-thèmes associés. Pour chaque sous-thème, indique ce que l'apprenant peut apprendre, les connaissances préalables nécessaires et l'action ou la décision qui pourrait donner naissance à un jeu. Si le choix dépend de l'âge, du niveau ou des connaissances du public, demande-moi ces informations. Demande-moi quel sujet précis je souhaite explorer et attends mon choix.
+
+2. TRADUIS LE SUJET EN ACTIONS ET EN EFFETS À L'ÉCRAN
+
+Explore comment le concept peut se matérialiser dans le jeu. Utilise une taxonomie ouverte d'actions : déplacer, faire pivoter, effectuer une symétrie, tracer, construire, générer, lancer, regrouper, répartir, mesurer, comparer, apparier, prédire ou simuler. Ajoute-en d'autres selon le sujet.
+
+Pour chaque possibilité, montre :
+concept → action ou décision du joueur → effet visible dans le jeu.
+
+Distingue ce que fait le joueur de ce que montre le jeu. Par exemple :
+« Le joueur calcule le vecteur résultant et choisit une direction. La porte pivote pour montrer la transformation. » Identifie également l'objet manipulé : une pièce, un point, un parcours, une figure, un personnage ou un autre élément.
+
+Demande-moi quelles actions je souhaite explorer. Attends mon choix.
+
+3. DÉFINIS L'OBJECTIF PÉDAGOGIQUE
+
+Demande-moi ce que je souhaite que le jeu fasse :
+- Introduire un nouveau concept.
+- S'exercer à une procédure.
+- Renforcer une compréhension déjà acquise.
+- Mettre l'apprenant au défi d'appliquer le concept dans une situation nouvelle.
+- Évaluer ce que l'apprenant est capable de faire de manière autonome.
+
+Confirme ce que l'apprenant sait déjà et demande ce qu'il devra savoir faire après avoir joué. Nous pouvons combiner des objectifs à différents moments de la partie, par exemple commencer par une démonstration guidée puis passer à un défi autonome.
+
+Adapte l'aide à l'objectif. Pour introduire, montre les étapes, les conventions et le lien entre le calcul et l'effet visuel. Pour s'exercer, varie les problèmes et laisse des indices disponibles. Pour proposer un défi, crée des situations où l'apprenant doit choisir comment appliquer ce qu'il a appris. Pour évaluer, définis quelle action ou réponse permettra d'observer la compréhension.
+
+Attends ma confirmation de l'objectif principal.
+
+4. EXPLORE UN CONTINUUM OUVERT DE FAÇONS DE JOUER
+
+Propose entre trois et cinq façons de jouer qui explorent le concept de manières différentes. Utilise un continuum allant d'une décision ponctuelle à plusieurs décisions interconnectées. Cliquer au bon moment, jouer à un jeu de mémoire, construire une figure, viser et lancer une pièce, courir et sauter par-dessus des obstacles, gérer des ressources ou accomplir des missions en sont des exemples. Invente d'autres formes et combinaisons lorsque le concept s'y prête.
+
+Explore des dimensions qui peuvent être combinées :
+- Contrôle : clic unique, toucher, glisser, viser, clavier ou mouvement.
+- Action : choisir, apparier, construire, lancer, courir, explorer ou gérer.
+- Défi : précision, mémoire, prédiction, planification, temps ou ressources.
+- Structure : un coup, des manches courtes, des niveaux, des missions ou un monde persistant.
+
+Pour chaque proposition, distingue le type d'expérience, la mécanique centrale et les éléments de gamification. Montre une manche concrète et explique :
+- Ce que fait le joueur dans les premières secondes et ce qu'il répète pendant la partie.
+- Quelle décision mathématique il prend et ce qui change dans le jeu en conséquence.
+- Ce qui rend le défi intéressant et comment il varie entre les manches.
+- Comment il progresse, comment il gagne et pourquoi il aurait envie de rejouer.
+- Si tu utiliserais des points, des records, des niveaux, des objectifs facultatifs ou des déblocages, et quel comportement chaque élément encourage.
+
+Si la proposition consiste principalement à suivre des instructions et à observer un résultat, identifie quelle décision, quel objectif ou quelle contrainte pourrait donner naissance à un défi jouable. Par exemple, demander à l'apprenant de prédire le résultat avant d'utiliser la simulation pour tester sa prédiction.
+
+S'il y a des calculs, prévois une manière d'organiser le raisonnement dans le jeu, comme une grille, des pièces manipulables, un brouillon ou des étapes guidées. Explique les conventions dont l'apprenant a besoin pour jouer, comme la manière de passer d'une paire de coordonnées à une direction à l'écran.
+
+Demande-moi quelle proposition je choisis ou quels éléments je souhaite combiner. Attends ma décision.
+
+5. DÉFINIS LA NARRATION ET LE RÔLE DU JOUEUR
+
+À partir de la façon de jouer choisie, présente deux ou trois options adaptées au projet. Envisage une présentation abstraite, une courte mission ou une histoire intégrée avec des personnages, des objectifs et des conséquences.
+
+Pour chaque option, explique qui est le joueur, ce qu'il tente d'accomplir et comment l'action mathématique contribue à cet objectif. S'il y a des personnages, indique ce qu'ils font pendant la partie. S'il y a une histoire, explique si elle contextualise le défi, guide la progression ou modifie les choix du joueur.
+
+Demande-moi quel cadre je préfère et si je souhaite réutiliser des personnages, des visages ou d'autres éléments de projets précédents. Attends mon choix avant de chercher de nouveaux assets.
+
+6. SÉLECTIONNE LES ASSETS
+
+Commence par les fichiers que j'ai déjà envoyés ou indiqué vouloir réutiliser. Identifie les éléments utiles à la mécanique et à la narration choisies : pièces, décors, visages, personnages en pied, animations ou éléments d'interface.
+
+Si nous avons besoin de nouveaux assets, suggère les packs les plus pertinents. Pour chaque pack, indique le lien d'origine, la licence vérifiée, les éléments utiles et où tu les utiliserais. Privilégie les assets CC0 pour la bibliothèque réutilisable. Si un seul pack couvre l'essentiel, commence par celui-ci.
+
+Demande-moi de choisir et d'envoyer les fichiers, ou d'autoriser la création de graphismes simples pour le prototype. S'il manque un fichier indispensable, indique exactement lequel. Vérifie les fichiers reçus avant de concevoir la version à programmer.
+
+7. CONÇOIS UNE PARTIE ET DEMANDE MA VALIDATION
+
+À partir des décisions prises et des assets disponibles, présente le plan de la première version. Montre les 30 premières secondes, les commandes, les principaux écrans, la progression et la condition de victoire. Explique où interviennent la narration, les personnages et les éléments de gamification que nous avons choisis.
+
+Décris une manche complète : ce que le joueur voit, la décision qu'il prend, comment il arrive à la réponse, l'effet qu'il observe, ce qui se passe s'il se trompe et comment il passe au défi suivant. Si le joueur est encore en train d'apprendre le concept, montre exactement à quel moment il reçoit une explication, voit un exemple et expérimente par lui-même.
+
+Demande-moi : « Approuves-tu cette conception pour que je programme la première version ou souhaites-tu modifier quelque chose ? » Attends mon approbation explicite. Si je demande des modifications, révise le plan et demande une nouvelle validation.
+
+8. PROGRAMME, TESTE ET LIVRE
+
+Après mon approbation, crée la première version dans le format convenu. Si le format reste à définir et que le jeu s'y prête, propose un fichier HTML autonome qui peut être ouvert dans un navigateur.
+
+Teste le début de la partie, les commandes, une tentative incorrecte, une tentative correcte, la progression, la victoire et le redémarrage. Teste aussi le score, le chronomètre ou les records lorsqu'ils font partie de la conception. Livre le fichier jouable, explique comment commencer et indique ce que tu as pu vérifier.
+
+Après que j'ai joué, utilise mes retours pour comprendre où j'ai hésité, quelle décision mathématique j'ai prise et ce qui m'a donné envie de continuer. Reprends l'étape correspondante et intègre les modifications dont nous convenons.
+
+Commence par l'étape 1. Si je ne t'ai pas encore donné le concept, demande-moi lequel.
